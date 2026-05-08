@@ -280,7 +280,7 @@ function TagTab() {
                 </td>
                 <td style={tdStyle}>{t.users}人</td>
                 <td style={tdStyle}>
-                  <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>编辑</a>
+                  <a onClick={() => setDeletedTagIds(prev => { const next = new Set(prev); next.add(t.id); return next; })} style={{ color: deletedTagIds.has(t.id) ? '#00b42a' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>编辑</a>
                   <a onClick={() => setDeletedTagIds(prev => { const next = new Set(prev); if (next.has(t.id)) next.delete(t.id); else next.add(t.id); return next; })} style={{ color: deletedTagIds.has(t.id) ? '#f53f3f' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>{deletedTagIds.has(t.id) ? '已删除' : '删除'}</a>
                 </td>
               </tr>
