@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './Approval.css';
 
 interface ApprovalPageProps {
@@ -5,9 +6,32 @@ interface ApprovalPageProps {
   onNavigate: (path: string) => void;
 }
 
+interface ApprovalItem {
+  id: number;
+  title: string;
+  applicant: string;
+  type: string;
+  date: string;
+  status: 'pending' | 'done' | 'applied';
+  urgency: 'normal' | 'urgent';
+}
+
+const mockItems: ApprovalItem[] = [
+  { id: 1, title: '张三的年假申请（5天）', applicant: '张三', type: '请假审批', date: '2026-05-08', status: 'pending', urgency: 'urgent' },
+  { id: 2, title: '李四的报销申请（差旅费￥3,200）', applicant: '李四', type: '报销审批', date: '2026-05-08', status: 'pending', urgency: 'normal' },
+  { id: 3, title: '王五的出差申请（上海3天）', applicant: '王五', type: '出差审批', date: '2026-05-07', status: 'pending', urgency: 'urgent' },
+  { id: 4, title: '赵六的加班申请（5/9-5/10）', applicant: '赵六', type: '加班审批', date: '2026-05-07', status: 'pending', urgency: 'normal' },
+  { id: 5, title: '孙七的外出申请（半天）', applicant: '孙七', type: '公出审批', date: '2026-05-07', status: 'pending', urgency: 'normal' },
+  { id: 6, title: '陈八的调岗申请（技术部→产品部）', applicant: '陈八', type: '调动审批', date: '2026-05-06', status: 'done', urgency: 'normal' },
+  { id: 7, title: '周九的转正申请', applicant: '周九', type: '转正审批', date: '2026-05-06', status: 'done', urgency: 'normal' },
+  { id: 8, title: '吴十的合同续签审批', applicant: '吴十', type: '合同审批', date: '2026-05-05', status: 'done', urgency: 'urgent' },
+  { id: 9, title: '我的请假申请（年假3天）', applicant: 'admin', type: '请假审批', date: '2026-05-04', status: 'applied', urgency: 'normal' },
+  { id: 10, title: '我的加班申请（5/1）', applicant: 'admin', type: '加班审批', date: '2026-05-01', status: 'applied', urgency: 'normal' },
+];
+
 const subTabs = [
-  { name: '我的待办', path: '/approval/todo', count: 0 },
-  { name: '我的申请', path: '/approval/apply', count: 0 },
+  { name: '我的待办', path: '/approval/todo', count: mockItems.filter(i => i.status === 'pending').length },
+  { name: '我的申请', path: '/approval/apply', count: mockItems.filter(i => i.status === 'applied').length },
   { name: '我的委托', path: '/approval/delegate', count: 0 },
   { name: '常用审批意见', path: '/approval/common' },
 ];
@@ -15,6 +39,10 @@ const subTabs = [
 const statusTabs = ['待处理', '已处理', '已申请'];
 
 export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPageProps) {
+  const [activeStatusTab, setActiveStatusTab] = useState('待处理');
+
+  const statusFilter = activeStatusTab === '待处理' ? 'pending' : activeStatusTab === '已处理' ? 'done' : 'applied';
+  const filteredItems = mockItems.filter(i => i.status === statusFilter);
   return (
     <div className="approval-page">
       <div className="approval-sidebar">
@@ -35,7 +63,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
         <div className="approval-toolbar">
           <div className="approval-tabs">
             {statusTabs.map(t => (
-              <button key={t} className={`approval-tab ${t === '待处理' ? 'active' : ''}`}>
+              <button key={t} className={`approval-tab ${t === activeStatusTab ? 'active' : ''}`} onClick={() => setActiveStatusTab(t)}>
                 {t}
               </button>
             ))}
@@ -53,16 +81,58 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
             </button>
           </div>
         </div>
-        <div className="approval-empty">
-          <svg width="60" height="60" viewBox="0 0 120 120" fill="#e5e6eb">
-            <rect width="120" height="120" rx="12"/>
-            <rect x="40" y="35" width="40" height="4" rx="2" fill="#c9cdd4"/>
-            <rect x="35" y="48" width="50" height="4" rx="2" fill="#c9cdd4"/>
-            <rect x="38" y="61" width="44" height="4" rx="2" fill="#c9cdd4"/>
-          </svg>
-          <p className="empty-title">暂无新的待办</p>
-          <p className="empty-desc">成功是清晨醒来，对自己的人生充满期待。</p>
-        </div>
+        {filteredItems.length === 0 ? (
+          <div className="approval-empty">
+            <svg width="60" height="60" viewBox="0 0 120 120" fill="#e5e6eb">
+              <rect width="120" height="120" rx="12"/>
+              <rect x="40" y="35" width="40" height="4" rx="2" fill="#c9cdd4"/>
+              <rect x="35" y="48" width="50" height="4" rx="2" fill="#c9cdd4"/>
+              <rect x="38" y="61" width="44" height="4" rx="2" fill="#c9cdd4"/>
+            </svg>
+            <p className="empty-title">暂无{activeStatusTab}</p>
+            <p className="empty-desc">成功是清晨醒来，对自己的人生充满期待。</p>
+          </div>
+        ) : (
+          <div style={{ display: 'flex', flexDirection: 'column' }}>
+            {filteredItems.map(item => (
+              <div key={item.id} style={{
+                display: 'flex', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #f5f6f7',
+                cursor: 'pointer'
+              }}>
+                <div style={{
+                  width: 36, height: 36, borderRadius: '50%', display: 'flex', alignItems: 'center',
+                  justifyContent: 'center', fontSize: 14, fontWeight: 500, marginRight: 14, flexShrink: 0,
+                  background: item.status === 'pending' ? '#fff7e6' : item.status === 'done' ? '#f0fff4' : '#f0f4ff',
+                  color: item.status === 'pending' ? '#ff7d00' : item.status === 'done' ? '#00b42a' : '#3370ff'
+                }}>
+                  {item.applicant[0]}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ fontSize: 14, fontWeight: 500, display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {item.title}
+                    {item.urgency === 'urgent' && (
+                      <span style={{ padding: '1px 6px', background: '#fff2f0', color: '#f53f3f', borderRadius: 3, fontSize: 11, fontWeight: 400 }}>紧急</span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>
+                    {item.type} · {item.applicant} · {item.date}
+                  </div>
+                </div>
+                <button style={{
+                  padding: '5px 16px', borderRadius: 4, fontSize: 12, cursor: 'pointer',
+                  border: '1px solid ' + (item.status === 'pending' ? 'var(--primary-color)' : 'var(--border-color)'),
+                  background: item.status === 'pending' ? 'var(--primary-color)' : 'white',
+                  color: item.status === 'pending' ? 'white' : 'var(--text-secondary)'
+                }}>
+                  {item.status === 'pending' ? '处理' : '查看'}
+                </button>
+              </div>
+            ))}
+            <div style={{ padding: '12px 0', fontSize: 12, color: 'var(--text-muted)', textAlign: 'center' }}>
+              共 {filteredItems.length} 条记录
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );
