@@ -6,6 +6,8 @@ export default function LogPage() {
   const [searchAction, setSearchAction] = useState('');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
+  const [checkinDateFrom, setCheckinDateFrom] = useState('');
+  const [checkinDateTo, setCheckinDateTo] = useState('');
 
   const dataLogs = [
     { id: 1, operator: '张三', action: '修改', target: '员工信息', detail: '修改李四的部门信息', time: '2026-05-08 10:30:15', ip: '192.168.1.100' },
@@ -25,6 +27,12 @@ export default function LogPage() {
   const actionColors: Record<string, string> = {
     '修改': '#ff7d00', '新增': '#00b42a', '删除': '#f53f3f', '同步': '#3370ff', '导出': '#722ed1'
   };
+
+  const filteredCheckinLogs = checkinLogs.filter(log => {
+    if (checkinDateFrom && log.time < checkinDateFrom) return false;
+    if (checkinDateTo && log.time > checkinDateTo + ' 23:59:59') return false;
+    return true;
+  });
 
   const filteredDataLogs = dataLogs.filter(log => {
     if (searchOp && !log.operator.toLowerCase().includes(searchOp.toLowerCase())) return false;
@@ -118,6 +126,19 @@ export default function LogPage() {
         </div>
       ) : (
         <div style={{ background: 'white', borderRadius: 8 }}>
+          <div style={{ padding: '16px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
+            <input type="date" value={checkinDateFrom} onChange={e => setCheckinDateFrom(e.target.value)} style={{
+              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
+            }} />
+            <span style={{ color: 'var(--text-muted)', fontSize: 13, padding: '6px 4px' }}>—</span>
+            <input type="date" value={checkinDateTo} onChange={e => setCheckinDateTo(e.target.value)} style={{
+              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
+            }} />
+            <button onClick={() => { setCheckinDateFrom(''); setCheckinDateTo(''); }} style={{
+              padding: '6px 16px', background: 'white', color: 'var(--text-secondary)',
+              border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, cursor: 'pointer'
+            }}>重置</button>
+          </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
@@ -129,7 +150,12 @@ export default function LogPage() {
               </tr>
             </thead>
             <tbody>
-              {checkinLogs.map(log => (
+              {filteredCheckinLogs.length === 0 ? (
+                <tr>
+                  <td colSpan={5} style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配记录</td>
+                </tr>
+              ) : (
+                filteredCheckinLogs.map(log => (
                 <tr key={log.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
                   <td style={{ padding: '12px 16px', fontSize: 13 }}>{log.user}</td>
                   <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{log.location}</td>
@@ -143,11 +169,11 @@ export default function LogPage() {
                   </td>
                   <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)' }}>{log.device}</td>
                 </tr>
-              ))}
+              )))}
             </tbody>
           </table>
           <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>
-            共 {checkinLogs.length} 条记录
+            共 {filteredCheckinLogs.length} 条记录
           </div>
         </div>
       )}
