@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 interface OpenAppPageProps {
   currentPath?: string;
   onNavigate?: (path: string) => void;
@@ -10,6 +12,7 @@ const subTabs = [
 ];
 
 export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate }: OpenAppPageProps) {
+  const [showBind, setShowBind] = useState(false);
   const apps = [
     { name: '企业微信', desc: '办公协同平台集成', icon: '💬', status: '已连接' },
     { name: '钉钉', desc: '钉钉开放平台对接', icon: '📌', status: '已连接' },
@@ -97,7 +100,7 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
         <div style={{ background: 'white', borderRadius: 8 }}>
           <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between' }}>
             <span style={{ fontSize: 14, fontWeight: 500 }}>帐号列表</span>
-            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 绑定帐号</button>
+            <button onClick={() => setShowBind(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 绑定帐号</button>
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -157,6 +160,42 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
                 <div style={{ color: 'var(--text-secondary)' }}>{log.detail}</div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {showBind && (
+        <div onClick={() => setShowBind(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 420, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>绑定帐号</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '平台', type: 'select', options: ['企业微信', '钉钉', '飞书', '微信服务号'] },
+                { label: '帐号', type: 'text', placeholder: '输入平台帐号' },
+                { label: '密钥', type: 'text', placeholder: '输入API密钥或Token' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ width: 64, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
+                  {f.type === 'select' ? (
+                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <input type="text" placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowBind(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowBind(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认绑定</button>
+            </div>
           </div>
         </div>
       )}
