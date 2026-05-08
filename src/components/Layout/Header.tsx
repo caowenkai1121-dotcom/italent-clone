@@ -28,7 +28,7 @@ const SHORTCUT_PATH_MAP: Record<string, string> = {
   '打赏管理': '/culture/reward',
 };
 
-const notifications = [
+const initialNotifications = [
   { id: 1, title: '张三提交了请假申请', desc: '年假5天（5/10-5/14）', time: '5分钟前', unread: true },
   { id: 2, title: '李四的报销单已通过', desc: '差旅费报销￥3,200', time: '30分钟前', unread: true },
   { id: 3, title: '系统通知：Q2绩效考核启动', desc: '请在5月20日前完成自评', time: '1小时前', unread: false },
@@ -50,6 +50,7 @@ export default function Header({ currentPath, onNavigate, username }: { currentP
   const section = Object.entries(SECTION_MAP).find(([key]) => currentPath.startsWith(key))?.[1] || '全部菜单';
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showNotify, setShowNotify] = useState(false);
+  const [notifications, setNotifications] = useState(initialNotifications);
   const [searchQuery, setSearchQuery] = useState('');
   const [showSearchResults, setShowSearchResults] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
@@ -181,8 +182,12 @@ export default function Header({ currentPath, onNavigate, username }: { currentP
                     <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, marginLeft: 14 }}>{n.time}</div>
                   </div>
                 ))}
-                <div style={{ padding: '10px 16px', textAlign: 'center', fontSize: 12, color: 'var(--primary-color)', cursor: 'pointer' }}>
-                  查看全部通知
+                <div style={{ padding: '10px 16px', display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
+                  <span style={{ color: 'var(--primary-color)', cursor: 'pointer' }}>查看全部通知</span>
+                  <span style={{ color: 'var(--text-muted)', cursor: 'pointer' }}
+                    onClick={() => setNotifications(notifications.map(n => ({ ...n, unread: false })))}>
+                    全部已读
+                  </span>
                 </div>
               </div>
             )}
