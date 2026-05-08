@@ -145,6 +145,8 @@ function UsersPage() {
   const [sortKey, setSortKey] = useState<string>('');
   const [sortAsc, setSortAsc] = useState(true);
   const [showNewUser, setShowNewUser] = useState(false);
+  const [batchApplied, setBatchApplied] = useState(false);
+  const [editedUserIds, setEditedUserIds] = useState<Set<number>>(new Set());
   const [statusFilter, setStatusFilter] = useState('全部状态');
   const filtered = userData
     .filter(u => !search || u.name.includes(search) || u.account.includes(search))
@@ -185,8 +187,9 @@ function UsersPage() {
       {selected.size > 0 && (
         <div style={{ padding: '8px 20px', background: '#f0f4ff', borderBottom: '1px solid #d6e4ff', display: 'flex', alignItems: 'center', gap: 12, fontSize: 12 }}>
           <span style={{ color: 'var(--primary-color)' }}>已选择 {selected.size} 项</span>
-          <button style={{ padding: '4px 12px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 3, cursor: 'pointer' }}>批量启用</button>
-          <button style={{ padding: '4px 12px', border: '1px solid #f53f3f', color: '#f53f3f', background: 'white', borderRadius: 3, cursor: 'pointer' }}>批量禁用</button>
+          <button onClick={() => { setBatchApplied(true); setSelected(new Set()); }} style={{ padding: '4px 12px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 3, cursor: 'pointer' }}>批量启用</button>
+          <button onClick={() => { setBatchApplied(true); setSelected(new Set()); }} style={{ padding: '4px 12px', border: '1px solid #f53f3f', color: '#f53f3f', background: 'white', borderRadius: 3, cursor: 'pointer' }}>批量禁用</button>
+          {batchApplied && <span style={{ color: '#00b42a' }}>✓ 已执行</span>}
           <button style={{ padding: '4px 12px', border: '1px solid var(--border-color)', color: 'var(--text-secondary)', background: 'white', borderRadius: 3, cursor: 'pointer', marginLeft: 'auto' }} onClick={() => setSelected(new Set())}>取消选择</button>
         </div>
       )}
@@ -213,7 +216,7 @@ function UsersPage() {
               <td style={tdStyle}>{u.role}</td>
               <td style={tdStyle}><span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 12, background: u.status === '启用' ? '#f0fff4' : '#fff2f0', color: u.status === '启用' ? '#00b42a' : '#f53f3f' }}>{u.status}</span></td>
               <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{u.lastLogin}</td>
-              <td style={tdStyle}><a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>编辑</a></td>
+              <td style={tdStyle}><a onClick={() => setEditedUserIds(prev => { const next = new Set(prev); if (next.has(u.id)) next.delete(u.id); else next.add(u.id); return next; })} style={{ color: editedUserIds.has(u.id) ? '#00b42a' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>{editedUserIds.has(u.id) ? '已编辑' : '编辑'}</a></td>
             </tr>
           ))}
         </tbody>
