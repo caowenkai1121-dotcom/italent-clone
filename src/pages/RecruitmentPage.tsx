@@ -107,7 +107,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
                   <td style={tdStyle}><span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 12, background: d.status === '招聘中' ? '#f0fff4' : '#f5f6f7', color: d.status === '招聘中' ? '#00b42a' : 'var(--text-muted)' }}>{d.status}</span></td>
                   <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{d.date}</td>
                   <td style={{ ...tdStyle, color: 'var(--primary-color)' }}>{d.candidates}人</td>
-                  <td style={tdStyle}><a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>查看</a></td>
+                  <td style={tdStyle}><a onClick={() => onNavigate?.('/recruitment/resume')} style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>查看</a></td>
                 </tr>
               ))}
             </tbody>
