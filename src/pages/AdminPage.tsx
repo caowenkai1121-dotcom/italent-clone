@@ -359,13 +359,31 @@ function OrgPage() {
 }
 
 function ImportPage() {
+  const [uploaded, setUploaded] = useState(false);
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>数据导入</h4>
-      <div style={{ border: '2px dashed #e5e6eb', borderRadius: 8, padding: '40px 20px', textAlign: 'center', marginBottom: 20 }}>
-        <svg width="48" height="48" viewBox="0 0 24 24" fill="#c9cdd4" style={{ marginBottom: 12 }}><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
-        <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginBottom: 4 }}>拖拽文件到此处或点击上传</p>
-        <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>支持 .xlsx / .csv 格式，最大50MB</p>
+      <div onClick={() => setUploaded(true)} style={{ border: '2px dashed #e5e6eb', borderRadius: 8, padding: '40px 20px', textAlign: 'center', marginBottom: 20, cursor: 'pointer', transition: 'border-color 0.2s' }}
+        onMouseEnter={e => (e.currentTarget as HTMLElement).style.borderColor = 'var(--primary-color)'}
+        onMouseLeave={e => (e.currentTarget as HTMLElement).style.borderColor = '#e5e6eb'}
+      >
+        {uploaded ? (
+          <>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="#00b42a" style={{ marginBottom: 12 }}><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            <p style={{ fontSize: 14, color: '#00b42a', fontWeight: 500, marginBottom: 4 }}>文件上传成功</p>
+            <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>正在解析数据，请稍候...</p>
+          </>
+        ) : (
+          <>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="#c9cdd4" style={{ marginBottom: 12 }}><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+            <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginBottom: 4 }}>拖拽文件到此处或点击上传</p>
+            <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>支持 .xlsx / .csv 格式，最大50MB</p>
+          </>
+        )}
+      </div>
+      <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
+        <button onClick={() => setUploaded(false)} style={{ padding: '6px 16px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>下载导入模板</button>
+        {uploaded && <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>开始导入</button>}
       </div>
       <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
         <p style={{ fontWeight: 500, marginBottom: 8, color: 'var(--text-secondary)' }}>导入说明</p>
