@@ -1,4 +1,17 @@
+import { useState } from 'react';
+
+const notificationToggles = [
+  { label: '审批通知', desc: '待审批事项到达时通知', email: true, sms: false, app: true },
+  { label: '公告通知', desc: '公司公告发布时通知', email: true, sms: true, app: true },
+  { label: '打卡提醒', desc: '上下班打卡前提醒', email: false, sms: false, app: true },
+  { label: '薪酬通知', desc: '工资单生成时通知', email: true, sms: false, app: true },
+  { label: '动态提醒', desc: '有人@我或回复我的动态时通知', email: false, sms: false, app: true },
+  { label: '系统通知', desc: '系统升级或维护通知', email: true, sms: true, app: true },
+];
+
 export default function SettingsPage() {
+  const [saved, setSaved] = useState(false);
+
   return (
     <div style={{ height: '100%', maxWidth: 1000, margin: '0 auto' }}>
       <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>应用设置</h3>
@@ -26,6 +39,38 @@ export default function SettingsPage() {
         </div>
 
         <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+          <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>通知设置</h4>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+                <th style={{ ...thStyle, textAlign: 'left' }}>通知类型</th>
+                <th style={{ ...thStyle, textAlign: 'left' }}>说明</th>
+                <th style={{ ...thStyle, textAlign: 'center', width: 80 }}>邮件</th>
+                <th style={{ ...thStyle, textAlign: 'center', width: 80 }}>短信</th>
+                <th style={{ ...thStyle, textAlign: 'center', width: 80 }}>App内</th>
+              </tr>
+            </thead>
+            <tbody>
+              {notificationToggles.map((n, i) => (
+                <tr key={n.label} style={{ borderBottom: i < notificationToggles.length - 1 ? '1px solid #f5f6f7' : 'none' }}>
+                  <td style={{ ...nLabelStyle }}>{n.label}</td>
+                  <td style={{ ...nDescStyle }}>{n.desc}</td>
+                  <td style={{ textAlign: 'center', padding: '10px 0' }}>
+                    <Toggle on={n.email} />
+                  </td>
+                  <td style={{ textAlign: 'center', padding: '10px 0' }}>
+                    <Toggle on={n.sms} />
+                  </td>
+                  <td style={{ textAlign: 'center', padding: '10px 0' }}>
+                    <Toggle on={n.app} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
           <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>安全设置</h4>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px 0', fontSize: 13 }}>
             <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>密码复杂度</span>
@@ -49,12 +94,13 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, alignItems: 'center' }}>
+          {saved && <span style={{ fontSize: 13, color: '#00b42a' }}>✓ 设置已保存</span>}
           <button style={{
             padding: '8px 24px', background: 'white', border: '1px solid var(--border-color)',
             borderRadius: 4, fontSize: 14, cursor: 'pointer', color: 'var(--text-secondary)'
           }}>取消</button>
-          <button style={{
+          <button onClick={() => setSaved(true)} style={{
             padding: '8px 24px', background: 'var(--primary-color)', color: 'white',
             border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer'
           }}>保存设置</button>
@@ -63,3 +109,23 @@ export default function SettingsPage() {
     </div>
   );
 }
+
+function Toggle({ on }: { on: boolean }) {
+  return (
+    <span style={{
+      display: 'inline-block', width: 40, height: 22, borderRadius: 11,
+      background: on ? '#3370ff' : '#c9cdd4', position: 'relative',
+      transition: 'background 0.2s', verticalAlign: 'middle'
+    }}>
+      <span style={{
+        position: 'absolute', top: 2, left: on ? 20 : 2, width: 18, height: 18,
+        borderRadius: '50%', background: 'white', transition: 'left 0.2s',
+        boxShadow: '0 1px 3px rgba(0,0,0,0.2)'
+      }} />
+    </span>
+  );
+}
+
+const thStyle: React.CSSProperties = { padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', fontWeight: 400 };
+const nLabelStyle: React.CSSProperties = { padding: '10px 16px', fontSize: 13, fontWeight: 500 };
+const nDescStyle: React.CSSProperties = { padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)' };
