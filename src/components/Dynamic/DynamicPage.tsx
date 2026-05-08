@@ -40,6 +40,9 @@ export default function DynamicPage() {
   const [postText, setPostText] = useState('');
   const [showPostBox, setShowPostBox] = useState(false);
   const [postSearch, setPostSearch] = useState('');
+  const [showAllAnnouncements, setShowAllAnnouncements] = useState(false);
+  const [likedPosts, setLikedPosts] = useState<Set<number>>(new Set());
+  const [sharedPosts, setSharedPosts] = useState<Set<number>>(new Set());
 
   const filteredPosts = feedPosts.filter(p => {
     if (activeFilter === '我发布的') return p.author === 'admin';
@@ -59,12 +62,12 @@ export default function DynamicPage() {
         <div className="dynamic-card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
             <h4 style={{ margin: 0 }}>公告</h4>
-            <a style={{ fontSize: 12, color: 'var(--primary-color)', cursor: 'pointer' }}>查看全部 →</a>
+            <a onClick={() => setShowAllAnnouncements(true)} style={{ fontSize: 12, color: 'var(--primary-color)', cursor: 'pointer' }}>查看全部 →</a>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             {announcements.map((a, i) => (
               <div key={i} style={{ padding: '12px 0', borderBottom: i < announcements.length - 1 ? '1px solid #f5f6f7' : 'none' }}>
-                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, cursor: 'pointer' }}>{a.title}</div>
+                <div onClick={() => setShowAllAnnouncements(true)} style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, cursor: 'pointer' }}>{a.title}</div>
                 <div style={{ fontSize: 12, color: 'var(--text-muted)', display: 'flex', gap: 12 }}>
                   <span>{a.dept}</span><span>{a.time}</span>
                 </div>
@@ -160,9 +163,9 @@ export default function DynamicPage() {
                   <div style={{ fontSize: 13, lineHeight: 1.8, marginBottom: 10 }}>{post.content}</div>
                   <div style={{ display: 'flex', gap: 16, fontSize: 12, color: 'var(--text-muted)' }}>
                     <span>{post.time}</span>
-                    <span style={{ cursor: 'pointer' }}>👍 {post.likes}</span>
+                    <span onClick={() => setLikedPosts(prev => { const next = new Set(prev); if (next.has(post.id)) next.delete(post.id); else next.add(post.id); return next; })} style={{ cursor: 'pointer', color: likedPosts.has(post.id) ? '#3370ff' : 'var(--text-muted)', fontWeight: likedPosts.has(post.id) ? 500 : 400 }}>👍 {post.likes + (likedPosts.has(post.id) ? 1 : 0)}</span>
                     <span style={{ cursor: 'pointer' }}>💬 {post.comments}</span>
-                    <span style={{ cursor: 'pointer' }}>↗ 分享</span>
+                    <span onClick={() => setSharedPosts(prev => { const next = new Set(prev); if (next.has(post.id)) next.delete(post.id); else next.add(post.id); return next; })} style={{ cursor: 'pointer', color: sharedPosts.has(post.id) ? '#00b42a' : 'var(--text-muted)' }}>{sharedPosts.has(post.id) ? '✓ 已分享' : '↗ 分享'}</span>
                   </div>
                 </div>
               </div>
@@ -180,6 +183,31 @@ export default function DynamicPage() {
           )}
         </div>
       </div>
+      {showAllAnnouncements && (
+        <div onClick={() => setShowAllAnnouncements(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 520, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>全部公告</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+              {announcements.map((a, i) => (
+                <div key={i} style={{ padding: '14px 0', borderBottom: i < announcements.length - 1 ? '1px solid #f5f6f7' : 'none' }}>
+                  <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 4 }}>{a.title}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{a.dept} · {a.time}</div>
+                </div>
+              ))}
+            </div>
+            <button onClick={() => setShowAllAnnouncements(false)} style={{
+              marginTop: 20, padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
+              border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer', width: '100%'
+            }}>关闭</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
