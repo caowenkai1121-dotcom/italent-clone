@@ -87,6 +87,12 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
   const [clockTime, setClockTime] = useState('');
   const [leaveFilter, setLeaveFilter] = useState('全部');
   const [otFilter, setOtFilter] = useState('全部');
+  const [currentMonth, setCurrentMonth] = useState({ year: 2026, month: 5 });
+  const monthLabel = `${currentMonth.year}年${currentMonth.month}月`;
+  const filteredDaily = dailyRecords.filter(r => {
+    const [y, m] = r.date.split('-').map(Number);
+    return y === currentMonth.year && m === currentMonth.month;
+  });
 
   const handleClock = () => {
     const now = new Date();
@@ -117,9 +123,9 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
             <div className="attendance-header">
               <h3>我的考勤</h3>
               <div className="attendance-period">
-                <button className="period-arrow">&lt;</button>
-                <span>2026年5月</span>
-                <button className="period-arrow">&gt;</button>
+                <button className="period-arrow" onClick={() => setCurrentMonth(p => p.month === 1 ? { year: p.year - 1, month: 12 } : { year: p.year, month: p.month - 1 })}>&lt;</button>
+                <span>{monthLabel}</span>
+                <button className="period-arrow" onClick={() => setCurrentMonth(p => p.month === 12 ? { year: p.year + 1, month: 1 } : { year: p.year, month: p.month + 1 })}>&gt;</button>
               </div>
             </div>
 
@@ -236,7 +242,9 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
                   </tr>
                 </thead>
                 <tbody>
-                  {dailyRecords.map((r, idx) => (
+                  {filteredDaily.length === 0 ? (
+                    <tr><td colSpan={4} style={{ padding: '40px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>{monthLabel}暂无考勤记录</td></tr>
+                  ) : filteredDaily.map((r, idx) => (
                     <tr key={idx} style={{ borderBottom: '1px solid #f5f6f7' }}>
                       <td style={tdStyle}>
                         <span style={{ marginRight: 6, color: 'var(--text-muted)', fontSize: 12 }}>{r.weekday}</span>
@@ -258,13 +266,13 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
             <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 12 }}>出勤明细</h4>
             {renderRecordTable(
               ['日期', '上班打卡', '下班打卡', '状态'],
-              dailyRecords.map(r => [
+              filteredDaily.map(r => [
                 <span><span style={{ marginRight: 6, color: 'var(--text-muted)', fontSize: 12 }}>{r.weekday}</span>{r.date}</span>,
                 r.checkIn,
                 r.checkOut,
                 <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
               ]),
-              dailyRecords.length
+              filteredDaily.length
             )}
           </div>
         ) : currentPath === '/attendance/vacation' ? (
