@@ -242,6 +242,7 @@ function TagTab() {
 }
 
 function RewardTab() {
+  const [showReward, setShowReward] = useState(false);
   return (
     <div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginBottom: 16 }}>
@@ -256,6 +257,10 @@ function RewardTab() {
             <div style={{ fontSize: 24, fontWeight: 700, color: s.color }}>{s.value}</div>
           </div>
         ))}
+      </div>
+
+      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 16 }}>
+        <button onClick={() => setShowReward(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 打赏同事</button>
       </div>
 
       <div style={{ background: 'white', borderRadius: 8 }}>
@@ -279,6 +284,40 @@ function RewardTab() {
         </table>
         <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {rewardData.length} 条记录</div>
       </div>
+
+      {showReward && (
+        <div onClick={() => setShowReward(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 440, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>打赏同事</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '被打赏人', type: 'text', placeholder: '请选择同事' },
+                { label: '金额', type: 'text', placeholder: '输入打赏金额（元）' },
+                { label: '打赏原因', type: 'textarea', placeholder: '说说为什么打赏...' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
+                  <span style={{ width: 80, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
+                  {f.type === 'textarea' ? (
+                    <textarea rows={3} placeholder={f.placeholder} style={{ flex: 1, padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                  ) : (
+                    <input type="text" placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowReward(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowReward(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认打赏</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
