@@ -94,10 +94,47 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
       )}
 
       {currentPath === '/open/account' && (
-        <div style={{ background: 'white', borderRadius: 8, padding: 40, textAlign: 'center' }}>
-          <div style={{ fontSize: 48, marginBottom: 12, opacity: 0.3 }}>🔑</div>
-          <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>开放应用帐号管理</p>
-          <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>配置第三方应用的帐号映射与权限</p>
+        <div style={{ background: 'white', borderRadius: 8 }}>
+          <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between' }}>
+            <span style={{ fontSize: 14, fontWeight: 500 }}>帐号列表</span>
+            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 绑定帐号</button>
+          </div>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+                <th style={thStyle}>平台</th><th style={thStyle}>帐号</th><th style={thStyle}>绑定时间</th><th style={thStyle}>状态</th><th style={thStyle}>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[
+                { platform: '企业微信', account: 'admin@company', bindTime: '2026-03-15', status: '已绑定' },
+                { platform: '钉钉', account: 'admin_dingtalk', bindTime: '2026-04-20', status: '已绑定' },
+                { platform: '飞书', account: '-', bindTime: '-', status: '未绑定' },
+                { platform: '微信服务号', account: 'openid_xxx', bindTime: '2026-02-10', status: '已绑定' },
+              ].map((a, i) => (
+                <tr key={i} style={{ borderBottom: '1px solid #f5f6f7' }}>
+                  <td style={{ ...tdStyle, fontWeight: 500 }}>{a.platform}</td>
+                  <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{a.account}</td>
+                  <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{a.bindTime}</td>
+                  <td style={tdStyle}>
+                    <span style={{
+                      padding: '2px 8px', borderRadius: 3, fontSize: 12,
+                      background: a.status === '已绑定' ? '#f0fff4' : '#f5f6f7',
+                      color: a.status === '已绑定' ? '#00b42a' : 'var(--text-muted)'
+                    }}>{a.status}</span>
+                  </td>
+                  <td style={tdStyle}>
+                    {a.status === '已绑定' ? (
+                      <a style={{ color: '#f53f3f', cursor: 'pointer', fontSize: 12 }}>解绑</a>
+                    ) : (
+                      <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>绑定</a>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 4 个帐号</div>
         </div>
       )}
 
@@ -126,3 +163,6 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
     </div>
   );
 }
+
+const thStyle: React.CSSProperties = { padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 };
+const tdStyle: React.CSSProperties = { padding: '12px 16px', fontSize: 13 };
