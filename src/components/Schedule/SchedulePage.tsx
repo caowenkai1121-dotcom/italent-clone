@@ -132,7 +132,7 @@ export default function SchedulePage() {
                 <div style={{ fontSize: 14, fontWeight: 600, color: '#3370ff' }}>2026年5月8日 星期四</div>
               </div>
               <div style={{ borderLeft: '2px solid var(--border-color)', paddingLeft: 20 }}>
-                {events.map((e, i) => (
+                {events.map(e => (
                   <div key={e.id} style={{
                     padding: '12px 16px', borderRadius: 8, marginBottom: 10,
                     background: e.bg, borderLeft: '3px solid ' + e.color,
