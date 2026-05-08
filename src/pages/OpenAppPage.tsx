@@ -13,6 +13,8 @@ const subTabs = [
 
 export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate }: OpenAppPageProps) {
   const [showBind, setShowBind] = useState(false);
+  const [mappingSearch, setMappingSearch] = useState('');
+  const filteredMappings = mappings.filter(m => !mappingSearch || m.field.includes(mappingSearch) || m.target.includes(mappingSearch) || m.system.includes(mappingSearch));
   const apps = [
     { name: '企业微信', desc: '办公协同平台集成', icon: '💬', status: '已连接' },
     { name: '钉钉', desc: '钉钉开放平台对接', icon: '📌', status: '已连接' },
@@ -72,7 +74,10 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
           </div>
 
           <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
-            <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>人员关系映射表</h4>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+              <h4 style={{ fontSize: 14, fontWeight: 600 }}>人员关系映射表</h4>
+              <input placeholder="搜索映射" value={mappingSearch} onChange={e => setMappingSearch(e.target.value)} style={{ padding: '4px 10px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 160 }} />
+            </div>
             <table style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
@@ -83,7 +88,10 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
                 </tr>
               </thead>
               <tbody>
-                {mappings.map((m, i) => (
+                {filteredMappings.length === 0 ? (
+                  <tr><td colSpan={4} style={{ padding: '40px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配的映射</td></tr>
+                ) : (
+                  filteredMappings.map((m, i) => (
                   <tr key={i} style={{ borderBottom: '1px solid #f5f6f7' }}>
                     <td style={{ padding: '10px 12px', fontSize: 13, fontWeight: 500 }}>{m.field}</td>
                     <td style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-secondary)' }}>{m.target}</td>
