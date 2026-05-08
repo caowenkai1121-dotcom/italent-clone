@@ -94,6 +94,22 @@ export default function SettingsPage() {
           </div>
         </div>
 
+        <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+          <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>修改密码</h4>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px 0', fontSize: 13, maxWidth: 480 }}>
+            {[
+              { label: '当前密码', placeholder: '请输入当前密码' },
+              { label: '新密码', placeholder: '请输入新密码' },
+              { label: '确认密码', placeholder: '请再次输入新密码' },
+            ].map(f => (
+              <div key={f.label} style={{ display: 'contents' }}>
+                <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>{f.label}</span>
+                <input type="password" placeholder={f.placeholder} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+              </div>
+            ))}
+          </div>
+        </div>
+
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, alignItems: 'center' }}>
           {saved && <span style={{ fontSize: 13, color: '#00b42a' }}>✓ 设置已保存</span>}
           <button style={{
