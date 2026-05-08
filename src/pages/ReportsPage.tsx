@@ -29,6 +29,7 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
   const [deletedSubIds, setDeletedSubIds] = useState<Set<number>>(new Set());
   const [reportSearch, setReportSearch] = useState('');
   const [subForm, setSubForm] = useState<Record<string, string>>({});
+  const [reportFormat, setReportFormat] = useState('Excel');
   const filteredReports = reports.filter(r => !reportSearch || r.name.toLowerCase().includes(reportSearch.toLowerCase()) || r.desc.toLowerCase().includes(reportSearch.toLowerCase()));
 
   return (
@@ -160,7 +161,7 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                   </div>
                   <div style={{ fontSize: 13, marginBottom: 12 }}>
                     <span style={{ color: 'var(--text-muted)' }}>报表格式：</span>
-                    <select style={{ marginLeft: 8, padding: '4px 8px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12 }}>
+                    <select value={reportFormat} onChange={e => setReportFormat(e.target.value)} style={{ marginLeft: 8, padding: '4px 8px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12 }}>
                       <option>Excel</option><option>PDF</option>
                     </select>
                   </div>
@@ -169,8 +170,8 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                   <button style={{
                     padding: '8px 18px', border: '1px solid var(--border-color)', borderRadius: 4,
                     background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
-                  }} onClick={() => { setSelectedReport(null); setExported(false); }}>取消</button>
-                  <button onClick={() => setExported(true)} style={{
+                  }} onClick={() => { setSelectedReport(null); setExported(false); setReportFormat('Excel'); }}>取消</button>
+                  <button onClick={() => { setExported(true); console.log('导出格式:', reportFormat); }} style={{
                     padding: '8px 18px', background: 'var(--primary-color)', color: 'white',
                     border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer'
                   }}>导出报表</button>
