@@ -56,10 +56,12 @@ const employeeApps: AppCard[] = [
 
 const tabLabels: Record<string, string> = { pending: '待处理', done: '已处理', applied: '已申请' };
 
-export default function HomePage({ onNavigate }: { onNavigate: (path: string) => void }) {
+export default function HomePage({ onNavigate, username }: { onNavigate: (path: string) => void; username?: string }) {
   const { openShortcutModal } = useShortcut();
   const [activeTodoTab, setActiveTodoTab] = useState<string>('pending');
   const [todoSearch, setTodoSearch] = useState('');
+  const today = new Date();
+  const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
   const pathMap: Record<string, string> = {
     '动态': '/dynamic',
@@ -80,8 +82,27 @@ export default function HomePage({ onNavigate }: { onNavigate: (path: string) =>
     .filter(t => t.status === activeTodoTab)
     .filter(t => !todoSearch || t.title.toLowerCase().includes(todoSearch.toLowerCase()) || t.applicant.toLowerCase().includes(todoSearch.toLowerCase()));
 
+  const dateStr = `${today.getFullYear()}年${today.getMonth() + 1}月${today.getDate()}日 ${weekDays[today.getDay()]}`;
+
   return (
     <div className="home-page">
+      <div style={{
+        background: 'linear-gradient(135deg, #3370ff 0%, #5b8cff 100%)',
+        borderRadius: 8, padding: '18px 24px', marginBottom: 16,
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+        color: 'white'
+      }}>
+        <div>
+          <div style={{ fontSize: 18, fontWeight: 600, marginBottom: 4 }}>
+            {today.getHours() < 12 ? '早上好' : today.getHours() < 18 ? '下午好' : '晚上好'}，{username || 'admin'}
+          </div>
+          <div style={{ fontSize: 12, opacity: 0.8 }}>{dateStr} · 祝你工作愉快！</div>
+        </div>
+        <div style={{ fontSize: 14, opacity: 0.85, textAlign: 'right' }}>
+          <div>待办事项 <b>{todoData.filter(t => t.status === 'pending').length}</b> 条</div>
+        </div>
+      </div>
+
       <div className="home-section">
         <div className="section-header">
           <span className="section-title">我的应用</span>

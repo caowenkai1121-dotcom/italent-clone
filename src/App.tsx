@@ -100,7 +100,7 @@ export default function App() {
   const renderContent = () => {
     switch (currentPath) {
       case '/':
-        return <HomePage onNavigate={handleNavigate} />;
+        return <HomePage onNavigate={handleNavigate} username={username} />;
       case '/dynamic':
         return <DynamicPage />;
       case '/schedule':
