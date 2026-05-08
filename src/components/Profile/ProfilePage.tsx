@@ -36,6 +36,8 @@ const familyMembers = [
 
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState('work');
+  const [isEditing, setIsEditing] = useState(false);
+  const [editedFields, setEditedFields] = useState<Record<string, string>>({});
   return (
     <div className="profile-page">
       <div className="profile-card">
@@ -46,6 +48,11 @@ export default function ProfilePage() {
             <p>高级前端工程师 · 技术部</p>
           </div>
         </div>
+        <button onClick={() => setIsEditing(!isEditing)} style={{
+          padding: '6px 18px', border: '1px solid var(--primary-color)', borderRadius: 4,
+          background: isEditing ? 'var(--primary-color)' : 'white',
+          color: isEditing ? 'white' : 'var(--primary-color)', fontSize: 12, cursor: 'pointer'
+        }}>{isEditing ? '保存' : '编辑资料'}</button>
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 16 }}>
@@ -74,7 +81,11 @@ export default function ProfilePage() {
           {profileFields.map(f => (
             <div key={f.label} className="info-item">
               <span className="info-label">{f.label}</span>
-              <span className="info-value">{f.value}</span>
+              {isEditing ? (
+                <input value={editedFields[f.label] ?? f.value} onChange={e => setEditedFields(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ padding: '4px 8px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 160 }} />
+              ) : (
+                <span className="info-value">{f.value}</span>
+              )}
             </div>
           ))}
         </div>
