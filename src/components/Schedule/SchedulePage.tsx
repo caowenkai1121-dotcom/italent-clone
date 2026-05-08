@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './Schedule.css';
 
 const events = [
@@ -10,6 +11,8 @@ const events = [
 export default function SchedulePage() {
   const weekDays = ['一', '二', '三', '四', '五', '六', '日'];
   const currentMonth = '2026年05月';
+  const [showNewEvent, setShowNewEvent] = useState(false);
+
   return (
     <div className="schedule-page">
       <div className="schedule-header">
@@ -40,7 +43,13 @@ export default function SchedulePage() {
             </div>
           </div>
           <div className="schedule-list">
-            <h4>我的日历</h4>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <h4>我的日历</h4>
+              <button onClick={() => setShowNewEvent(true)} style={{
+                padding: '4px 12px', background: 'var(--primary-color)', color: 'white',
+                border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer'
+              }}>+ 新建</button>
+            </div>
             <label className="cal-checkbox"><input type="checkbox" defaultChecked /> 我的日程</label>
           </div>
         </div>
@@ -77,6 +86,54 @@ export default function SchedulePage() {
           </div>
         </div>
       </div>
+
+      {showNewEvent && (
+        <div onClick={() => setShowNewEvent(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 10, padding: 28, width: 440,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新建日程</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '标题', type: 'text', placeholder: '请输入日程标题' },
+                { label: '日期', type: 'date' },
+                { label: '时间', type: 'text', placeholder: '例如：14:00 - 15:00' },
+                { label: '地点', type: 'text', placeholder: '会议室/线上链接' },
+                { label: '描述', type: 'textarea', placeholder: '日程详细描述' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
+                  <span style={{ width: 56, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
+                  {f.type === 'textarea' ? (
+                    <textarea rows={3} placeholder={f.placeholder} style={{
+                      flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)',
+                      borderRadius: 4, fontSize: 13, resize: 'vertical'
+                    }} />
+                  ) : (
+                    <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} style={{
+                      flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)',
+                      borderRadius: 4, fontSize: 13
+                    }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowNewEvent(false)} style={{
+                padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6,
+                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+              }}>取消</button>
+              <button onClick={() => setShowNewEvent(false)} style={{
+                padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
+                border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
+              }}>保存</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
