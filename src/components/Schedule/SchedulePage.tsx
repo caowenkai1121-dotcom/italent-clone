@@ -10,18 +10,22 @@ const events = [
 
 export default function SchedulePage() {
   const weekDays = ['一', '二', '三', '四', '五', '六', '日'];
-  const currentMonth = '2026年05月';
   const [showNewEvent, setShowNewEvent] = useState(false);
   const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
   const [selectedEvent, setSelectedEvent] = useState<typeof events[0] | null>(null);
+  const [monthOffset, setMonthOffset] = useState(0);
+  const displayMonth = (() => {
+    const d = new Date(2026, 4 + monthOffset, 1);
+    return `${d.getFullYear()}年${d.getMonth() + 1}月`;
+  })();
 
   return (
     <div className="schedule-page">
       <div className="schedule-header">
         <div className="schedule-nav">
-          <button className="nav-arrow">&lt;</button>
-          <h3>{currentMonth}</h3>
-          <button className="nav-arrow">&gt;</button>
+          <button className="nav-arrow" onClick={() => setMonthOffset(o => o - 1)}>&lt;</button>
+          <h3>{displayMonth}</h3>
+          <button className="nav-arrow" onClick={() => setMonthOffset(o => o + 1)}>&gt;</button>
           <button className="today-btn" onClick={() => setViewMode('day')}>今天</button>
         </div>
         <div className="schedule-views">
@@ -36,7 +40,7 @@ export default function SchedulePage() {
       <div className="schedule-sidebar-layout">
         <div className="schedule-left">
           <div className="mini-calendar">
-            <div className="mini-cal-header">2026年5月</div>
+            <div className="mini-cal-header">{displayMonth}</div>
             <div className="mini-cal-grid">
               {weekDays.map(d => <span key={d} className="mini-weekday">{d}</span>)}
               {Array.from({ length: 35 }, (_, i) => (
