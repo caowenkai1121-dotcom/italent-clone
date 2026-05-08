@@ -81,6 +81,14 @@ export default function MainLayout({ children, currentPath, onNavigate, username
               {children}
             </div>
 
+            <div style={{
+              textAlign: 'center', padding: '16px 0 8px', fontSize: 11,
+              color: 'var(--text-muted)', borderTop: '1px solid var(--border-color)',
+              marginTop: 'auto'
+            }}>
+              ©2002-2026 北京北森云计算股份有限公司版权所有 &nbsp;·&nbsp; 京ICP备05051632号-27
+            </div>
+
             <div className="float-btn" title="帮助">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="#3370ff">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-4h2v2h-2zm1.61-9.96c-2.06-.3-3.88.97-4.43 2.79-.18.58.26 1.17.87 1.17h.2c.41 0 .74-.29.88-.67.32-.89 1.27-1.5 2.3-1.28.95.2 1.65 1.13 1.57 2.1-.1 1.34-1.62 1.63-2.45 2.44 0 .01-.01.02-.01.03-.12.15-.19.33-.19.53 0 .42.34.76.76.76h.01c.83 0 1.51-.56 1.87-1.15.4-.65 1.18-.95 1.8-1.56 1.12-1.12 1.43-2.88.72-4.19-.77-1.44-2.37-2.29-3.97-1.97z"/>
