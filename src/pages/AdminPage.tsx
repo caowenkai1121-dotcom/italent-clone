@@ -148,6 +148,7 @@ function UsersPage() {
   const [batchApplied, setBatchApplied] = useState(false);
   const [editedUserIds, setEditedUserIds] = useState<Set<number>>(new Set());
   const [statusFilter, setStatusFilter] = useState('全部状态');
+  const [userForm, setUserForm] = useState<Record<string, string>>({});
   const filtered = userData
     .filter(u => !search || u.name.includes(search) || u.account.includes(search))
     .filter(u => statusFilter === '全部状态' || u.status === statusFilter)
@@ -245,17 +246,17 @@ function UsersPage() {
                 <div key={f.label} style={{ display: 'contents' }}>
                   <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>{f.label}</span>
                   {f.type === 'select' ? (
-                    <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                    <select value={userForm[f.label] || ''} onChange={e => setUserForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                       {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                     </select>
                   ) : (
-                    <input placeholder={(f as { placeholder?: string }).placeholder} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input placeholder={(f as { placeholder?: string }).placeholder} value={userForm[f.label] || ''} onChange={e => setUserForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowNewUser(false)} style={{
+              <button onClick={() => { setUserForm({}); setShowNewUser(false); }} style={{
                 padding: '8px 22px', border: '1px solid var(--border-color)', borderRadius: 6,
                 background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
               }}>取消</button>
@@ -276,6 +277,7 @@ function PermissionsPage() {
   const [showNewRole, setShowNewRole] = useState(false);
   const [editedRoleIds, setEditedRoleIds] = useState<Set<number>>(new Set());
   const [roleSearch, setRoleSearch] = useState('');
+  const [roleForm, setRoleForm] = useState<Record<string, string>>({});
   const filteredRoles = roleData.filter(r => !roleSearch || r.name.toLowerCase().includes(roleSearch.toLowerCase()) || r.desc.toLowerCase().includes(roleSearch.toLowerCase()));
   return (
     <div style={{ background: 'white', borderRadius: 8 }}>
@@ -347,18 +349,18 @@ function PermissionsPage() {
                 <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
                   {f.type === 'select' ? (
-                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                    <select value={roleForm[f.label] || ''} onChange={e => setRoleForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                       {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                     </select>
                   ) : (
-                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} value={roleForm[f.label] || ''} onChange={e => setRoleForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowNewRole(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowNewRole(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
+              <button onClick={() => { setRoleForm({}); setShowNewRole(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => { setRoleForm({}); setShowNewRole(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
             </div>
           </div>
         </div>
