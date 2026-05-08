@@ -5,8 +5,6 @@ import ShortcutModal from './ShortcutModal';
 import { ShortcutContext } from './ShortcutContext';
 import './Layout.css';
 
-const tabs = ['导航台', '首页'];
-
 const pageTitles: Record<string, { title: string; icon: string; parent?: string }> = {
   '/': { title: '首页', icon: '🏠' },
   '/dynamic': { title: '动态', icon: '📢', parent: '员工自助' },
