@@ -29,6 +29,7 @@ export default function SelfServicePage() {
   const [recordSearch, setRecordSearch] = useState('');
   const [selectedService, setSelectedService] = useState<typeof serviceItems[0] | null>(null);
   const [applyStep, setApplyStep] = useState<'detail' | 'form'>('detail');
+  const [formData, setFormData] = useState<Record<string, string>>({});
 
   return (
     <div style={{ height: '100%', maxWidth: 1100, margin: '0 auto' }}>
@@ -223,13 +224,13 @@ export default function SelfServicePage() {
                     <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
                       <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
                       {f.type === 'select' ? (
-                        <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                        <select value={formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                           {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                         </select>
                       ) : f.type === 'textarea' ? (
-                        <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                        <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} value={formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
                       ) : (
-                        <input type={f.type} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                        <input type={f.type} value={formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                       )}
                     </div>
                   ))}
@@ -245,9 +246,9 @@ export default function SelfServicePage() {
                     <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
                       <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
                       {f.type === 'textarea' ? (
-                        <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                        <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} value={formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
                       ) : (
-                        <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                        <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} value={formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                       )}
                     </div>
                   ))}
@@ -255,7 +256,7 @@ export default function SelfServicePage() {
               ) : (
                 <div style={{ padding: '20px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
                   <div style={{ marginBottom: 12 }}>请填写{selectedService.name}相关信息</div>
-                  <textarea rows={4} placeholder="申请说明" style={{ width: '100%', padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                  <textarea rows={4} placeholder="申请说明" value={formData['申请说明'] || ''} onChange={e => setFormData(prev => ({ ...prev, '申请说明': e.target.value }))} style={{ width: '100%', padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
                 </div>
               )}
             </div>
