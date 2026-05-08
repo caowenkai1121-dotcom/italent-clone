@@ -98,7 +98,7 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
                     <td style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-secondary)' }}>{m.system}</td>
                     <td style={{ padding: '10px 12px', fontSize: 12, color: 'var(--primary-color)' }}>{m.sync}</td>
                   </tr>
-                ))}
+                )))}
               </tbody>
             </table>
           </div>
