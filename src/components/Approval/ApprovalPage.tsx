@@ -57,10 +57,12 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
   const [processingItem, setProcessingItem] = useState<ApprovalItem | null>(null);
   const [showDelegate, setShowDelegate] = useState(false);
   const [showOpinion, setShowOpinion] = useState(false);
+  const [approvalSearch, setApprovalSearch] = useState('');
   const pageSize = 5;
 
   const statusFilter = activeStatusTab === '待处理' ? 'pending' : activeStatusTab === '已处理' ? 'done' : 'applied';
-  const filteredItems = mockItems.filter(i => i.status === statusFilter);
+  const filteredItems = mockItems.filter(i => i.status === statusFilter)
+    .filter(i => !approvalSearch || i.title.includes(approvalSearch) || i.applicant.includes(approvalSearch) || i.type.includes(approvalSearch));
   const totalPages = Math.max(1, Math.ceil(filteredItems.length / pageSize));
   const pagedItems = filteredItems.slice((page - 1) * pageSize, page * pageSize);
   const counts = { pending: mockItems.filter(i => i.status === 'pending').length, done: mockItems.filter(i => i.status === 'done').length, applied: mockItems.filter(i => i.status === 'applied').length };
@@ -117,7 +119,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="#86909c">
                   <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
                 </svg>
-                <input type="text" placeholder="搜索内容/发起人" />
+                <input type="text" placeholder="搜索内容/发起人" value={approvalSearch} onChange={e => { setApprovalSearch(e.target.value); setPage(1); }} />
                 <button className="approval-center-btn">
                   待办中心
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
