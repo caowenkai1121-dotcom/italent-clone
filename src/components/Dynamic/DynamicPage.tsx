@@ -43,6 +43,7 @@ export default function DynamicPage() {
   const [showAllAnnouncements, setShowAllAnnouncements] = useState(false);
   const [likedPosts, setLikedPosts] = useState<Set<number>>(new Set());
   const [sharedPosts, setSharedPosts] = useState<Set<number>>(new Set());
+  const [commentedPosts, setCommentedPosts] = useState<Set<number>>(new Set());
 
   const filteredPosts = feedPosts.filter(p => {
     if (activeFilter === '我发布的') return p.author === 'admin';
@@ -164,7 +165,7 @@ export default function DynamicPage() {
                   <div style={{ display: 'flex', gap: 16, fontSize: 12, color: 'var(--text-muted)' }}>
                     <span>{post.time}</span>
                     <span onClick={() => setLikedPosts(prev => { const next = new Set(prev); if (next.has(post.id)) next.delete(post.id); else next.add(post.id); return next; })} style={{ cursor: 'pointer', color: likedPosts.has(post.id) ? '#3370ff' : 'var(--text-muted)', fontWeight: likedPosts.has(post.id) ? 500 : 400 }}>👍 {post.likes + (likedPosts.has(post.id) ? 1 : 0)}</span>
-                    <span style={{ cursor: 'pointer' }}>💬 {post.comments}</span>
+                    <span onClick={() => setCommentedPosts(prev => { const next = new Set(prev); if (next.has(post.id)) next.delete(post.id); else next.add(post.id); return next; })} style={{ cursor: 'pointer', color: commentedPosts.has(post.id) ? '#3370ff' : 'var(--text-muted)' }}>💬 {post.comments + (commentedPosts.has(post.id) ? 1 : 0)}</span>
                     <span onClick={() => setSharedPosts(prev => { const next = new Set(prev); if (next.has(post.id)) next.delete(post.id); else next.add(post.id); return next; })} style={{ cursor: 'pointer', color: sharedPosts.has(post.id) ? '#00b42a' : 'var(--text-muted)' }}>{sharedPosts.has(post.id) ? '✓ 已分享' : '↗ 分享'}</span>
                   </div>
                 </div>
