@@ -7,6 +7,36 @@ import './Layout.css';
 
 const tabs = ['导航台', '首页'];
 
+const pageTitles: Record<string, { title: string; icon: string; parent?: string }> = {
+  '/': { title: '首页', icon: '🏠' },
+  '/dynamic': { title: '动态', icon: '📢', parent: '员工自助' },
+  '/schedule': { title: '日程', icon: '📅', parent: '员工自助' },
+  '/salary': { title: '我的工资', icon: '💰', parent: '员工自助' },
+  '/approval': { title: '我的审批', icon: '✅', parent: '员工自助' },
+  '/profile': { title: '我的档案', icon: '📁', parent: '员工自助' },
+  '/attendance': { title: '我的假勤', icon: '🕐', parent: '员工自助' },
+  '/self-service': { title: '自助申请', icon: '📝', parent: '员工自助' },
+  '/recruitment': { title: '我的招聘', icon: '💼', parent: '员工自助' },
+  '/sign': { title: '我的签署', icon: '✍️', parent: '员工自助' },
+  '/common': { title: '常用功能', icon: '⭐', parent: '员工自助' },
+  '/integration': { title: '我的融入计划', icon: '🎯', parent: '员工自助' },
+  '/reports': { title: '报表', icon: '📊', parent: '员工自助' },
+  '/culture': { title: '文化激励', icon: '🏆' },
+  '/open': { title: '开放应用连接', icon: '🔗' },
+  '/italent': { title: '北森iTalent', icon: '🏢' },
+  '/log': { title: '操作日志', icon: '📋' },
+  '/admin': { title: '企业设置', icon: '⚙️' },
+};
+
+function getPageInfo(path: string) {
+  const direct = pageTitles[path];
+  if (direct) return direct;
+  for (const [key, info] of Object.entries(pageTitles)) {
+    if (path.startsWith(key) && key !== '/') return { ...info, parent: info.parent };
+  }
+  return { title: '页面', icon: '📄' };
+}
+
 interface MainLayoutProps {
   children: ReactNode;
   currentPath: string;
@@ -17,6 +47,7 @@ interface MainLayoutProps {
 export default function MainLayout({ children, currentPath, onNavigate, username }: MainLayoutProps) {
   const [activeTab, setActiveTab] = useState(0);
   const [showShortcutModal, setShowShortcutModal] = useState(false);
+  const pageInfo = getPageInfo(currentPath);
 
   return (
     <ShortcutContext.Provider value={{ openShortcutModal: () => setShowShortcutModal(true) }}>
@@ -37,6 +68,14 @@ export default function MainLayout({ children, currentPath, onNavigate, username
                   {tab}
                 </button>
               ))}
+            </div>
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: 8, padding: '10px 0 4px',
+              fontSize: 13, color: 'var(--text-muted)'
+            }}>
+              <span style={{ fontSize: 16 }}>{pageInfo.icon}</span>
+              {pageInfo.parent && <><span>{pageInfo.parent}</span><span>/</span></>}
+              <span style={{ color: 'var(--text-primary)', fontWeight: 500 }}>{pageInfo.title}</span>
             </div>
             <div className="content-area">
               {children}
