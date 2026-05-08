@@ -238,9 +238,6 @@ function TagTab() {
           </tbody>
         </table>
       </div>
-    </div>
-  );
-}
 
       {showNewTag && (
         <div onClick={() => setShowNewTag(false)} style={{
