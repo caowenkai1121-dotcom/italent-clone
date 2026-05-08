@@ -49,6 +49,7 @@ const SEARCH_ITEMS = Object.entries(SHORTCUT_PATH_MAP).map(([name, path]) => ({ 
 export default function Header({ currentPath, onNavigate, username }: { currentPath: string; onNavigate: (path: string) => void; username?: string }) {
   const section = Object.entries(SECTION_MAP).find(([key]) => currentPath.startsWith(key))?.[1] || '全部菜单';
   const [showUserMenu, setShowUserMenu] = useState(false);
+  const [showSectionDropdown, setShowSectionDropdown] = useState(false);
   const [showNotify, setShowNotify] = useState(false);
   const [notifications, setNotifications] = useState(initialNotifications);
   const [searchQuery, setSearchQuery] = useState('');
@@ -96,7 +97,7 @@ export default function Header({ currentPath, onNavigate, username }: { currentP
             <text x="18" y="24" textAnchor="middle" fill="white" fontSize="20" fontWeight="bold">i</text>
           </svg>
           <div className="quick-actions">
-            <button className="section-btn">
+            <button className="section-btn" onClick={() => setShowSectionDropdown(!showSectionDropdown)}>
               {section}
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
             </button>
@@ -184,7 +185,7 @@ export default function Header({ currentPath, onNavigate, username }: { currentP
                   </div>
                 ))}
                 <div style={{ padding: '10px 16px', display: 'flex', justifyContent: 'space-between', fontSize: 12 }}>
-                  <span style={{ color: 'var(--primary-color)', cursor: 'pointer' }}>查看全部通知</span>
+                  <span style={{ color: 'var(--primary-color)', cursor: 'pointer' }} onClick={() => setNotifications(notifications.map(n => ({ ...n, unread: false })))}>查看全部通知</span>
                   <span style={{ color: 'var(--text-muted)', cursor: 'pointer' }}
                     onClick={() => setNotifications(notifications.map(n => ({ ...n, unread: false })))}>
                     全部已读
