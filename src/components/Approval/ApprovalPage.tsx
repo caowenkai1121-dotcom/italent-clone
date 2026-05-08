@@ -29,10 +29,23 @@ const mockItems: ApprovalItem[] = [
   { id: 10, title: '我的加班申请（5/1）', applicant: 'admin', type: '加班审批', date: '2026-05-01', status: 'applied', urgency: 'normal' },
 ];
 
+const delegateData = [
+  { id: 1, delegator: '李总监', delegate: 'admin', scope: '请假审批', startDate: '2026-05-10', endDate: '2026-05-15', status: '生效中' },
+  { id: 2, delegator: '张总', delegate: 'admin', scope: '全部审批', startDate: '2026-04-20', endDate: '2026-04-25', status: '已过期' },
+];
+
+const commonOpinions = [
+  { id: 1, text: '同意，请按流程执行', usedCount: 23 },
+  { id: 2, text: '已审核，建议批准', usedCount: 18 },
+  { id: 3, text: '材料齐全，予以通过', usedCount: 15 },
+  { id: 4, text: '请补充相关证明材料后重新提交', usedCount: 12 },
+  { id: 5, text: '建议进一步评估后决定', usedCount: 8 },
+];
+
 const subTabs = [
   { name: '我的待办', path: '/approval/todo', count: mockItems.filter(i => i.status === 'pending').length },
   { name: '我的申请', path: '/approval/apply', count: mockItems.filter(i => i.status === 'applied').length },
-  { name: '我的委托', path: '/approval/delegate', count: 0 },
+  { name: '我的委托', path: '/approval/delegate', count: delegateData.filter(d => d.status === '生效中').length },
   { name: '常用审批意见', path: '/approval/common' },
 ];
 
@@ -60,28 +73,30 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
         </div>
       </div>
       <div className="approval-main">
-        <div className="approval-toolbar">
-          <div className="approval-tabs">
-            {statusTabs.map(t => (
-              <button key={t} className={`approval-tab ${t === activeStatusTab ? 'active' : ''}`} onClick={() => setActiveStatusTab(t)}>
-                {t}
-              </button>
-            ))}
-          </div>
-          <div className="approval-search">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#86909c">
-              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-            </svg>
-            <input type="text" placeholder="搜索内容/发起人" />
-            <button className="approval-center-btn">
-              待办中心
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-        {filteredItems.length === 0 ? (
+        {(currentPath === '/approval/todo' || currentPath === '/approval' || currentPath === '/approval/apply') && (
+          <>
+            <div className="approval-toolbar">
+              <div className="approval-tabs">
+                {statusTabs.map(t => (
+                  <button key={t} className={`approval-tab ${t === activeStatusTab ? 'active' : ''}`} onClick={() => setActiveStatusTab(t)}>
+                    {t}
+                  </button>
+                ))}
+              </div>
+              <div className="approval-search">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#86909c">
+                  <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" placeholder="搜索内容/发起人" />
+                <button className="approval-center-btn">
+                  待办中心
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            {filteredItems.length === 0 ? (
           <div className="approval-empty">
             <svg width="60" height="60" viewBox="0 0 120 120" fill="#e5e6eb">
               <rect width="120" height="120" rx="12"/>
@@ -133,6 +148,66 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
             </div>
           </div>
         )}
+        </>
+      )}
+
+      {currentPath === '/approval/delegate' && (
+        <div>
+          <div style={{ padding: '14px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 14, fontWeight: 500 }}>委托记录</span>
+            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建委托</button>
+          </div>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>委托人</th>
+                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>被委托人</th>
+                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>委托范围</th>
+                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>生效日期</th>
+                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              {delegateData.map(d => (
+                <tr key={d.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+                  <td style={{ padding: '12px 16px', fontSize: 13 }}>{d.delegator}</td>
+                  <td style={{ padding: '12px 16px', fontSize: 13 }}>{d.delegate}</td>
+                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{d.scope}</td>
+                  <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)' }}>{d.startDate} ~ {d.endDate}</td>
+                  <td style={{ padding: '12px 16px' }}>
+                    <span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 12, background: d.status === '生效中' ? '#f0fff4' : '#f5f6f7', color: d.status === '生效中' ? '#00b42a' : 'var(--text-muted)' }}>{d.status}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div style={{ padding: '12px 0', fontSize: 12, color: 'var(--text-muted)', textAlign: 'center' }}>共 {delegateData.length} 条记录</div>
+        </div>
+      )}
+
+      {currentPath === '/approval/common' && (
+        <div>
+          <div style={{ padding: '14px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <span style={{ fontSize: 14, fontWeight: 500 }}>常用审批意见</span>
+            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新增意见</button>
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+            {commonOpinions.map((o, i) => (
+              <div key={o.id} style={{ padding: '14px 0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: i < commonOpinions.length - 1 ? '1px solid #f5f6f7' : 'none' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ width: 24, height: 24, borderRadius: '50%', background: '#f0f4ff', color: 'var(--primary-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>{o.id}</span>
+                  <span style={{ fontSize: 14 }}>{o.text}</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>使用 {o.usedCount} 次</span>
+                  <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>编辑</a>
+                  <a style={{ color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>删除</a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
       </div>
     </div>
   );
