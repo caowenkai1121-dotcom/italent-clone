@@ -56,7 +56,10 @@ export default function DynamicPage() {
     <div className="dynamic-page">
       <div className="dynamic-left">
         <div className="dynamic-card">
-          <h4>公告</h4>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <h4 style={{ margin: 0 }}>公告</h4>
+            <a style={{ fontSize: 12, color: 'var(--primary-color)', cursor: 'pointer' }}>查看全部 →</a>
+          </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             {announcements.map((a, i) => (
               <div key={i} style={{ padding: '12px 0', borderBottom: i < announcements.length - 1 ? '1px solid #f5f6f7' : 'none' }}>
