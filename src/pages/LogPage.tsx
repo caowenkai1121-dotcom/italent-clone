@@ -2,6 +2,8 @@ import { useState } from 'react';
 
 export default function LogPage() {
   const [activeTab, setActiveTab] = useState<'data' | 'checkin'>('data');
+  const [searchOp, setSearchOp] = useState('');
+  const [searchAction, setSearchAction] = useState('');
 
   const dataLogs = [
     { id: 1, operator: '张三', action: '修改', target: '员工信息', detail: '修改李四的部门信息', time: '2026-05-08 10:30:15', ip: '192.168.1.100' },
@@ -21,6 +23,12 @@ export default function LogPage() {
   const actionColors: Record<string, string> = {
     '修改': '#ff7d00', '新增': '#00b42a', '删除': '#f53f3f', '同步': '#3370ff', '导出': '#722ed1'
   };
+
+  const filteredDataLogs = dataLogs.filter(log => {
+    if (searchOp && !log.operator.toLowerCase().includes(searchOp.toLowerCase())) return false;
+    if (searchAction && log.action !== searchAction) return false;
+    return true;
+  });
 
   return (
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
@@ -43,12 +51,15 @@ export default function LogPage() {
       {activeTab === 'data' ? (
         <div style={{ background: 'white', borderRadius: 8 }}>
           <div style={{ padding: '16px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
-            <input placeholder="操作人" style={{
+            <input placeholder="操作人" value={searchOp} onChange={e => setSearchOp(e.target.value)} style={{
               padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
             }} />
-            <input placeholder="操作类型" style={{
-              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
-            }} />
+            <select value={searchAction} onChange={e => setSearchAction(e.target.value)} style={{
+              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140, color: searchAction ? 'var(--text-primary)' : 'var(--text-muted)'
+            }}>
+              <option value="">操作类型</option>
+              <option>修改</option><option>新增</option><option>删除</option><option>同步</option><option>导出</option>
+            </select>
             <input placeholder="开始日期" style={{
               padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
             }} />
@@ -56,10 +67,10 @@ export default function LogPage() {
             <input placeholder="结束日期" style={{
               padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
             }} />
-            <button style={{
-              padding: '6px 16px', background: 'var(--primary-color)', color: 'white',
-              border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer'
-            }}>查询</button>
+            <button onClick={() => { setSearchOp(''); setSearchAction(''); }} style={{
+              padding: '6px 16px', background: 'white', color: 'var(--text-secondary)',
+              border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, cursor: 'pointer'
+            }}>重置</button>
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -73,26 +84,32 @@ export default function LogPage() {
               </tr>
             </thead>
             <tbody>
-              {dataLogs.map(log => (
-                <tr key={log.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
-                  <td style={{ padding: '12px 16px', fontSize: 13 }}>{log.operator}</td>
-                  <td style={{ padding: '12px 16px' }}>
-                    <span style={{
-                      padding: '2px 8px', borderRadius: 3, fontSize: 12,
-                      background: (actionColors[log.action] || '#86909c') + '1a',
-                      color: actionColors[log.action] || '#86909c'
-                    }}>{log.action}</span>
-                  </td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{log.target}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{log.detail}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)' }}>{log.time}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'monospace' }}>{log.ip}</td>
+              {filteredDataLogs.length === 0 ? (
+                <tr>
+                  <td colSpan={6} style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配记录</td>
                 </tr>
-              ))}
+              ) : (
+                filteredDataLogs.map(log => (
+                  <tr key={log.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+                    <td style={{ padding: '12px 16px', fontSize: 13 }}>{log.operator}</td>
+                    <td style={{ padding: '12px 16px' }}>
+                      <span style={{
+                        padding: '2px 8px', borderRadius: 3, fontSize: 12,
+                        background: (actionColors[log.action] || '#86909c') + '1a',
+                        color: actionColors[log.action] || '#86909c'
+                      }}>{log.action}</span>
+                    </td>
+                    <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{log.target}</td>
+                    <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{log.detail}</td>
+                    <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)' }}>{log.time}</td>
+                    <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'monospace' }}>{log.ip}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
           <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>
-            共 {dataLogs.length} 条记录
+            共 {filteredDataLogs.length} 条记录
           </div>
         </div>
       ) : (
