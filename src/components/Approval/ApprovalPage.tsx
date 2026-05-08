@@ -56,6 +56,8 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
 
   const statusFilter = activeStatusTab === '待处理' ? 'pending' : activeStatusTab === '已处理' ? 'done' : 'applied';
   const filteredItems = mockItems.filter(i => i.status === statusFilter);
+  const counts = { pending: mockItems.filter(i => i.status === 'pending').length, done: mockItems.filter(i => i.status === 'done').length, applied: mockItems.filter(i => i.status === 'applied').length };
+
   return (
     <div className="approval-page">
       <div className="approval-sidebar">
@@ -75,6 +77,27 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
       <div className="approval-main">
         {(currentPath === '/approval/todo' || currentPath === '/approval' || currentPath === '/approval/apply') && (
           <>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12, marginBottom: 14 }}>
+              {[
+                { label: '待处理', count: counts.pending, color: '#ff7d00', bg: '#fff7e6' },
+                { label: '已处理', count: counts.done, color: '#00b42a', bg: '#f0fff4' },
+                { label: '已申请', count: counts.applied, color: '#3370ff', bg: '#f0f4ff' },
+              ].map(s => (
+                <div key={s.label} style={{
+                  background: 'white', borderRadius: 8, padding: '14px 18px',
+                  display: 'flex', alignItems: 'center', gap: 12, border: '1px solid var(--border-color)'
+                }}>
+                  <div style={{
+                    width: 40, height: 40, borderRadius: 8, display: 'flex', alignItems: 'center',
+                    justifyContent: 'center', fontSize: 18, background: s.bg, color: s.color
+                  }}>{s.count}</div>
+                  <div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{s.label}</div>
+                    <div style={{ fontSize: 18, fontWeight: 700, color: s.color }}>{s.count}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
             <div className="approval-toolbar">
               <div className="approval-tabs">
                 {statusTabs.map(t => (
