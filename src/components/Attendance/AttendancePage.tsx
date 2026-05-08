@@ -86,6 +86,7 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
   const [clockedIn, setClockedIn] = useState(false);
   const [clockTime, setClockTime] = useState('');
   const [leaveFilter, setLeaveFilter] = useState('全部');
+  const [otFilter, setOtFilter] = useState('全部');
 
   const handleClock = () => {
     const now = new Date();
@@ -297,16 +298,29 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
         ) : currentPath === '/attendance/overtime' ? (
           <div>
             <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 12 }}>加班记录</h4>
-            {renderRecordTable(
-              ['日期', '加班时长', '类型', '状态'],
-              overtimeRecords.map(r => [
-                r.date,
-                `${r.hours}小时`,
-                r.type,
-                <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
-              ]),
-              overtimeRecords.length
-            )}
+            <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+              {['全部', '工作日加班', '休息日加班'].map(t => (
+                <button key={t} onClick={() => setOtFilter(t)} style={{
+                  padding: '4px 12px', borderRadius: 4, fontSize: 12, cursor: 'pointer',
+                  border: otFilter === t ? '1px solid var(--primary-color)' : '1px solid var(--border-color)',
+                  background: otFilter === t ? 'var(--primary-color)' : 'white',
+                  color: otFilter === t ? 'white' : 'var(--text-secondary)'
+                }}>{t}</button>
+              ))}
+            </div>
+            {(() => {
+              const filtered = overtimeRecords.filter(r => otFilter === '全部' || r.type === otFilter);
+              return renderRecordTable(
+                ['日期', '加班时长', '类型', '状态'],
+                filtered.map(r => [
+                  r.date,
+                  `${r.hours}小时`,
+                  r.type,
+                  <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
+                ]),
+                filtered.length
+              );
+            })()}
           </div>
         ) : currentPath === '/attendance/travel' ? (
           <div>
