@@ -10,6 +10,9 @@ const serviceItems = [
   { name: '公出申请', icon: '🚶', desc: '外出办事申请', category: '考勤' },
   { name: '补卡申请', icon: '💳', desc: '忘记打卡补卡', category: '考勤' },
   { name: '用章申请', icon: '🔖', desc: '公章/合同章使用', category: '行政' },
+  { name: '证明开具', icon: '📜', desc: '在职/收入证明申请', category: '人事' },
+  { name: '物资申领', icon: '📦', desc: '办公用品/设备申领', category: '行政' },
+  { name: '会议室预约', icon: '🏢', desc: '预定会议室', category: '行政' },
 ];
 
 const records = [
@@ -60,10 +63,29 @@ export default function SelfServicePage() {
             </div>
           </div>
 
-          <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+          <div style={{ background: 'white', borderRadius: 8, padding: 24, marginBottom: 16 }}>
             <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>考勤申请</h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
               {serviceItems.filter(s => s.category === '考勤').map(item => (
+                <div key={item.name} style={{
+                  padding: 20, border: '1px solid var(--border-color)', borderRadius: 8,
+                  cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s'
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--primary-color)'; (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 8px rgba(51,112,255,0.1)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-color)'; (e.currentTarget as HTMLElement).style.boxShadow = 'none'; }}
+                >
+                  <span style={{ fontSize: 32, display: 'block', marginBottom: 8 }}>{item.icon}</span>
+                  <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 4 }}>{item.name}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{item.desc}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+            <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>行政申请</h4>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
+              {serviceItems.filter(s => s.category === '行政').map(item => (
                 <div key={item.name} style={{
                   padding: 20, border: '1px solid var(--border-color)', borderRadius: 8,
                   cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s'
