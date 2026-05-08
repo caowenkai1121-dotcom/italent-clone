@@ -14,6 +14,7 @@ export default function SchedulePage() {
   const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
   const [selectedEvent, setSelectedEvent] = useState<typeof events[0] | null>(null);
   const [monthOffset, setMonthOffset] = useState(0);
+  const [eventForm, setEventForm] = useState<Record<string, string>>({});
   const displayMonth = (() => {
     const d = new Date(2026, 4 + monthOffset, 1);
     return `${d.getFullYear()}年${d.getMonth() + 1}月`;
@@ -176,12 +177,12 @@ export default function SchedulePage() {
                 <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
                   <span style={{ width: 56, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
                   {f.type === 'textarea' ? (
-                    <textarea rows={3} placeholder={f.placeholder} style={{
+                    <textarea rows={3} placeholder={f.placeholder} value={eventForm[f.label] || ''} onChange={e => setEventForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{
                       flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)',
                       borderRadius: 4, fontSize: 13, resize: 'vertical'
                     }} />
                   ) : (
-                    <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} style={{
+                    <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} value={eventForm[f.label] || ''} onChange={e => setEventForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{
                       flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)',
                       borderRadius: 4, fontSize: 13
                     }} />
@@ -190,11 +191,11 @@ export default function SchedulePage() {
               ))}
             </div>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowNewEvent(false)} style={{
+              <button onClick={() => { setEventForm({}); setShowNewEvent(false); }} style={{
                 padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6,
                 background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
               }}>取消</button>
-              <button onClick={() => setShowNewEvent(false)} style={{
+              <button onClick={() => { setEventForm({}); setShowNewEvent(false); }} style={{
                 padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
                 border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
               }}>保存</button>
