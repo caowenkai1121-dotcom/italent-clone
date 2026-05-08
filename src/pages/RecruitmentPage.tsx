@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 const demands = [
   { id: 1, position: '高级前端工程师', dept: '技术部', count: 2, priority: '紧急', status: '招聘中', date: '2026-05-08', candidates: 5 },
   { id: 2, position: '产品经理', dept: '产品部', count: 1, priority: '普通', status: '招聘中', date: '2026-05-06', candidates: 3 },
@@ -27,8 +25,13 @@ const subTabs = [
   { key: 'interview', label: '我的面试' },
 ];
 
-export default function RecruitmentPage() {
-  const [activeTab, setActiveTab] = useState('demand');
+interface RecruitmentPageProps {
+  currentPath?: string;
+  onNavigate?: (path: string) => void;
+}
+
+export default function RecruitmentPage({ currentPath = '/recruitment/demand', onNavigate }: RecruitmentPageProps) {
+  const activeTab = currentPath === '/recruitment/resume' ? 'resume' : currentPath === '/recruitment/interview' ? 'interview' : 'demand';
 
   return (
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
@@ -36,7 +39,7 @@ export default function RecruitmentPage() {
 
       <div style={{ display: 'flex', gap: 0, marginBottom: 16, background: 'white', borderRadius: '8px 8px 0 0', borderBottom: '1px solid var(--border-color)' }}>
         {subTabs.map(tab => (
-          <button key={tab.key} onClick={() => setActiveTab(tab.key)} style={{
+          <button key={tab.key} onClick={() => onNavigate?.(`/recruitment/${tab.key}`)} style={{
             padding: '10px 20px', background: 'none', border: 'none', fontSize: 13,
             color: activeTab === tab.key ? 'var(--primary-color)' : 'var(--text-secondary)',
             fontWeight: activeTab === tab.key ? 500 : 400, cursor: 'pointer',

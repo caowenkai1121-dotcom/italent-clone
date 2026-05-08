@@ -130,7 +130,7 @@ export default function App() {
       case '/recruitment/demand':
       case '/recruitment/resume':
       case '/recruitment/interview':
-        return <RecruitmentPage />;
+        return <RecruitmentPage currentPath={currentPath} onNavigate={handleNavigate} />;
       case '/sign':
         return <SignPage />;
       case '/common':
