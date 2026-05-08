@@ -25,10 +25,21 @@ const feedPosts = [
   { id: 5, author: '赵六', dept: '市场部', avatar: 'Z', content: '本周五下午2点在大会议室进行Q2市场策略讨论，请大家准时参加。', time: '3小时前', likes: 6, comments: 12, type: '动态' },
 ];
 
+const feedCategories = ['我的动态', '公开动态', '工作计划', '招聘', '假勤', '薪酬', '审批中心', 'Ocean', '其他'];
+
 export default function DynamicPage() {
   const [activeFilter, setActiveFilter] = useState('全部');
+  const [activeCategory, setActiveCategory] = useState('我的动态');
 
-  const filteredPosts = activeFilter === '全部' ? feedPosts : activeFilter === '我发布的' ? feedPosts.filter(p => p.author === 'admin') : feedPosts;
+  const filteredPosts = feedPosts.filter(p => {
+    if (activeFilter === '我发布的') return p.author === 'admin';
+    if (activeFilter === '部门动态') return p.dept === '技术部';
+    return true;
+  }).filter(p => {
+    if (activeCategory === '工作计划') return p.type === '工作计划';
+    if (activeCategory === '分享' || activeCategory === '公开动态') return p.type === '分享' || p.type === '动态';
+    return true;
+  });
   return (
     <div className="dynamic-page">
       <div className="dynamic-left">
@@ -74,15 +85,9 @@ export default function DynamicPage() {
         </div>
 
         <div className="feed-tabs">
-          <button className="feed-category active">我的动态</button>
-          <button className="feed-category">公开动态</button>
-          <button className="feed-category">工作计划</button>
-          <button className="feed-category">招聘</button>
-          <button className="feed-category">假勤</button>
-          <button className="feed-category">薪酬</button>
-          <button className="feed-category">审批中心</button>
-          <button className="feed-category">Ocean</button>
-          <button className="feed-category">其他</button>
+          {feedCategories.map(cat => (
+            <button key={cat} className={`feed-category ${activeCategory === cat ? 'active' : ''}`} onClick={() => setActiveCategory(cat)}>{cat}</button>
+          ))}
         </div>
 
         <div className="feed-filters">
