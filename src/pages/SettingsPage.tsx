@@ -113,7 +113,7 @@ export default function SettingsPage() {
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, alignItems: 'center' }}>
           {saved && <span style={{ fontSize: 13, color: '#00b42a' }}>✓ 设置已保存</span>}
-          <button style={{
+          <button onClick={() => setSaved(false)} style={{
             padding: '8px 24px', background: 'white', border: '1px solid var(--border-color)',
             borderRadius: 4, fontSize: 14, cursor: 'pointer', color: 'var(--text-secondary)'
           }}>取消</button>
