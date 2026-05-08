@@ -23,6 +23,13 @@ const feedPosts = [
   { id: 3, author: '王五', dept: '设计部', avatar: 'W', content: '分享了一组最新的UI设计规范文档', time: '1小时前', likes: 15, comments: 2, type: '分享' },
   { id: 4, author: 'admin', dept: '技术部', avatar: 'A', content: '完成了本月的代码审查报告，整体质量良好。', time: '2小时前', likes: 20, comments: 7, type: '工作计划' },
   { id: 5, author: '赵六', dept: '市场部', avatar: 'Z', content: '本周五下午2点在大会议室进行Q2市场策略讨论，请大家准时参加。', time: '3小时前', likes: 6, comments: 12, type: '动态' },
+  { id: 6, author: 'HR小助手', dept: '人事部', avatar: 'H', content: '【招聘】高级前端工程师岗位已发布，欢迎内推优秀候选人！', time: '4小时前', likes: 25, comments: 8, type: '招聘' },
+  { id: 7, author: '陈八', dept: '技术部', avatar: 'C', content: '明天开始休年假5天，期间工作已交接给张三。', time: '5小时前', likes: 10, comments: 3, type: '假勤' },
+  { id: 8, author: '财务小助手', dept: '财务部', avatar: 'F', content: '5月份工资单已生成，请各位同事登录系统查看。', time: '昨天 16:30', likes: 30, comments: 15, type: '薪酬' },
+  { id: 9, author: '李总监', dept: '技术部', avatar: 'L', content: 'Q2技术规划已提交审批，请大家关注审批进度。', time: '昨天 15:20', likes: 18, comments: 6, type: '审批中心' },
+  { id: 10, author: '周九', dept: '技术部', avatar: 'Z', content: 'Ocean数据平台已上线新版数据看板，欢迎体验反馈！', time: '昨天 11:00', likes: 22, comments: 9, type: 'Ocean' },
+  { id: 11, author: '孙七', dept: '运营部', avatar: 'S', content: '下周团建活动方案投票开始啦，请大家在群里投票选择。', time: '昨天 10:15', likes: 35, comments: 20, type: '其他' },
+  { id: 12, author: '吴十', dept: '人事部', avatar: 'W', content: '【招聘】产品经理岗位本周已收到15份简历，初筛进行中。', time: '前天 09:00', likes: 14, comments: 4, type: '招聘' },
 ];
 
 const feedCategories = ['我的动态', '公开动态', '工作计划', '招聘', '假勤', '薪酬', '审批中心', 'Ocean', '其他'];
@@ -36,8 +43,11 @@ export default function DynamicPage() {
     if (activeFilter === '部门动态') return p.dept === '技术部';
     return true;
   }).filter(p => {
+    if (activeCategory === '我的动态') return true;
+    if (activeCategory === '公开动态') return p.type === '分享' || p.type === '动态';
     if (activeCategory === '工作计划') return p.type === '工作计划';
-    if (activeCategory === '分享' || activeCategory === '公开动态') return p.type === '分享' || p.type === '动态';
+    const catTypeMap: Record<string, string> = { '招聘': '招聘', '假勤': '假勤', '薪酬': '薪酬', '审批中心': '审批中心', 'Ocean': 'Ocean', '其他': '其他' };
+    if (catTypeMap[activeCategory]) return p.type === catTypeMap[activeCategory];
     return true;
   });
   return (
