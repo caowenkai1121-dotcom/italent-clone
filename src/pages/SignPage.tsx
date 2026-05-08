@@ -19,6 +19,20 @@ export default function SignPage() {
 
   return (
     <div style={{ height: '100%', maxWidth: 1100, margin: '0 auto' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 16 }}>
+        {[
+          { label: '待签署', value: signList.filter(s => s.status === '待签署').length, color: '#ff7d00', bg: '#fff7e6' },
+          { label: '已完成', value: signList.filter(s => s.status === '已完成').length, color: '#00b42a', bg: '#f0fff4' },
+          { label: '已过期', value: signList.filter(s => s.status === '已过期').length, color: '#f53f3f', bg: '#fff2f0' },
+          { label: '总计', value: signList.length, color: '#3370ff', bg: '#f0f4ff' },
+        ].map(s => (
+          <div key={s.label} style={{ background: 'white', borderRadius: 8, padding: 14, border: '1px solid var(--border-color)', textAlign: 'center' }}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{s.label}</div>
+            <div style={{ fontSize: 24, fontWeight: 700, color: s.color }}>{s.value}</div>
+          </div>
+        ))}
+      </div>
+
       <div style={{ background: 'white', borderRadius: 8 }}>
         <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border-color)' }}>
           <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>我的签署</h3>
