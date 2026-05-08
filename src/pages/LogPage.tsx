@@ -4,6 +4,8 @@ export default function LogPage() {
   const [activeTab, setActiveTab] = useState<'data' | 'checkin'>('data');
   const [searchOp, setSearchOp] = useState('');
   const [searchAction, setSearchAction] = useState('');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
 
   const dataLogs = [
     { id: 1, operator: '张三', action: '修改', target: '员工信息', detail: '修改李四的部门信息', time: '2026-05-08 10:30:15', ip: '192.168.1.100' },
@@ -27,6 +29,8 @@ export default function LogPage() {
   const filteredDataLogs = dataLogs.filter(log => {
     if (searchOp && !log.operator.toLowerCase().includes(searchOp.toLowerCase())) return false;
     if (searchAction && log.action !== searchAction) return false;
+    if (dateFrom && log.time < dateFrom) return false;
+    if (dateTo && log.time > dateTo + ' 23:59:59') return false;
     return true;
   });
 
@@ -60,14 +64,14 @@ export default function LogPage() {
               <option value="">操作类型</option>
               <option>修改</option><option>新增</option><option>删除</option><option>同步</option><option>导出</option>
             </select>
-            <input placeholder="开始日期" style={{
+            <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} style={{
               padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
             }} />
             <span style={{ color: 'var(--text-muted)', fontSize: 13, padding: '6px 4px' }}>—</span>
-            <input placeholder="结束日期" style={{
+            <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} style={{
               padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
             }} />
-            <button onClick={() => { setSearchOp(''); setSearchAction(''); }} style={{
+            <button onClick={() => { setSearchOp(''); setSearchAction(''); setDateFrom(''); setDateTo(''); }} style={{
               padding: '6px 16px', background: 'white', color: 'var(--text-secondary)',
               border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, cursor: 'pointer'
             }}>重置</button>
