@@ -32,6 +32,9 @@ export default function IntegrationPage() {
             <div style={{ fontSize: 12, opacity: 0.8, marginTop: 4 }}>整体进度</div>
           </div>
         </div>
+        <div style={{ marginTop: 12, height: 6, background: 'rgba(255,255,255,0.25)', borderRadius: 3, overflow: 'hidden' }}>
+          <div style={{ height: '100%', width: `${Math.round(doneCount / tasks.length * 100)}%`, background: 'white', borderRadius: 3, transition: 'width 0.5s' }} />
+        </div>
       </div>
 
       <div style={{ background: 'var(--white)', borderRadius: 8, padding: 24 }}>
