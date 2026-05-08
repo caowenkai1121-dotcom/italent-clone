@@ -81,7 +81,13 @@ export default function ProfilePage() {
       </div>
 
       <div className="profile-info-card" style={{ marginBottom: 16 }}>
-        <h4>合同信息</h4>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+          <h4 style={{ margin: 0 }}>合同信息</h4>
+          <div style={{ display: 'flex', gap: 8 }}>
+            <button style={{ padding: '5px 14px', border: '1px solid var(--primary-color)', borderRadius: 4, background: 'white', color: 'var(--primary-color)', fontSize: 12, cursor: 'pointer' }}>预览合同</button>
+            <button style={{ padding: '5px 14px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer' }}>下载合同</button>
+          </div>
+        </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px 24px', fontSize: 13 }}>
           {[
             { label: '合同类型', value: '无固定期限劳动合同', color: '#3370ff' },
