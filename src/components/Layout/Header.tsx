@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useShortcut } from './ShortcutContext';
 import './Layout.css';
 
@@ -44,11 +44,20 @@ const SECTION_MAP: Record<string, string> = {
   '/log': '操作日志', '/admin': '企业设置',
 };
 
+const SEARCH_ITEMS = Object.entries(SHORTCUT_PATH_MAP).map(([name, path]) => ({ name, path }));
+
 export default function Header({ currentPath, onNavigate, username }: { currentPath: string; onNavigate: (path: string) => void; username?: string }) {
   const section = Object.entries(SECTION_MAP).find(([key]) => currentPath.startsWith(key))?.[1] || '全部菜单';
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [showNotify, setShowNotify] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showSearchResults, setShowSearchResults] = useState(false);
+  const searchRef = useRef<HTMLDivElement>(null);
   const { openShortcutModal } = useShortcut();
+
+  const searchResults = searchQuery.trim()
+    ? SEARCH_ITEMS.filter(item => item.name.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 8)
+    : [];
 
   const [shortcuts, setShortcuts] = useState<ShortcutItem[]>(() => {
     const saved = localStorage.getItem('shortcuts');
@@ -116,12 +125,35 @@ export default function Header({ currentPath, onNavigate, username }: { currentP
       </div>
 
       <div className="header-center">
-        <div className="header-search">
+        <div className="header-search" ref={searchRef}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="#86909c">
             <path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
           </svg>
-          <input type="text" placeholder=" " />
-          <span className="search-hint">搜索菜单/同事</span>
+          <input
+            type="text"
+            placeholder="搜索菜单/同事"
+            value={searchQuery}
+            onChange={e => { setSearchQuery(e.target.value); setShowSearchResults(true); }}
+            onFocus={() => setShowSearchResults(true)}
+            onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
+            onKeyDown={e => { if (e.key === 'Enter' && searchResults.length > 0) { onNavigate(searchResults[0].path); setSearchQuery(''); setShowSearchResults(false); } }}
+          />
+          {showSearchResults && searchResults.length > 0 && (
+            <div style={{
+              position: 'absolute', top: '100%', left: 0, right: 0, background: 'white',
+              borderRadius: '0 0 8px 8px', boxShadow: '0 4px 16px rgba(0,0,0,0.1)',
+              zIndex: 200, border: '1px solid var(--border-color)', borderTop: 'none', overflow: 'hidden'
+            }}>
+              {searchResults.map(item => (
+                <div key={item.path} style={{
+                  padding: '8px 16px', fontSize: 13, cursor: 'pointer',
+                  color: 'var(--text-secondary)', borderBottom: '1px solid #f5f6f7'
+                }} onMouseDown={() => { onNavigate(item.path); setSearchQuery(''); setShowSearchResults(false); }}>
+                  {item.name}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="header-icons">
