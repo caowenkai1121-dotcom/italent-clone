@@ -120,7 +120,7 @@ export default function SchedulePage() {
               <div>
                 <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 10 }}>本周日程</h4>
                 {events.map(e => (
-                  <div key={e.id} style={{
+                  <div key={e.id} onClick={() => setSelectedEvent(e)} style={{
                     padding: '10px 14px', borderRadius: 6, fontSize: 13,
                     background: e.bg, borderLeft: '3px solid ' + e.color,
                     cursor: 'pointer', marginBottom: 8
