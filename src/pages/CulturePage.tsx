@@ -174,6 +174,7 @@ function BlessingTab() {
 
 function MedalTab() {
   const [showNewMedal, setShowNewMedal] = useState(false);
+  const [selectedMedal, setSelectedMedal] = useState<typeof medals[0] | null>(null);
   return (
     <div>
       <div style={{ display: 'flex', gap: 14, marginBottom: 16 }}>
@@ -181,7 +182,7 @@ function MedalTab() {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
         {medals.map(m => (
-          <div key={m.name} style={{
+          <div key={m.name} onClick={() => setSelectedMedal(m)} style={{
             background: 'white', borderRadius: 8, padding: 20, display: 'flex',
             alignItems: 'center', gap: 16, border: '1px solid var(--border-color)',
             cursor: 'pointer', transition: 'box-shadow 0.2s'
@@ -244,6 +245,52 @@ function MedalTab() {
               <button onClick={() => setShowNewMedal(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
               <button onClick={() => setShowNewMedal(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>创建</button>
             </div>
+          </div>
+        </div>
+      )}
+      {selectedMedal && (
+        <div onClick={() => setSelectedMedal(null)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 420, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{
+                  width: 48, height: 48, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  fontSize: 26,
+                  background: selectedMedal.level === '金' ? '#fff7e6' : selectedMedal.level === '银' ? '#f5f6f7' : '#fff7e6'
+                }}>{selectedMedal.icon}</div>
+                <div>
+                  <h3 style={{ fontSize: 16, fontWeight: 600 }}>{selectedMedal.name}</h3>
+                  <span style={{
+                    padding: '1px 6px', borderRadius: 3, fontSize: 11,
+                    background: selectedMedal.level === '金' ? '#fff7e6' : selectedMedal.level === '银' ? '#f5f6f7' : '#fff7e6',
+                    color: selectedMedal.level === '金' ? '#ff7d00' : selectedMedal.level === '银' ? '#86909c' : '#c9cdd4'
+                  }}>{selectedMedal.level}勋章</span>
+                </div>
+              </div>
+              <button onClick={() => setSelectedMedal(null)} style={{
+                background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--text-muted)', padding: 4
+              }}>×</button>
+            </div>
+            <div style={{ background: '#fafbfc', borderRadius: 8, padding: 16, marginBottom: 16 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13 }}>
+                <span style={{ color: 'var(--text-muted)' }}>描述</span>
+                <span>{selectedMedal.desc}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
+                <span style={{ color: 'var(--text-muted)' }}>获得人数</span>
+                <span style={{ color: 'var(--primary-color)', fontWeight: 500 }}>{selectedMedal.count}人</span>
+              </div>
+            </div>
+            <button onClick={() => setSelectedMedal(null)} style={{
+              width: '100%', padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
+              border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
+            }}>关闭</button>
           </div>
         </div>
       )}
