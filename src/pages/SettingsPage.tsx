@@ -18,6 +18,7 @@ export default function SettingsPage() {
   const [pwdComplexity, setPwdComplexity] = useState('中（8位以上含字母数字）');
   const [lockPolicy, setLockPolicy] = useState('5次失败后锁定30分钟');
   const [sessionTimeout, setSessionTimeout] = useState('4小时');
+  const [passwordForm, setPasswordForm] = useState<Record<string, string>>({});
 
   return (
     <div style={{ height: '100%', maxWidth: 1000, margin: '0 auto' }}>
@@ -110,7 +111,7 @@ export default function SettingsPage() {
             ].map(f => (
               <div key={f.label} style={{ display: 'contents' }}>
                 <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>{f.label}</span>
-                <input type="password" placeholder={f.placeholder} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                <input type="password" placeholder={f.placeholder} value={passwordForm[f.label] || ''} onChange={e => setPasswordForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
               </div>
             ))}
           </div>
@@ -118,11 +119,11 @@ export default function SettingsPage() {
 
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 12, alignItems: 'center' }}>
           {saved && <span style={{ fontSize: 13, color: '#00b42a' }}>✓ 设置已保存</span>}
-          <button onClick={() => setSaved(false)} style={{
+          <button onClick={() => { setSaved(false); setPasswordForm({}); }} style={{
             padding: '8px 24px', background: 'white', border: '1px solid var(--border-color)',
             borderRadius: 4, fontSize: 14, cursor: 'pointer', color: 'var(--text-secondary)'
           }}>取消</button>
-          <button onClick={() => setSaved(true)} style={{
+          <button onClick={() => { setSaved(true); setPasswordForm({}); }} style={{
             padding: '8px 24px', background: 'var(--primary-color)', color: 'white',
             border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer'
           }}>保存设置</button>
