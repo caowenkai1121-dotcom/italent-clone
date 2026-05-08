@@ -269,6 +269,7 @@ function UsersPage() {
 }
 
 function PermissionsPage() {
+  const [expandedRole, setExpandedRole] = useState<number | null>(null);
   return (
     <div style={{ background: 'white', borderRadius: 8 }}>
       <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between' }}>
@@ -283,19 +284,34 @@ function PermissionsPage() {
         </thead>
         <tbody>
           {roleData.map(r => (
-            <tr key={r.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+            <>
+            <tr key={r.id} onClick={() => setExpandedRole(expandedRole === r.id ? null : r.id)} style={{ borderBottom: '1px solid #f5f6f7', cursor: 'pointer' }}>
               <td style={{ ...tdStyle, fontWeight: 500 }}>{r.name}</td>
               <td style={tdStyle}>{r.users}</td>
               <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{r.desc}</td>
               <td style={tdStyle}>
                 <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
-                  {r.permissions.map(p => (
+                  {r.permissions.slice(0, 3).map(p => (
                     <span key={p} style={{ padding: '1px 6px', background: '#f0f4ff', color: 'var(--primary-color)', borderRadius: 3, fontSize: 11 }}>{p}</span>
                   ))}
+                  {r.permissions.length > 3 && <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>+{r.permissions.length - 3}</span>}
                 </div>
               </td>
               <td style={tdStyle}><a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>编辑</a></td>
             </tr>
+            {expandedRole === r.id && (
+              <tr key={`exp-${r.id}`}>
+                <td colSpan={5} style={{ padding: '12px 20px', background: '#fafbfc', borderBottom: '1px solid var(--border-color)' }}>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>全部权限：</div>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {r.permissions.map(p => (
+                      <span key={p} style={{ padding: '2px 8px', background: '#f0f4ff', color: 'var(--primary-color)', borderRadius: 3, fontSize: 12 }}>{p}</span>
+                    ))}
+                  </div>
+                </td>
+              </tr>
+            )}
+            </>
           ))}
         </tbody>
       </table>
