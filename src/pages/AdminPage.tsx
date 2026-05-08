@@ -43,6 +43,11 @@ const orgData = [
   { id: 3, name: '深圳办事处', manager: '吴总', count: 25 },
 ];
 
+const quickEntryMap: Record<string, string> = {
+  '用户管理': '/admin/users', '权限管理': '/admin/permissions', '组织架构': '/admin/org',
+  '数据导入': '/admin/import', '企业安全': '/admin/security', '日志审计': '/admin/audit',
+};
+
 export default function AdminPage({ currentPath = '/admin', onNavigate }: { currentPath?: string; onNavigate?: (path: string) => void }) {
   return (
     <div style={{ height: '100%', maxWidth: 1300, margin: '0 auto' }}>
@@ -60,7 +65,7 @@ export default function AdminPage({ currentPath = '/admin', onNavigate }: { curr
         ))}
       </div>
 
-      {currentPath === '/admin' && <Dashboard />}
+      {currentPath === '/admin' && <Dashboard onNavigate={onNavigate} />}
       {currentPath === '/admin/users' && <UsersPage />}
       {currentPath === '/admin/permissions' && <PermissionsPage />}
       {currentPath === '/admin/org' && <OrgPage />}
@@ -76,7 +81,7 @@ export default function AdminPage({ currentPath = '/admin', onNavigate }: { curr
   );
 }
 
-function Dashboard() {
+function Dashboard({ onNavigate }: { onNavigate?: (path: string) => void }) {
   const stats = [
     { label: '用户总数', value: '156', color: '#3370ff' },
     { label: '活跃用户', value: '89', color: '#00b42a' },
@@ -103,7 +108,7 @@ function Dashboard() {
               <div key={item} style={{
                 padding: '14px 12px', border: '1px solid var(--border-color)', borderRadius: 6,
                 textAlign: 'center', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
-              }}>{item}</div>
+              }} onClick={() => onNavigate?.(quickEntryMap[item] || '/admin')}>{item}</div>
             ))}
           </div>
         </div>
