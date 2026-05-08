@@ -23,6 +23,7 @@ const categories = [...new Set(reports.map(r => r.category))];
 export default function ReportsPage({ currentPath = '/reports', onNavigate }: { currentPath?: string; onNavigate?: (path: string) => void }) {
   const isSubscription = currentPath === '/reports/subscription';
   const [selectedReport, setSelectedReport] = useState<typeof reports[0] | null>(null);
+  const [exported, setExported] = useState(false);
 
   return (
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
@@ -108,46 +109,67 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
         <div style={{
           position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', display: 'flex',
           alignItems: 'center', justifyContent: 'center', zIndex: 1000
-        }} onClick={() => setSelectedReport(null)}>
+        }} onClick={() => { setSelectedReport(null); setExported(false); }}>
           <div style={{
             background: 'white', borderRadius: 12, width: 560, padding: 28,
             boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
           }} onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span style={{ fontSize: 28 }}>{selectedReport.icon}</span>
-                <div>
-                  <h3 style={{ fontSize: 16, fontWeight: 600 }}>{selectedReport.name}</h3>
-                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{selectedReport.category}</span>
+            {exported ? (
+              <div style={{ textAlign: 'center', padding: '20px 0' }}>
+                <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#f0fff4', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="#00b42a"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                 </div>
+                <h4 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>报表导出成功</h4>
+                <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20 }}>
+                  {selectedReport.name} 已开始导出，文件将发送至您的邮箱。
+                </p>
+                <button onClick={() => { setSelectedReport(null); setExported(false); }} style={{
+                  padding: '8px 28px', background: 'var(--primary-color)', color: 'white',
+                  border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer'
+                }}>确定</button>
               </div>
-              <button onClick={() => setSelectedReport(null)} style={{
-                background: 'none', border: 'none', fontSize: 20, cursor: 'pointer',
-                color: 'var(--text-muted)', padding: 4, lineHeight: 1
-              }}>×</button>
-            </div>
-            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>{selectedReport.desc}</p>
-            <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: 16 }}>
-              <div style={{ fontSize: 13, marginBottom: 12 }}>
-                <span style={{ color: 'var(--text-muted)' }}>数据范围：</span>最近6个月
-              </div>
-              <div style={{ fontSize: 13, marginBottom: 12 }}>
-                <span style={{ color: 'var(--text-muted)' }}>更新频率：</span>每日
-              </div>
-              <div style={{ fontSize: 13, marginBottom: 12 }}>
-                <span style={{ color: 'var(--text-muted)' }}>报表格式：</span>Excel / PDF
-              </div>
-            </div>
-            <div style={{ display: 'flex', gap: 10, marginTop: 20, justifyContent: 'flex-end' }}>
-              <button style={{
-                padding: '8px 18px', border: '1px solid var(--border-color)', borderRadius: 4,
-                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
-              }} onClick={() => setSelectedReport(null)}>取消</button>
-              <button style={{
-                padding: '8px 18px', background: 'var(--primary-color)', color: 'white',
-                border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer'
-              }}>导出报表</button>
-            </div>
+            ) : (
+              <>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <span style={{ fontSize: 28 }}>{selectedReport.icon}</span>
+                    <div>
+                      <h3 style={{ fontSize: 16, fontWeight: 600 }}>{selectedReport.name}</h3>
+                      <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{selectedReport.category}</span>
+                    </div>
+                  </div>
+                  <button onClick={() => { setSelectedReport(null); setExported(false); }} style={{
+                    background: 'none', border: 'none', fontSize: 20, cursor: 'pointer',
+                    color: 'var(--text-muted)', padding: 4, lineHeight: 1
+                  }}>×</button>
+                </div>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>{selectedReport.desc}</p>
+                <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: 16 }}>
+                  <div style={{ fontSize: 13, marginBottom: 12 }}>
+                    <span style={{ color: 'var(--text-muted)' }}>数据范围：</span>最近6个月
+                  </div>
+                  <div style={{ fontSize: 13, marginBottom: 12 }}>
+                    <span style={{ color: 'var(--text-muted)' }}>更新频率：</span>每日
+                  </div>
+                  <div style={{ fontSize: 13, marginBottom: 12 }}>
+                    <span style={{ color: 'var(--text-muted)' }}>报表格式：</span>
+                    <select style={{ marginLeft: 8, padding: '4px 8px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12 }}>
+                      <option>Excel</option><option>PDF</option>
+                    </select>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 10, marginTop: 20, justifyContent: 'flex-end' }}>
+                  <button style={{
+                    padding: '8px 18px', border: '1px solid var(--border-color)', borderRadius: 4,
+                    background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+                  }} onClick={() => { setSelectedReport(null); setExported(false); }}>取消</button>
+                  <button onClick={() => setExported(true)} style={{
+                    padding: '8px 18px', background: 'var(--primary-color)', color: 'white',
+                    border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer'
+                  }}>导出报表</button>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
