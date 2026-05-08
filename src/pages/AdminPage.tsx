@@ -302,17 +302,26 @@ function PermissionsPage() {
 }
 
 function OrgPage() {
+  const [expanded, setExpanded] = useState<Set<number>>(new Set(orgData.map(o => o.id)));
+
+  const toggle = (id: number) => setExpanded(prev => {
+    const next = new Set(prev);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    return next;
+  });
+
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
       <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 16 }}>组织架构树</div>
       {orgData.map(org => (
         <div key={org.id} style={{ marginBottom: 12 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: '#f0f4ff', borderRadius: 6, marginBottom: 4 }}>
+          <div onClick={() => toggle(org.id)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: '#f0f4ff', borderRadius: 6, marginBottom: 4, cursor: 'pointer', userSelect: 'none' }}>
+            <span style={{ fontSize: 12, transition: 'transform 0.2s', display: 'inline-block', transform: expanded.has(org.id) ? 'rotate(90deg)' : 'rotate(0deg)' }}>▶</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="#3370ff"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
             <span style={{ fontSize: 14, fontWeight: 500 }}>{org.name}</span>
             <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{org.manager} · {org.count}人</span>
           </div>
-          {org.children?.map(child => (
+          {expanded.has(org.id) && org.children?.map(child => (
             <div key={child.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px 8px 40px', borderBottom: '1px solid #f5f6f7', fontSize: 13 }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="#86909c"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
               <span>{child.name}</span>
