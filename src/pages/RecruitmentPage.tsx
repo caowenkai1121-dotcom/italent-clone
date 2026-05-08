@@ -37,6 +37,26 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
       <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>我的招聘</h3>
 
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 16 }}>
+        {[
+          { label: '招聘中需求', value: demands.filter(d => d.status === '招聘中').length, color: '#3370ff', bg: '#f0f4ff', icon: '📋' },
+          { label: '待处理简历', value: resumes.filter(r => r.status === '待筛选').length, color: '#ff7d00', bg: '#fff7e6', icon: '📄' },
+          { label: '待面试', value: interviews.filter(iv => iv.status === '待面试').length, color: '#00b42a', bg: '#f0fff4', icon: '🎯' },
+          { label: '本月入职', value: resumes.filter(r => r.status === '已录用').length, color: '#722ed1', bg: '#f5f0ff', icon: '✅' },
+        ].map(s => (
+          <div key={s.label} style={{
+            background: 'white', borderRadius: 8, padding: 14, border: '1px solid var(--border-color)',
+            display: 'flex', alignItems: 'center', gap: 12
+          }}>
+            <div style={{ width: 40, height: 40, borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 18, background: s.bg }}>{s.icon}</div>
+            <div>
+              <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{s.label}</div>
+              <div style={{ fontSize: 20, fontWeight: 700, color: s.color }}>{s.value}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
       <div style={{ display: 'flex', gap: 0, marginBottom: 16, background: 'white', borderRadius: '8px 8px 0 0', borderBottom: '1px solid var(--border-color)' }}>
         {subTabs.map(tab => (
           <button key={tab.key} onClick={() => onNavigate?.(`/recruitment/${tab.key}`)} style={{
