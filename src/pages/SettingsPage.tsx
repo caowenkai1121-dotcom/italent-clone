@@ -12,6 +12,12 @@ const notificationToggles = [
 export default function SettingsPage() {
   const [saved, setSaved] = useState(false);
   const [notifToggles, setNotifToggles] = useState(notificationToggles);
+  const [appName, setAppName] = useState('iTalent');
+  const [language, setLanguage] = useState('简体中文');
+  const [timezone, setTimezone] = useState('(GMT+08:00) 北京时间');
+  const [pwdComplexity, setPwdComplexity] = useState('中（8位以上含字母数字）');
+  const [lockPolicy, setLockPolicy] = useState('5次失败后锁定30分钟');
+  const [sessionTimeout, setSessionTimeout] = useState('4小时');
 
   return (
     <div style={{ height: '100%', maxWidth: 1000, margin: '0 auto' }}>
@@ -22,16 +28,15 @@ export default function SettingsPage() {
           <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>基本设置</h4>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px 0', fontSize: 13 }}>
             <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>应用名称</span>
-            <input style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}
-              defaultValue="iTalent" />
+            <input value={appName} onChange={e => setAppName(e.target.value)} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
             <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>默认语言</span>
-            <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+            <select value={language} onChange={e => setLanguage(e.target.value)} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
               <option>简体中文</option>
               <option>English</option>
               <option>繁體中文</option>
             </select>
             <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>时区</span>
-            <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+            <select value={timezone} onChange={e => setTimezone(e.target.value)} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
               <option>(GMT+08:00) 北京时间</option>
               <option>(GMT+09:00) 东京时间</option>
               <option>(GMT+00:00) 伦敦时间</option>
@@ -75,19 +80,19 @@ export default function SettingsPage() {
           <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>安全设置</h4>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px 0', fontSize: 13 }}>
             <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>密码复杂度</span>
-            <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+            <select value={pwdComplexity} onChange={e => setPwdComplexity(e.target.value)} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
               <option>中（8位以上含字母数字）</option>
               <option>高（8位以上含大小写字母数字符号）</option>
               <option>低（6位以上）</option>
             </select>
             <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>登录失败锁定</span>
-            <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+            <select value={lockPolicy} onChange={e => setLockPolicy(e.target.value)} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
               <option>5次失败后锁定30分钟</option>
               <option>3次失败后锁定15分钟</option>
               <option>不锁定</option>
             </select>
             <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>会话超时</span>
-            <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+            <select value={sessionTimeout} onChange={e => setSessionTimeout(e.target.value)} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
               <option>4小时</option>
               <option>2小时</option>
               <option>8小时</option>
