@@ -80,6 +80,25 @@ export default function ProfilePage() {
         </div>
       </div>
 
+      <div className="profile-info-card" style={{ marginBottom: 16 }}>
+        <h4>合同信息</h4>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px 24px', fontSize: 13 }}>
+          {[
+            { label: '合同类型', value: '无固定期限劳动合同', color: '#3370ff' },
+            { label: '合同开始日期', value: '2024-01-15', color: 'var(--text-secondary)' },
+            { label: '合同结束日期', value: '——', color: 'var(--text-muted)' },
+            { label: '试用期结束', value: '2024-04-15', color: 'var(--text-secondary)' },
+            { label: '签订次数', value: '第1次', color: 'var(--text-secondary)' },
+            { label: '合同状态', value: '生效中', color: '#00b42a' },
+          ].map(item => (
+            <div key={item.label}>
+              <span style={{ color: 'var(--text-muted)', display: 'block', marginBottom: 4 }}>{item.label}</span>
+              <span style={{ fontWeight: 500, color: item.color }}>{item.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="profile-tabs-card">
         <div className="profile-tabs">
           {[
