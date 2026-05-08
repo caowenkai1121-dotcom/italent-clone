@@ -603,6 +603,7 @@ function FlowPage({ isNew }: { isNew: boolean }) {
   const [showNewFlow, setShowNewFlow] = useState(false);
   const [editedFlowNames, setEditedFlowNames] = useState<Set<string>>(new Set());
   const [deletedFlowNames, setDeletedFlowNames] = useState<Set<string>>(new Set());
+  const [flowForm, setFlowForm] = useState<Record<string, string>>({});
   const flows = [
     { name: '请假审批流程', nodes: 5, status: '启用中', updatedAt: '2026-05-01' },
     { name: '报销审批流程', nodes: 7, status: '启用中', updatedAt: '2026-04-28' },
@@ -674,18 +675,18 @@ function FlowPage({ isNew }: { isNew: boolean }) {
                 <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
                   {f.type === 'select' ? (
-                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                    <select value={flowForm[f.label] || ''} onChange={e => setFlowForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                       {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                     </select>
                   ) : (
-                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} value={flowForm[f.label] || ''} onChange={e => setFlowForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowNewFlow(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowNewFlow(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
+              <button onClick={() => { setFlowForm({}); setShowNewFlow(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => { setFlowForm({}); setShowNewFlow(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
             </div>
           </div>
         </div>
