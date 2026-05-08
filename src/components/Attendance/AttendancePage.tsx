@@ -47,6 +47,16 @@ const outRecords = [
 ];
 
 const mayFirstDay = 4; // 2026-05-01 is Thursday (0=Sun, 1=Mon... 4=Thu)
+const calendarStatus: Record<number, string> = {
+  1: 'holiday', 2: 'holiday', 3: 'holiday', 10: 'leave', 11: 'leave', 12: 'leave',
+  15: 'travel', 16: 'travel', 17: 'travel', 5: 'overtime', 20: 'overtime',
+};
+const statusDots: Record<string, { color: string; label: string }> = {
+  leave: { color: '#ff7d00', label: '休假' },
+  travel: { color: '#3370ff', label: '出差' },
+  overtime: { color: '#00b42a', label: '加班' },
+  holiday: { color: '#f53f3f', label: '节假日' },
+};
 
 function renderRecordTable(columns: string[], rows: React.ReactNode[][], total: number) {
   return (
@@ -135,13 +145,29 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
                   const dow = (mayFirstDay + i - 1) % 7 + 1;
                   const isWeekend = dow >= 6;
                   const isToday = day === 8;
+                  const status = calendarStatus[day];
                   return (
                     <div key={day} className={`cal-day ${isToday ? 'today' : ''} ${isWeekend ? 'weekend' : ''}`}>
-                      {day}
+                      <span>{day}</span>
+                      {status && (
+                        <span style={{
+                          display: 'block', width: 5, height: 5, borderRadius: '50%',
+                          background: statusDots[status]?.color || '#86909c', margin: '2px auto 0'
+                        }} title={statusDots[status]?.label} />
+                      )}
                     </div>
                   );
                 })}
               </div>
+            </div>
+
+            <div style={{ display: 'flex', gap: 16, marginTop: 8, fontSize: 11, color: 'var(--text-muted)' }}>
+              {Object.entries(statusDots).map(([key, val]) => (
+                <span key={key} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: val.color, display: 'inline-block' }} />
+                  {val.label}
+                </span>
+              ))}
             </div>
 
             <div style={{ marginTop: 20 }}>
