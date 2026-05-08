@@ -28,6 +28,13 @@ const SHORTCUT_PATH_MAP: Record<string, string> = {
   '打赏管理': '/culture/reward',
 };
 
+const notifications = [
+  { id: 1, title: '张三提交了请假申请', desc: '年假5天（5/10-5/14）', time: '5分钟前', unread: true },
+  { id: 2, title: '李四的报销单已通过', desc: '差旅费报销￥3,200', time: '30分钟前', unread: true },
+  { id: 3, title: '系统通知：Q2绩效考核启动', desc: '请在5月20日前完成自评', time: '1小时前', unread: false },
+  { id: 4, title: '王五@了你', desc: '在动态中提到了你', time: '2小时前', unread: false },
+];
+
 const SECTION_MAP: Record<string, string> = {
   '/dynamic': '员工自助', '/schedule': '员工自助', '/salary': '员工自助',
   '/approval': '员工自助', '/profile': '员工自助', '/attendance': '员工自助',
@@ -120,11 +127,31 @@ export default function Header({ currentPath, onNavigate, username }: { currentP
         <div className="header-icons">
           <div className="icon-badge-wrapper" onClick={() => setShowNotify(!showNotify)}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="#4e5969"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-            <span className="icon-badge">0</span>
+            {notifications.filter(n => n.unread).length > 0 && (
+              <span className="icon-badge">{notifications.filter(n => n.unread).length}</span>
+            )}
             {showNotify && (
-              <div className="dropdown-panel notify-panel">
-                <div className="panel-header">通知</div>
-                <div className="panel-empty">暂无新通知</div>
+              <div className="dropdown-panel notify-panel" style={{ width: 320 }}>
+                <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span>通知</span>
+                  <span style={{ fontSize: 12, color: 'var(--primary-color)', cursor: 'pointer', fontWeight: 400 }}>全部已读</span>
+                </div>
+                {notifications.map(n => (
+                  <div key={n.id} style={{
+                    padding: '12px 16px', borderBottom: '1px solid #f5f6f7', cursor: 'pointer',
+                    background: n.unread ? '#fafbfc' : 'white'
+                  }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      {n.unread && <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#f53f3f', flexShrink: 0 }} />}
+                      <span style={{ fontSize: 13, fontWeight: n.unread ? 500 : 400 }}>{n.title}</span>
+                    </div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4, marginLeft: 14 }}>{n.desc}</div>
+                    <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 2, marginLeft: 14 }}>{n.time}</div>
+                  </div>
+                ))}
+                <div style={{ padding: '10px 16px', textAlign: 'center', fontSize: 12, color: 'var(--primary-color)', cursor: 'pointer' }}>
+                  查看全部通知
+                </div>
               </div>
             )}
           </div>
