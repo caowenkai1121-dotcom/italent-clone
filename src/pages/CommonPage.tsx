@@ -53,6 +53,11 @@ export default function CommonPage({ currentPath = '/common', onNavigate }: { cu
   const active = tabs.find(t => t.key === currentPath) || tabs[0];
   const fields = fieldConfigs[currentPath] || transferFields;
   const [submitted, setSubmitted] = useState(false);
+  const [formData, setFormData] = useState<Record<string, string>>(() => {
+    const init: Record<string, string> = {};
+    fields.forEach(f => { init[f.label] = f.value || ''; });
+    return init;
+  });
 
   if (submitted) {
     return (
@@ -103,16 +108,16 @@ export default function CommonPage({ currentPath = '/common', onNavigate }: { cu
             <div key={f.label} style={{ display: 'contents' }}>
               <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>{f.label}</span>
               {f.type === 'select' ? (
-                <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                <select value={formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                   <option value="">请选择</option>
                   {f.options?.map(o => <option key={o}>{o}</option>)}
                 </select>
               ) : f.type === 'textarea' ? (
-                <textarea rows={3} placeholder="请输入" style={{ padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                <textarea rows={3} placeholder="请输入" value={formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
               ) : f.type === 'date' ? (
-                <input type="date" style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                <input type="date" value={formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
               ) : (
-                <input readOnly={!!f.value} defaultValue={f.value} placeholder="请输入" style={{
+                <input readOnly={!!f.value} value={f.value || formData[f.label] || ''} onChange={e => setFormData(prev => ({ ...prev, [f.label]: e.target.value }))} placeholder="请输入" style={{
                   padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13,
                   background: f.value ? '#fafbfc' : 'white', color: f.value ? 'var(--text-secondary)' : undefined
                 }} />
