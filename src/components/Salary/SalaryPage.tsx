@@ -5,13 +5,6 @@ export default function SalaryPage() {
   const [expandedMonth, setExpandedMonth] = useState<string | null>(null);
   const [selectedYear, setSelectedYear] = useState('2026');
 
-  const years = [...new Set(months.map(m => m.month.split('-')[0]))];
-  const filteredMonths = months.filter(m => m.month.startsWith(selectedYear));
-  const ytdGross = filteredMonths.reduce((s, m) => s + parseFloat(m.gross.replace(/,/g, '')), 0);
-  const ytdNet = filteredMonths.reduce((s, m) => s + parseFloat(m.net.replace(/,/g, '')), 0);
-  const ytdMonths = filteredMonths.length;
-  const avgGross = ytdMonths > 0 ? ytdGross / ytdMonths : 0;
-
   const months = [
     { month: '2026-04', gross: '18,500.00', net: '15,230.50', base: '12,000.00', bonus: '3,500.00', allowance: '2,000.00', insurance: '2,569.50', tax: '700.00' },
     { month: '2026-03', gross: '17,800.00', net: '14,680.00', base: '12,000.00', bonus: '2,800.00', allowance: '2,000.00', insurance: '2,469.00', tax: '651.00' },
@@ -19,6 +12,13 @@ export default function SalaryPage() {
     { month: '2026-01', gross: '20,000.00', net: '16,400.00', base: '12,000.00', bonus: '5,000.00', allowance: '2,000.00', insurance: '2,800.00', tax: '800.00' },
     { month: '2025-12', gross: '17,200.00', net: '14,150.00', base: '12,000.00', bonus: '2,200.00', allowance: '2,000.00', insurance: '2,420.00', tax: '630.00' },
   ];
+
+  const years = [...new Set(months.map(m => m.month.split('-')[0]))];
+  const filteredMonths = months.filter(m => m.month.startsWith(selectedYear));
+  const ytdGross = filteredMonths.reduce((s, m) => s + parseFloat(m.gross.replace(/,/g, '')), 0);
+  const ytdNet = filteredMonths.reduce((s, m) => s + parseFloat(m.net.replace(/,/g, '')), 0);
+  const ytdMonths = filteredMonths.length;
+  const avgGross = ytdMonths > 0 ? ytdGross / ytdMonths : 0;
 
   return (
     <div className="salary-page">
