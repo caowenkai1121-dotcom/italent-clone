@@ -37,6 +37,8 @@ const familyMembers = [
 export default function ProfilePage() {
   const [activeTab, setActiveTab] = useState('work');
   const [isEditing, setIsEditing] = useState(false);
+  const [contractPreviewed, setContractPreviewed] = useState(false);
+  const [contractDownloaded, setContractDownloaded] = useState(false);
   const [editedFields, setEditedFields] = useState<Record<string, string>>({});
   return (
     <div className="profile-page">
@@ -95,8 +97,8 @@ export default function ProfilePage() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <h4 style={{ margin: 0 }}>合同信息</h4>
           <div style={{ display: 'flex', gap: 8 }}>
-            <button style={{ padding: '5px 14px', border: '1px solid var(--primary-color)', borderRadius: 4, background: 'white', color: 'var(--primary-color)', fontSize: 12, cursor: 'pointer' }}>预览合同</button>
-            <button style={{ padding: '5px 14px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer' }}>下载合同</button>
+            <button onClick={() => setContractPreviewed(true)} style={{ padding: '5px 14px', border: '1px solid var(--primary-color)', borderRadius: 4, background: 'white', color: contractPreviewed ? '#00b42a' : 'var(--primary-color)', fontSize: 12, cursor: 'pointer' }}>{contractPreviewed ? '已预览' : '预览合同'}</button>
+            <button onClick={() => setContractDownloaded(true)} style={{ padding: '5px 14px', background: contractDownloaded ? '#00b42a' : 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer' }}>{contractDownloaded ? '已下载' : '下载合同'}</button>
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px 24px', fontSize: 13 }}>
