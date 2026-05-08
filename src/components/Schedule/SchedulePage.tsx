@@ -12,6 +12,7 @@ export default function SchedulePage() {
   const weekDays = ['一', '二', '三', '四', '五', '六', '日'];
   const currentMonth = '2026年05月';
   const [showNewEvent, setShowNewEvent] = useState(false);
+  const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
 
   return (
     <div className="schedule-page">
@@ -23,9 +24,11 @@ export default function SchedulePage() {
           <button className="today-btn">今天</button>
         </div>
         <div className="schedule-views">
-          <button className="view-btn active">月</button>
-          <button className="view-btn">周</button>
-          <button className="view-btn">日</button>
+          {(['month', 'week', 'day'] as const).map(v => (
+            <button key={v} className={`view-btn ${viewMode === v ? 'active' : ''}`} onClick={() => setViewMode(v)}>
+              {{ month: '月', week: '周', day: '日' }[v]}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -55,35 +58,95 @@ export default function SchedulePage() {
         </div>
 
         <div className="schedule-main">
-          <div className="week-header">
-            {weekDays.map((d, i) => (
-              <div key={d} className={`week-day ${i + 1 === 5 ? 'active' : ''}`}>
-                <span className="day-name">{d}</span>
-                <span className="day-num">{8}</span>
+          {viewMode === 'month' ? (
+            <>
+              <div className="week-header">
+                {weekDays.map((d, i) => (
+                  <div key={d} className={`week-day ${i + 1 === 5 ? 'active' : ''}`}>
+                    <span className="day-name">{d}</span>
+                    <span className="day-num">{8}</span>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-          <div className="schedule-body">
-            <div className="time-column">
-              {Array.from({ length: 12 }, (_, i) => (
-                <div key={i} className="time-slot">{i + 8}:00</div>
-              ))}
-            </div>
-            <div className="event-grid">
-              <div style={{ padding: '12px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <div className="schedule-body">
+                <div className="time-column">
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <div key={i} className="time-slot">{i + 8}:00</div>
+                  ))}
+                </div>
+                <div className="event-grid">
+                  <div style={{ padding: '12px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    {events.map(e => (
+                      <div key={e.id} style={{
+                        padding: '10px 14px', borderRadius: 6, fontSize: 13,
+                        background: e.bg, borderLeft: '3px solid ' + e.color,
+                        cursor: 'pointer'
+                      }}>
+                        <div style={{ fontWeight: 500, marginBottom: 2, color: 'var(--text-primary)' }}>{e.title}</div>
+                        <div style={{ fontSize: 12, color: e.color }}>{e.time}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : viewMode === 'week' ? (
+            <div style={{ padding: '20px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 8 }}>
+                {weekDays.map((d, i) => {
+                  const dayNum = 4 + i;
+                  const isToday = dayNum === 8;
+                  return (
+                    <div key={d} style={{
+                      background: isToday ? '#f0f4ff' : 'white',
+                      borderRadius: 8, padding: '12px 8px', textAlign: 'center',
+                      border: isToday ? '1px solid #3370ff' : '1px solid var(--border-color)',
+                      minHeight: 100
+                    }}>
+                      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{d}</div>
+                      <div style={{ fontSize: 18, fontWeight: isToday ? 700 : 400, color: isToday ? '#3370ff' : 'var(--text-primary)' }}>{dayNum}</div>
+                      {isToday && events.slice(0, 2).map(e => (
+                        <div key={e.id} style={{ marginTop: 6, fontSize: 10, padding: '2px 4px', borderRadius: 3, background: e.bg, color: e.color, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{e.title}</div>
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+              <div>
+                <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 10 }}>本周日程</h4>
                 {events.map(e => (
                   <div key={e.id} style={{
                     padding: '10px 14px', borderRadius: 6, fontSize: 13,
                     background: e.bg, borderLeft: '3px solid ' + e.color,
-                    cursor: 'pointer'
+                    cursor: 'pointer', marginBottom: 8
                   }}>
-                    <div style={{ fontWeight: 500, marginBottom: 2, color: 'var(--text-primary)' }}>{e.title}</div>
+                    <div style={{ fontWeight: 500, marginBottom: 2 }}>{e.title}</div>
                     <div style={{ fontSize: 12, color: e.color }}>{e.time}</div>
                   </div>
                 ))}
               </div>
             </div>
-          </div>
+          ) : (
+            <div style={{ padding: 20 }}>
+              <div style={{ textAlign: 'center', padding: '12px 0', background: '#f0f4ff', borderRadius: 8, marginBottom: 16 }}>
+                <div style={{ fontSize: 14, fontWeight: 600, color: '#3370ff' }}>2026年5月8日 星期四</div>
+              </div>
+              <div style={{ borderLeft: '2px solid var(--border-color)', paddingLeft: 20 }}>
+                {events.map((e, i) => (
+                  <div key={e.id} style={{
+                    padding: '12px 16px', borderRadius: 8, marginBottom: 10,
+                    background: e.bg, borderLeft: '3px solid ' + e.color,
+                    position: 'relative'
+                  }}>
+                    <div style={{ position: 'absolute', left: -29, top: 14, width: 10, height: 10, borderRadius: '50%', background: e.color }} />
+                    <div style={{ fontWeight: 500, fontSize: 14, marginBottom: 2 }}>{e.title}</div>
+                    <div style={{ fontSize: 12, color: e.color }}>{e.time}</div>
+                  </div>
+                ))}
+                {events.length === 0 && <div style={{ color: 'var(--text-muted)', fontSize: 13, padding: 20 }}>暂无日程</div>}
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
