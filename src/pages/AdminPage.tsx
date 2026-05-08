@@ -273,6 +273,8 @@ function UsersPage() {
 
 function PermissionsPage() {
   const [expandedRole, setExpandedRole] = useState<number | null>(null);
+  const [showNewRole, setShowNewRole] = useState(false);
+  const [editedRoleIds, setEditedRoleIds] = useState<Set<number>>(new Set());
   const [roleSearch, setRoleSearch] = useState('');
   const filteredRoles = roleData.filter(r => !roleSearch || r.name.toLowerCase().includes(roleSearch.toLowerCase()) || r.desc.toLowerCase().includes(roleSearch.toLowerCase()));
   return (
@@ -281,7 +283,7 @@ function PermissionsPage() {
         <span style={{ fontSize: 14, fontWeight: 500 }}>角色列表</span>
         <div style={{ display: 'flex', gap: 8 }}>
           <input placeholder="搜索角色" value={roleSearch} onChange={e => setRoleSearch(e.target.value)} style={{ padding: '5px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 160 }} />
-          <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建角色</button>
+          <button onClick={() => setShowNewRole(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建角色</button>
         </div>
       </div>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -308,7 +310,7 @@ function PermissionsPage() {
                   {r.permissions.length > 3 && <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>+{r.permissions.length - 3}</span>}
                 </div>
               </td>
-              <td style={tdStyle}><a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>编辑</a></td>
+              <td style={tdStyle}><a onClick={() => setEditedRoleIds(prev => { const next = new Set(prev); if (next.has(r.id)) next.delete(r.id); else next.add(r.id); return next; })} style={{ color: editedRoleIds.has(r.id) ? '#00b42a' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>{editedRoleIds.has(r.id) ? '已编辑' : '编辑'}</a></td>
             </tr>
             {expandedRole === r.id && (
               <tr key={`exp-${r.id}`}>
@@ -326,6 +328,41 @@ function PermissionsPage() {
           )))}
         </tbody>
       </table>
+      {showNewRole && (
+        <div onClick={() => setShowNewRole(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 440, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新建角色</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '角色名称', type: 'text', placeholder: '输入角色名称' },
+                { label: '描述', type: 'text', placeholder: '输入角色描述' },
+                { label: '权限范围', type: 'select', options: ['全部', '部门及下级', '仅本部门', '仅本人'] },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
+                  {f.type === 'select' ? (
+                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowNewRole(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowNewRole(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -377,6 +414,7 @@ function OrgPage() {
 
 function ImportPage() {
   const [uploaded, setUploaded] = useState(false);
+  const [importing, setImporting] = useState(false);
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>数据导入</h4>
@@ -400,7 +438,7 @@ function ImportPage() {
       </div>
       <div style={{ display: 'flex', gap: 12, marginBottom: 20 }}>
         <button onClick={() => setUploaded(false)} style={{ padding: '6px 16px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>下载导入模板</button>
-        {uploaded && <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>开始导入</button>}
+        {uploaded && <button onClick={() => setImporting(true)} style={{ padding: '6px 16px', background: importing ? '#00b42a' : 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>{importing ? '✓ 导入完成' : '开始导入'}</button>}
       </div>
       <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
         <p style={{ fontWeight: 500, marginBottom: 8, color: 'var(--text-secondary)' }}>导入说明</p>
@@ -453,6 +491,7 @@ function SecurityPage() {
 
 function SettingsPage() {
   const [saved, setSaved] = useState(false);
+  const [logoChanged, setLogoChanged] = useState(false);
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>全局设置</h4>
@@ -462,7 +501,7 @@ function SettingsPage() {
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>Logo</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ width: 48, height: 48, background: '#f0f4ff', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-color)', fontWeight: 700, fontSize: 20 }}>i</div>
-          <button style={{ padding: '7px 14px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 12, cursor: 'pointer' }}>更换Logo</button>
+          <button onClick={() => setLogoChanged(true)} style={{ padding: '7px 14px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 12, cursor: 'pointer', color: logoChanged ? '#00b42a' : 'var(--text-secondary)' }}>{logoChanged ? '✓ 已更换' : '更换Logo'}</button>
         </div>
       </div>
       <div style={{ marginTop: 20, display: 'flex', gap: 12, alignItems: 'center' }}>
