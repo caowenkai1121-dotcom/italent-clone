@@ -26,6 +26,7 @@ const records = [
 export default function SelfServicePage() {
   const [activeTab, setActiveTab] = useState<'apply' | 'records'>('apply');
   const [filter, setFilter] = useState('全部');
+  const [recordSearch, setRecordSearch] = useState('');
   const [selectedService, setSelectedService] = useState<typeof serviceItems[0] | null>(null);
 
   return (
@@ -112,7 +113,7 @@ export default function SelfServicePage() {
                 borderRadius: 4, fontSize: 12, cursor: 'pointer'
               }}>{f}</button>
             ))}
-            <input placeholder="搜索申请" style={{ marginLeft: 'auto', padding: '5px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 160 }} />
+            <input placeholder="搜索申请" value={recordSearch} onChange={e => setRecordSearch(e.target.value)} style={{ marginLeft: 'auto', padding: '5px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 160 }} />
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -121,7 +122,10 @@ export default function SelfServicePage() {
               </tr>
             </thead>
             <tbody>
-              {records.filter(r => filter === '全部' || r.status === filter).map(r => (
+              {records
+                .filter(r => filter === '全部' || r.status === filter)
+                .filter(r => !recordSearch || r.name.toLowerCase().includes(recordSearch.toLowerCase()) || r.type.toLowerCase().includes(recordSearch.toLowerCase()) || r.approver.toLowerCase().includes(recordSearch.toLowerCase()))
+                .map(r => (
                 <tr key={r.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
                   <td style={{ ...tdStyle, fontWeight: 500 }}>{r.name}</td>
                   <td style={tdStyle}>{r.type}</td>
@@ -137,12 +141,25 @@ export default function SelfServicePage() {
                   </td>
                 </tr>
               ))}
-              {records.filter(r => filter === '全部' || r.status === filter).length === 0 && (
-                <tr><td colSpan={6} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配的申请记录</td></tr>
-              )}
+              {(() => {
+                const filteredCount = records.filter(r => {
+                  if (filter !== '全部' && r.status !== filter) return false;
+                  if (recordSearch && !r.name.toLowerCase().includes(recordSearch.toLowerCase()) && !r.type.toLowerCase().includes(recordSearch.toLowerCase()) && !r.approver.toLowerCase().includes(recordSearch.toLowerCase())) return false;
+                  return true;
+                }).length;
+                return filteredCount === 0 ? (
+                  <tr><td colSpan={6} style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配的申请记录</td></tr>
+                ) : null;
+              })()}
             </tbody>
           </table>
-          <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {records.length} 条记录</div>
+          <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>
+            共 {records.filter(r => {
+              if (filter !== '全部' && r.status !== filter) return false;
+              if (recordSearch && !r.name.toLowerCase().includes(recordSearch.toLowerCase()) && !r.type.toLowerCase().includes(recordSearch.toLowerCase()) && !r.approver.toLowerCase().includes(recordSearch.toLowerCase())) return false;
+              return true;
+            }).length} 条记录
+          </div>
         </div>
       )}
 
