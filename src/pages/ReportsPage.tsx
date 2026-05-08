@@ -28,6 +28,7 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
   const [editedSubIds, setEditedSubIds] = useState<Set<number>>(new Set());
   const [deletedSubIds, setDeletedSubIds] = useState<Set<number>>(new Set());
   const [reportSearch, setReportSearch] = useState('');
+  const [subForm, setSubForm] = useState<Record<string, string>>({});
   const filteredReports = reports.filter(r => !reportSearch || r.name.toLowerCase().includes(reportSearch.toLowerCase()) || r.desc.toLowerCase().includes(reportSearch.toLowerCase()));
 
   return (
@@ -76,7 +77,7 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
       ) : (
         <div style={{ background: 'white', borderRadius: 8 }}>
           <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)' }}>
-            <button onClick={() => setShowNewSub(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建订阅</button>
+            <button onClick={() => { setSubForm({}); setShowNewSub(true); }} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建订阅</button>
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -199,11 +200,11 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                 <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
                   {f.type === 'select' ? (
-                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                    <select value={subForm[f.label] || ''} onChange={e => setSubForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                       {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                     </select>
                   ) : (
-                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} value={subForm[f.label] || ''} onChange={e => setSubForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
