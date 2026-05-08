@@ -39,6 +39,7 @@ export default function DynamicPage() {
   const [activeCategory, setActiveCategory] = useState('我的动态');
   const [postText, setPostText] = useState('');
   const [showPostBox, setShowPostBox] = useState(false);
+  const [postSearch, setPostSearch] = useState('');
 
   const filteredPosts = feedPosts.filter(p => {
     if (activeFilter === '我发布的') return p.author === 'admin';
@@ -51,7 +52,7 @@ export default function DynamicPage() {
     const catTypeMap: Record<string, string> = { '招聘': '招聘', '假勤': '假勤', '薪酬': '薪酬', '审批中心': '审批中心', 'Ocean': 'Ocean', '其他': '其他' };
     if (catTypeMap[activeCategory]) return p.type === catTypeMap[activeCategory];
     return true;
-  });
+  }).filter(p => !postSearch || p.content.includes(postSearch) || p.author.includes(postSearch) || p.type.includes(postSearch));
   return (
     <div className="dynamic-page">
       <div className="dynamic-left">
@@ -136,7 +137,7 @@ export default function DynamicPage() {
             ))}
           </div>
           <div className="filter-search">
-            <input type="text" placeholder="搜索我的动态" />
+            <input type="text" placeholder="搜索我的动态" value={postSearch} onChange={e => setPostSearch(e.target.value)} />
             <svg width="14" height="14" viewBox="0 0 24 24" fill="#86909c">
               <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
             </svg>
