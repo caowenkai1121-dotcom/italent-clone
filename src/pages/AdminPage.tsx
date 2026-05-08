@@ -270,11 +270,16 @@ function UsersPage() {
 
 function PermissionsPage() {
   const [expandedRole, setExpandedRole] = useState<number | null>(null);
+  const [roleSearch, setRoleSearch] = useState('');
+  const filteredRoles = roleData.filter(r => !roleSearch || r.name.toLowerCase().includes(roleSearch.toLowerCase()) || r.desc.toLowerCase().includes(roleSearch.toLowerCase()));
   return (
     <div style={{ background: 'white', borderRadius: 8 }}>
-      <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between' }}>
+      <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontSize: 14, fontWeight: 500 }}>角色列表</span>
-        <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建角色</button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <input placeholder="搜索角色" value={roleSearch} onChange={e => setRoleSearch(e.target.value)} style={{ padding: '5px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 160 }} />
+          <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建角色</button>
+        </div>
       </div>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
@@ -283,7 +288,10 @@ function PermissionsPage() {
           </tr>
         </thead>
         <tbody>
-          {roleData.map(r => (
+          {filteredRoles.length === 0 ? (
+            <tr><td colSpan={5} style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配的角色</td></tr>
+          ) : (
+            filteredRoles.map(r => (
             <>
             <tr key={r.id} onClick={() => setExpandedRole(expandedRole === r.id ? null : r.id)} style={{ borderBottom: '1px solid #f5f6f7', cursor: 'pointer' }}>
               <td style={{ ...tdStyle, fontWeight: 500 }}>{r.name}</td>
@@ -312,7 +320,7 @@ function PermissionsPage() {
               </tr>
             )}
             </>
-          ))}
+          )))}
         </tbody>
       </table>
     </div>
