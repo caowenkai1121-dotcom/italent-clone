@@ -45,9 +45,9 @@ interface MainLayoutProps {
 }
 
 export default function MainLayout({ children, currentPath, onNavigate, username }: MainLayoutProps) {
-  const [activeTab, setActiveTab] = useState(0);
   const [showShortcutModal, setShowShortcutModal] = useState(false);
   const pageInfo = getPageInfo(currentPath);
+  const isHome = currentPath === '/';
 
   return (
     <ShortcutContext.Provider value={{ openShortcutModal: () => setShowShortcutModal(true) }}>
@@ -59,15 +59,17 @@ export default function MainLayout({ children, currentPath, onNavigate, username
           <Header currentPath={currentPath} onNavigate={onNavigate} username={username} />
           <div className="layout-content">
             <div className="content-tabs">
-              {tabs.map((tab, i) => (
-                <button
-                  key={tab}
-                  className={`content-tab ${i === activeTab ? 'active' : ''}`}
-                  onClick={() => setActiveTab(i)}
-                >
-                  {tab}
-                </button>
-              ))}
+              <button
+                className={`content-tab ${isHome ? 'active' : ''}`}
+                onClick={() => onNavigate('/')}
+              >
+                导航台
+              </button>
+              <button
+                className={`content-tab ${!isHome ? 'active' : ''}`}
+                onClick={() => {}}>
+                首页
+              </button>
             </div>
             <div style={{
               display: 'flex', alignItems: 'center', gap: 8, padding: '10px 0 4px',
