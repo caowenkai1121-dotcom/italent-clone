@@ -14,8 +14,10 @@ const tabs = ['全部', '待签署', '已完成', '已过期'];
 
 export default function SignPage() {
   const [activeTab, setActiveTab] = useState('全部');
+  const [signSearch, setSignSearch] = useState('');
   const [signingItem, setSigningItem] = useState<typeof signList[0] | null>(null);
-  const filtered = activeTab === '全部' ? signList : signList.filter(s => s.status === activeTab);
+  const filtered = (activeTab === '全部' ? signList : signList.filter(s => s.status === activeTab))
+    .filter(s => !signSearch || s.title.toLowerCase().includes(signSearch.toLowerCase()));
 
   return (
     <div style={{ height: '100%', maxWidth: 1100, margin: '0 auto' }}>
@@ -35,7 +37,12 @@ export default function SignPage() {
 
       <div style={{ background: 'white', borderRadius: 8 }}>
         <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border-color)' }}>
-          <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>我的签署</h3>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600 }}>我的签署</h3>
+            <input placeholder="搜索文件" value={signSearch} onChange={e => setSignSearch(e.target.value)} style={{
+              padding: '5px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 180
+            }} />
+          </div>
           <div style={{ display: 'flex', gap: 0 }}>
             {tabs.map((tab) => (
               <button key={tab} onClick={() => setActiveTab(tab)} style={{
