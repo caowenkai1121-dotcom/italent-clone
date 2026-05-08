@@ -145,8 +145,10 @@ function UsersPage() {
   const [sortKey, setSortKey] = useState<string>('');
   const [sortAsc, setSortAsc] = useState(true);
   const [showNewUser, setShowNewUser] = useState(false);
+  const [statusFilter, setStatusFilter] = useState('全部状态');
   const filtered = userData
     .filter(u => !search || u.name.includes(search) || u.account.includes(search))
+    .filter(u => statusFilter === '全部状态' || u.status === statusFilter)
     .sort((a, b) => {
       if (!sortKey) return 0;
       const av = String(a[sortKey as keyof typeof a] ?? '');
@@ -175,7 +177,7 @@ function UsersPage() {
     <div style={{ background: 'white', borderRadius: 8 }}>
       <div style={{ padding: '14px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
         <input placeholder="搜索用户名/账号" value={search} onChange={e => setSearch(e.target.value)} style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 200 }} />
-        <select style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, color: 'var(--text-secondary)' }}>
+        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, color: 'var(--text-secondary)' }}>
           <option>全部状态</option><option>启用</option><option>禁用</option>
         </select>
         <button onClick={() => setShowNewUser(true)} style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新增账号</button>
@@ -216,7 +218,7 @@ function UsersPage() {
           ))}
         </tbody>
       </table>
-      <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {userData.length} 条记录</div>
+      <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {filtered.length} 条记录</div>
 
       {showNewUser && (
         <div onClick={() => setShowNewUser(false)} style={{
