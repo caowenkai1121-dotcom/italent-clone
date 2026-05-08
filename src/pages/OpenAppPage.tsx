@@ -66,6 +66,7 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
                   background: app.status === '已连接' ? '#f0fff4' : '#fff7e6',
                   color: app.status === '已连接' ? '#00b42a' : '#ff7d00'
                 }}>{app.status}</span>
+                <button style={{ marginTop: 8, padding: '4px 12px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 11, cursor: 'pointer', color: 'var(--text-secondary)', width: '100%' }}>测试连接</button>
               </div>
             ))}
           </div>
