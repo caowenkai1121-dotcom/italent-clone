@@ -56,6 +56,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
   const [page, setPage] = useState(1);
   const [processingItem, setProcessingItem] = useState<ApprovalItem | null>(null);
   const [showDelegate, setShowDelegate] = useState(false);
+  const [showOpinion, setShowOpinion] = useState(false);
   const pageSize = 5;
 
   const statusFilter = activeStatusTab === '待处理' ? 'pending' : activeStatusTab === '已处理' ? 'done' : 'applied';
@@ -232,7 +233,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
         <div>
           <div style={{ padding: '14px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 14, fontWeight: 500 }}>常用审批意见</span>
-            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新增意见</button>
+            <button onClick={() => setShowOpinion(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新增意见</button>
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             {commonOpinions.map((o, i) => (
@@ -248,6 +249,30 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {showOpinion && (
+        <div onClick={() => setShowOpinion(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 420, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新增审批意见</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+                <span style={{ width: 56, fontSize: 13, color: 'var(--text-muted)', paddingTop: 8 }}>意见</span>
+                <textarea rows={3} placeholder="输入常用的审批意见" style={{ flex: 1, padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowOpinion(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowOpinion(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>保存</button>
+            </div>
           </div>
         </div>
       )}
