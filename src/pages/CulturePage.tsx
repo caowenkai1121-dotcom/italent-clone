@@ -66,7 +66,11 @@ function BlessingTab() {
   const typeColors: Record<string, string> = { birthday: '#ff7d00', anniversary: '#3370ff', promotion: '#00b42a' };
   const [filter, setFilter] = useState('全部');
   const [showSend, setShowSend] = useState(false);
+  const [blessingSearch, setBlessingSearch] = useState('');
   const filterMap: Record<string, string> = { '生日祝福': 'birthday', '入职周年': 'anniversary', '晋升祝贺': 'promotion' };
+  const filteredBlessings = blessingData
+    .filter(b => filter === '全部' || b.type === filterMap[filter])
+    .filter(b => !blessingSearch || b.name.toLowerCase().includes(blessingSearch.toLowerCase()));
 
   return (
     <div>
@@ -78,10 +82,16 @@ function BlessingTab() {
             borderRadius: 4, fontSize: 13, cursor: 'pointer'
           }}>{f}</button>
         ))}
+        <input placeholder="搜索接收人" value={blessingSearch} onChange={e => setBlessingSearch(e.target.value)} style={{
+          padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 160
+        }} />
         <button onClick={() => setShowSend(true)} style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 发送祝福</button>
       </div>
       <div style={{ background: 'white', borderRadius: 8 }}>
-        {blessingData.filter(b => filter === '全部' || b.type === filterMap[filter]).map((b, i, arr) => (
+        {filteredBlessings.length === 0 ? (
+          <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配的祝福记录</div>
+        ) : (
+          filteredBlessings.map((b, i, arr) => (
           <div key={b.id} style={{
             padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14,
             borderBottom: i < arr.length - 1 ? '1px solid #f5f6f7' : 'none'
@@ -105,7 +115,7 @@ function BlessingTab() {
               color: typeColors[b.type] || '#86909c'
             }}>{typeLabels[b.type]}</span>
           </div>
-        ))}
+        )))}
       </div>
 
       {showSend && (
