@@ -1,3 +1,4 @@
+import { useState } from 'react';
 const demands = [
   { id: 1, position: '高级前端工程师', dept: '技术部', count: 2, priority: '紧急', status: '招聘中', date: '2026-05-08', candidates: 5 },
   { id: 2, position: '产品经理', dept: '产品部', count: 1, priority: '普通', status: '招聘中', date: '2026-05-06', candidates: 3 },
@@ -32,6 +33,16 @@ interface RecruitmentPageProps {
 
 export default function RecruitmentPage({ currentPath = '/recruitment/demand', onNavigate }: RecruitmentPageProps) {
   const activeTab = currentPath === '/recruitment/resume' ? 'resume' : currentPath === '/recruitment/interview' ? 'interview' : 'demand';
+  const [demandStatus, setDemandStatus] = useState('全部状态');
+  const [resumeSearch, setResumeSearch] = useState('');
+  const [resumeStatus, setResumeStatus] = useState('全部状态');
+
+  const filteredDemands = demands.filter(d => demandStatus === '全部状态' || d.status === demandStatus);
+  const filteredResumes = resumes.filter(r => {
+    if (resumeStatus !== '全部状态' && r.status !== resumeStatus) return false;
+    if (resumeSearch && !r.name.includes(resumeSearch) && !r.position.includes(resumeSearch)) return false;
+    return true;
+  });
 
   return (
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
@@ -72,7 +83,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
         <div style={{ background: 'white', borderRadius: 8 }}>
           <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', gap: 12 }}>
-              <select style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, color: 'var(--text-secondary)' }}>
+              <select value={demandStatus} onChange={e => setDemandStatus(e.target.value)} style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, color: 'var(--text-secondary)' }}>
                 <option>全部状态</option><option>招聘中</option><option>已关闭</option>
               </select>
             </div>
@@ -85,7 +96,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
               </tr>
             </thead>
             <tbody>
-              {demands.map(d => (
+              {filteredDemands.map(d => (
                 <tr key={d.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
                   <td style={{ ...tdStyle, fontWeight: 500 }}>{d.position}</td>
                   <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{d.dept}</td>
@@ -105,8 +116,8 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
       {activeTab === 'resume' && (
         <div style={{ background: 'white', borderRadius: 8 }}>
           <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', gap: 12 }}>
-            <input placeholder="搜索候选人姓名" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 180 }} />
-            <select style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, color: 'var(--text-secondary)' }}>
+            <input value={resumeSearch} onChange={e => setResumeSearch(e.target.value)} placeholder="搜索候选人姓名" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 180 }} />
+            <select value={resumeStatus} onChange={e => setResumeStatus(e.target.value)} style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, color: 'var(--text-secondary)' }}>
               <option>全部状态</option><option>待筛选</option><option>筛选通过</option><option>面试中</option><option>已录用</option>
             </select>
           </div>
@@ -117,7 +128,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
               </tr>
             </thead>
             <tbody>
-              {resumes.map(r => (
+              {filteredResumes.map(r => (
                 <tr key={r.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
                   <td style={{ ...tdStyle, fontWeight: 500 }}>{r.name}</td>
                   <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{r.position}</td>
@@ -137,7 +148,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
               ))}
             </tbody>
           </table>
-          <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {resumes.length} 份简历</div>
+          <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {filteredResumes.length} 份简历</div>
         </div>
       )}
 
