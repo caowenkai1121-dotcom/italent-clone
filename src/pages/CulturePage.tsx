@@ -67,6 +67,7 @@ function BlessingTab() {
   const [filter, setFilter] = useState('全部');
   const [showSend, setShowSend] = useState(false);
   const [blessingSearch, setBlessingSearch] = useState('');
+  const [blessingForm, setBlessingForm] = useState<Record<string, string>>({});
   const filterMap: Record<string, string> = { '生日祝福': 'birthday', '入职周年': 'anniversary', '晋升祝贺': 'promotion' };
   const filteredBlessings = blessingData
     .filter(b => filter === '全部' || b.type === filterMap[filter])
@@ -138,16 +139,16 @@ function BlessingTab() {
                 <div key={f.label} style={{ display: "flex", alignItems: f.type === "textarea" ? "flex-start" : "center", gap: 12 }}>
                   <span style={{ width: 80, fontSize: 13, color: "var(--text-muted)", flexShrink: 0, paddingTop: f.type === "textarea" ? 8 : 0 }}>{f.label}</span>
                   {f.type === "select" ? (
-                    <select style={{ flex: 1, padding: "7px 12px", border: "1px solid var(--border-color)", borderRadius: 4, fontSize: 13 }}>
+                    <select value={blessingForm[f.label] || ''} onChange={e => setBlessingForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: "7px 12px", border: "1px solid var(--border-color)", borderRadius: 4, fontSize: 13 }}>
                       {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                     </select>
                   ) : f.type === "textarea" ? (
-                    <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} style={{
+                    <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} value={blessingForm[f.label] || ''} onChange={e => setBlessingForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{
                       flex: 1, padding: "8px 12px", border: "1px solid var(--border-color)",
                       borderRadius: 4, fontSize: 13, resize: "vertical"
                     }} />
                   ) : (
-                    <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} style={{
+                    <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} value={blessingForm[f.label] || ''} onChange={e => setBlessingForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{
                       flex: 1, padding: "7px 12px", border: "1px solid var(--border-color)",
                       borderRadius: 4, fontSize: 13
                     }} />
@@ -156,11 +157,11 @@ function BlessingTab() {
               ))}
             </div>
             <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", marginTop: 20 }}>
-              <button onClick={() => setShowSend(false)} style={{
+              <button onClick={() => { setBlessingForm({}); setShowSend(false); }} style={{
                 padding: "8px 20px", border: "1px solid var(--border-color)", borderRadius: 6,
                 background: "white", fontSize: 13, cursor: "pointer", color: "var(--text-secondary)"
               }}>取消</button>
-              <button onClick={() => setShowSend(false)} style={{
+              <button onClick={() => { setBlessingForm({}); setShowSend(false); }} style={{
                 padding: "8px 20px", background: "var(--primary-color)", color: "white",
                 border: "none", borderRadius: 6, fontSize: 13, cursor: "pointer"
               }}>发送</button>
@@ -175,6 +176,7 @@ function BlessingTab() {
 function MedalTab() {
   const [showNewMedal, setShowNewMedal] = useState(false);
   const [selectedMedal, setSelectedMedal] = useState<typeof medals[0] | null>(null);
+  const [medalForm, setMedalForm] = useState<Record<string, string>>({});
   return (
     <div>
       <div style={{ display: 'flex', gap: 14, marginBottom: 16 }}>
@@ -230,20 +232,20 @@ function MedalTab() {
                 <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
                   <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
                   {f.type === 'select' ? (
-                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                    <select value={medalForm[f.label] || ''} onChange={e => setMedalForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                       {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                     </select>
                   ) : f.type === 'textarea' ? (
-                    <textarea rows={2} placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                    <textarea rows={2} placeholder={f.placeholder} value={medalForm[f.label] || ''} onChange={e => setMedalForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
                   ) : (
-                    <input type="text" placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input type="text" placeholder={f.placeholder} value={medalForm[f.label] || ''} onChange={e => setMedalForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowNewMedal(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowNewMedal(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>创建</button>
+              <button onClick={() => { setMedalForm({}); setShowNewMedal(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => { setMedalForm({}); setShowNewMedal(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>创建</button>
             </div>
           </div>
         </div>
@@ -301,6 +303,7 @@ function MedalTab() {
 function TagTab() {
   const [showNewTag, setShowNewTag] = useState(false);
   const [deletedTagIds, setDeletedTagIds] = useState<Set<number>>(new Set());
+  const [tagForm, setTagForm] = useState<Record<string, string>>({});
   return (
     <div>
       <div style={{ display: 'flex', gap: 14, marginBottom: 16 }}>
@@ -355,16 +358,16 @@ function TagTab() {
                 <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
                   <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
                   {f.type === 'textarea' ? (
-                    <textarea rows={2} placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                    <textarea rows={2} placeholder={f.placeholder} value={tagForm[f.label] || ''} onChange={e => setTagForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
                   ) : (
-                    <input type="text" placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input type="text" placeholder={f.placeholder} value={tagForm[f.label] || ''} onChange={e => setTagForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowNewTag(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowNewTag(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>创建</button>
+              <button onClick={() => { setTagForm({}); setShowNewTag(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => { setTagForm({}); setShowNewTag(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>创建</button>
             </div>
           </div>
         </div>
@@ -376,6 +379,7 @@ function TagTab() {
 function RewardTab() {
   const [showReward, setShowReward] = useState(false);
   const [rewardSearch, setRewardSearch] = useState('');
+  const [rewardForm, setRewardForm] = useState<Record<string, string>>({});
   const filteredRewards = rewardData.filter(r =>
     !rewardSearch || r.from.toLowerCase().includes(rewardSearch.toLowerCase()) || r.to.toLowerCase().includes(rewardSearch.toLowerCase()) || r.reason.toLowerCase().includes(rewardSearch.toLowerCase())
   );
@@ -447,16 +451,16 @@ function RewardTab() {
                 <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
                   <span style={{ width: 80, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
                   {f.type === 'textarea' ? (
-                    <textarea rows={3} placeholder={f.placeholder} style={{ flex: 1, padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                    <textarea rows={3} placeholder={f.placeholder} value={rewardForm[f.label] || ''} onChange={e => setRewardForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
                   ) : (
-                    <input type="text" placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input type="text" placeholder={f.placeholder} value={rewardForm[f.label] || ''} onChange={e => setRewardForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowReward(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowReward(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认打赏</button>
+              <button onClick={() => { setRewardForm({}); setShowReward(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => { setRewardForm({}); setShowReward(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认打赏</button>
             </div>
           </div>
         </div>
