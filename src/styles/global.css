@@ -49,11 +49,6 @@ input {
 button {
   cursor: pointer;
   font-family: inherit;
-  transition: all 0.2s ease;
-}
-
-button:hover {
-  opacity: 0.85;
 }
 
 table tbody tr {
