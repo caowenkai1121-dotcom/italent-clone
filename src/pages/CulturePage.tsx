@@ -203,10 +203,11 @@ function MedalTab() {
 }
 
 function TagTab() {
+  const [showNewTag, setShowNewTag] = useState(false);
   return (
     <div>
       <div style={{ display: 'flex', gap: 14, marginBottom: 16 }}>
-        <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建标签</button>
+        <button onClick={() => setShowNewTag(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建标签</button>
       </div>
       <div style={{ background: 'white', borderRadius: 8 }}>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -237,6 +238,43 @@ function TagTab() {
           </tbody>
         </table>
       </div>
+    </div>
+  );
+}
+
+      {showNewTag && (
+        <div onClick={() => setShowNewTag(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 400, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新建标签</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '标签名称', type: 'text', placeholder: '输入标签名称' },
+                { label: '标签颜色', type: 'text', placeholder: '例如：#3370ff' },
+                { label: '描述', type: 'textarea', placeholder: '标签说明' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
+                  <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
+                  {f.type === 'textarea' ? (
+                    <textarea rows={2} placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                  ) : (
+                    <input type="text" placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowNewTag(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowNewTag(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>创建</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
