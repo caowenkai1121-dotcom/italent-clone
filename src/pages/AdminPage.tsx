@@ -530,6 +530,7 @@ function LicensePage() {
 }
 
 function FlowPage({ isNew }: { isNew: boolean }) {
+  const [flowFilter, setFlowFilter] = useState('全部');
   const flows = [
     { name: '请假审批流程', nodes: 5, status: '启用中', updatedAt: '2026-05-01' },
     { name: '报销审批流程', nodes: 7, status: '启用中', updatedAt: '2026-04-28' },
@@ -537,11 +538,22 @@ function FlowPage({ isNew }: { isNew: boolean }) {
     { name: '入职审批流程', nodes: 4, status: '启用中', updatedAt: '2026-04-15' },
     { name: '离职审批流程', nodes: 8, status: '已停用', updatedAt: '2026-03-10' },
   ];
+  const filteredFlows = flows.filter(f => flowFilter === '全部' || f.status === flowFilter);
 
   return (
     <div style={{ background: 'white', borderRadius: 8 }}>
       <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <span style={{ fontSize: 14, fontWeight: 500 }}>流程矩阵{isNew ? '（新）' : ''}</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <span style={{ fontSize: 14, fontWeight: 500 }}>流程矩阵{isNew ? '（新）' : ''}</span>
+          {['全部', '启用中', '草稿', '已停用'].map(s => (
+            <button key={s} onClick={() => setFlowFilter(s)} style={{
+              padding: '3px 10px', borderRadius: 3, fontSize: 12, cursor: 'pointer',
+              border: flowFilter === s ? '1px solid var(--primary-color)' : '1px solid var(--border-color)',
+              background: flowFilter === s ? 'var(--primary-color)' : 'white',
+              color: flowFilter === s ? 'white' : 'var(--text-secondary)'
+            }}>{s}</button>
+          ))}
+        </div>
         <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建流程</button>
       </div>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -551,7 +563,7 @@ function FlowPage({ isNew }: { isNew: boolean }) {
           </tr>
         </thead>
         <tbody>
-          {flows.map((f, i) => (
+          {filteredFlows.map((f, i) => (
             <tr key={i} style={{ borderBottom: '1px solid #f5f6f7' }}>
               <td style={{ ...tdStyle, fontWeight: 500 }}>{f.name}</td>
               <td style={tdStyle}>{f.nodes}</td>
