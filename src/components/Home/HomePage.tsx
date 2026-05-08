@@ -60,6 +60,7 @@ export default function HomePage({ onNavigate, username }: { onNavigate: (path: 
   const { openShortcutModal } = useShortcut();
   const [activeTodoTab, setActiveTodoTab] = useState<string>('pending');
   const [todoSearch, setTodoSearch] = useState('');
+  const [selectedTodo, setSelectedTodo] = useState<TodoItem | null>(null);
   const today = new Date();
   const weekDays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
 
@@ -213,7 +214,7 @@ export default function HomePage({ onNavigate, username }: { onNavigate: (path: 
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {filteredTodos.map(todo => (
-              <div key={todo.id} style={{
+              <div key={todo.id} onClick={() => setSelectedTodo(todo)} style={{
                 display: 'flex', alignItems: 'center', padding: '14px 0', fontSize: 13,
                 borderBottom: '1px solid #f5f6f7', cursor: 'pointer'
               }}>
@@ -263,6 +264,47 @@ export default function HomePage({ onNavigate, username }: { onNavigate: (path: 
           ))}
         </div>
       </div>
+      {selectedTodo && (
+        <div onClick={() => setSelectedTodo(null)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 440, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+              <h3 style={{ fontSize: 16, fontWeight: 600 }}>{selectedTodo.title}</h3>
+              <button onClick={() => setSelectedTodo(null)} style={{
+                background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--text-muted)', padding: 4
+              }}>×</button>
+            </div>
+            <div style={{ background: '#fafbfc', borderRadius: 8, padding: 16, marginBottom: 16 }}>
+              {[
+                { label: '类型', value: selectedTodo.type },
+                { label: '申请人', value: selectedTodo.applicant },
+                { label: '提交时间', value: selectedTodo.time },
+                { label: '状态', value: selectedTodo.status === 'pending' ? '待处理' : selectedTodo.status === 'done' ? '已处理' : '已申请' },
+              ].map(row => (
+                <div key={row.label} style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13 }}>
+                  <span style={{ color: 'var(--text-muted)' }}>{row.label}</span>
+                  <span style={{ color: row.label === '状态' ? (selectedTodo.status === 'pending' ? '#ff7d00' : '#00b42a') : 'var(--text-primary)', fontWeight: row.label === '状态' ? 500 : 400 }}>{row.value}</span>
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10 }}>
+              <button onClick={() => setSelectedTodo(null)} style={{
+                flex: 1, padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6,
+                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+              }}>关闭</button>
+              <button onClick={() => { setSelectedTodo(null); onNavigate('/approval/todo'); }} style={{
+                flex: 1, padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
+                border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
+              }}>前往审批</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
