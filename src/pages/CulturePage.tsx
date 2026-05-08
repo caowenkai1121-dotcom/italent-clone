@@ -317,6 +317,10 @@ function TagTab() {
 
 function RewardTab() {
   const [showReward, setShowReward] = useState(false);
+  const [rewardSearch, setRewardSearch] = useState('');
+  const filteredRewards = rewardData.filter(r =>
+    !rewardSearch || r.from.toLowerCase().includes(rewardSearch.toLowerCase()) || r.to.toLowerCase().includes(rewardSearch.toLowerCase()) || r.reason.toLowerCase().includes(rewardSearch.toLowerCase())
+  );
   return (
     <div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginBottom: 16 }}>
@@ -333,7 +337,10 @@ function RewardTab() {
         ))}
       </div>
 
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 16 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16, gap: 12 }}>
+        <input placeholder="搜索打赏记录" value={rewardSearch} onChange={e => setRewardSearch(e.target.value)} style={{
+          padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 200
+        }} />
         <button onClick={() => setShowReward(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 打赏同事</button>
       </div>
 
@@ -345,18 +352,22 @@ function RewardTab() {
             </tr>
           </thead>
           <tbody>
-            {rewardData.map(r => (
-              <tr key={r.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
-                <td style={tdStyle}>{r.from}</td>
-                <td style={{ ...tdStyle, fontWeight: 500 }}>{r.to}</td>
-                <td style={{ ...tdStyle, color: '#ff7d00', fontWeight: 600 }}>¥{r.amount}</td>
-                <td style={{ ...tdStyle, color: 'var(--text-secondary)', fontSize: 12 }}>{r.reason}</td>
-                <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{r.time}</td>
-              </tr>
-            ))}
+            {filteredRewards.length === 0 ? (
+              <tr><td colSpan={5} style={{ padding: '40px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配记录</td></tr>
+            ) : (
+              filteredRewards.map(r => (
+                <tr key={r.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+                  <td style={tdStyle}>{r.from}</td>
+                  <td style={{ ...tdStyle, fontWeight: 500 }}>{r.to}</td>
+                  <td style={{ ...tdStyle, color: '#ff7d00', fontWeight: 600 }}>¥{r.amount}</td>
+                  <td style={{ ...tdStyle, color: 'var(--text-secondary)', fontSize: 12 }}>{r.reason}</td>
+                  <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{r.time}</td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
-        <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {rewardData.length} 条记录</div>
+        <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {filteredRewards.length} 条记录</div>
       </div>
 
       {showReward && (
