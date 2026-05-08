@@ -14,7 +14,6 @@ const subTabs = [
 export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate }: OpenAppPageProps) {
   const [showBind, setShowBind] = useState(false);
   const [mappingSearch, setMappingSearch] = useState('');
-  const filteredMappings = mappings.filter(m => !mappingSearch || m.field.includes(mappingSearch) || m.target.includes(mappingSearch) || m.system.includes(mappingSearch));
   const apps = [
     { name: '企业微信', desc: '办公协同平台集成', icon: '💬', status: '已连接' },
     { name: '钉钉', desc: '钉钉开放平台对接', icon: '📌', status: '已连接' },
@@ -29,6 +28,7 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
     { field: '手机号', target: 'mobile', system: '飞书', sync: '单向拉取' },
     { field: '邮箱', target: 'email', system: '钉钉', sync: '双向同步' },
   ];
+  const filteredMappings = mappings.filter(m => !mappingSearch || m.field.includes(mappingSearch) || m.target.includes(mappingSearch) || m.system.includes(mappingSearch));
 
   const logs = [
     { time: '2026-05-08 10:23:15', action: '数据同步完成', detail: '企业微信 - 用户数据同步 156条', status: 'success' },
