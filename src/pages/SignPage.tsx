@@ -14,6 +14,7 @@ const tabs = ['全部', '待签署', '已完成', '已过期'];
 
 export default function SignPage() {
   const [activeTab, setActiveTab] = useState('全部');
+  const [signingItem, setSigningItem] = useState<typeof signList[0] | null>(null);
   const filtered = activeTab === '全部' ? signList : signList.filter(s => s.status === activeTab);
 
   return (
@@ -64,7 +65,7 @@ export default function SignPage() {
                 <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{item.date}</td>
                 <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{item.deadline}</td>
                 <td style={tdStyle}>
-                  <button style={{
+                  <button onClick={() => item.status === '待签署' ? setSigningItem(item) : null} style={{
                     padding: '5px 14px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12,
                     cursor: 'pointer', background: 'white',
                     color: item.status === '待签署' ? 'var(--primary-color)' : 'var(--text-secondary)'
@@ -80,6 +81,42 @@ export default function SignPage() {
           共 {filtered.length} 条记录
         </div>
       </div>
+
+      {signingItem && (
+        <div onClick={() => setSigningItem(null)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 520, padding: 32,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#3370ff">
+                  <path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                </svg>
+                <div>
+                  <h3 style={{ fontSize: 16, fontWeight: 600 }}>{signingItem.title}</h3>
+                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{signingItem.type} · 截止 {signingItem.deadline}</span>
+                </div>
+              </div>
+              <button onClick={() => setSigningItem(null)} style={{ background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--text-muted)', padding: 4, lineHeight: 1 }}>×</button>
+            </div>
+            <div style={{ border: '1px dashed var(--border-color)', borderRadius: 8, padding: 32, marginBottom: 20, textAlign: 'center', background: '#fafbfc' }}>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="#c9cdd4">
+                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+              </svg>
+              <p style={{ marginTop: 12, fontSize: 13, color: 'var(--text-muted)' }}>请在下方签名区域进行电子签名</p>
+              <div style={{ marginTop: 16, height: 80, border: '1px solid var(--border-color)', borderRadius: 6, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#c9cdd4', fontSize: 13 }}>手写签名区域</div>
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+              <button onClick={() => setSigningItem(null)} style={{ padding: '8px 22px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setSigningItem(null)} style={{ padding: '8px 22px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认签署</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
