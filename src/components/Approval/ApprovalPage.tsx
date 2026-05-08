@@ -55,6 +55,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
   const [activeStatusTab, setActiveStatusTab] = useState('待处理');
   const [page, setPage] = useState(1);
   const [processingItem, setProcessingItem] = useState<ApprovalItem | null>(null);
+  const [showDelegate, setShowDelegate] = useState(false);
   const pageSize = 5;
 
   const statusFilter = activeStatusTab === '待处理' ? 'pending' : activeStatusTab === '已处理' ? 'done' : 'applied';
@@ -197,7 +198,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
         <div>
           <div style={{ padding: '14px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 14, fontWeight: 500 }}>委托记录</span>
-            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建委托</button>
+            <button onClick={() => setShowDelegate(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建委托</button>
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -247,6 +248,44 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {showDelegate && (
+        <div onClick={() => setShowDelegate(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 460, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新建委托</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '委托人', type: 'text', value: 'admin' },
+                { label: '被委托人', type: 'text', placeholder: '请选择被委托人' },
+                { label: '委托范围', type: 'select', options: ['全部审批', '请假审批', '报销审批', '出差审批', '加班审批'] },
+                { label: '开始日期', type: 'date' },
+                { label: '结束日期', type: 'date' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ width: 80, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
+                  {f.type === 'select' ? (
+                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <input type={f.type} defaultValue={(f as { value?: string }).value} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowDelegate(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowDelegate(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认</button>
+            </div>
           </div>
         </div>
       )}
