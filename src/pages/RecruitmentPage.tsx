@@ -36,6 +36,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
   const [demandStatus, setDemandStatus] = useState('全部状态');
   const [resumeSearch, setResumeSearch] = useState('');
   const [resumeStatus, setResumeStatus] = useState('全部状态');
+  const [showNewDemand, setShowNewDemand] = useState(false);
 
   const filteredDemands = demands.filter(d => demandStatus === '全部状态' || d.status === demandStatus);
   const filteredResumes = resumes.filter(r => {
@@ -87,7 +88,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
                 <option>全部状态</option><option>招聘中</option><option>已关闭</option>
               </select>
             </div>
-            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 提报需求</button>
+            <button onClick={() => setShowNewDemand(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 提报需求</button>
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -184,6 +185,46 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
             </tbody>
           </table>
           <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {interviews.length} 场面试</div>
+        </div>
+      )}
+
+      {showNewDemand && (
+        <div onClick={() => setShowNewDemand(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 460, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>提报招聘需求</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '招聘职位', type: 'text', placeholder: '输入职位名称' },
+                { label: '所属部门', type: 'select', options: ['技术部', '产品部', '设计部', '市场部', '运营部'] },
+                { label: '招聘人数', type: 'text', placeholder: '输入人数' },
+                { label: '优先级', type: 'select', options: ['普通', '紧急'] },
+                { label: '岗位要求', type: 'textarea', placeholder: '描述岗位要求和职责' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
+                  <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
+                  {f.type === 'select' ? (
+                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : f.type === 'textarea' ? (
+                    <textarea rows={3} placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                  ) : (
+                    <input type="text" placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowNewDemand(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowNewDemand(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>提交</button>
+            </div>
+          </div>
         </div>
       )}
     </div>
