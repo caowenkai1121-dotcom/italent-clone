@@ -230,7 +230,7 @@ export default function SchedulePage() {
                 padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6,
                 background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
               }}>关闭</button>
-              <button style={{
+              <button onClick={() => setSelectedEvent(null)} style={{
                 padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
                 border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
               }}>编辑日程</button>
