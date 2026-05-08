@@ -8,6 +8,7 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
   const [activeTab, setActiveTab] = useState<'account' | 'phone' | 'qr'>('account');
   const [phoneMode, setPhoneMode] = useState<'code' | 'password'>('code');
   const [phoneNumber, setPhoneNumber] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleLogin = () => {
     if (!agreed) return;
@@ -111,12 +112,15 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
                           <path fill="#83898F" fillRule="evenodd" d="M5.854 5.498Q5.5 6.335 5.5 7.25H7q0-1.243.879-2.121Q8.757 4.25 10 4.25q1.243 0 2.121.879Q13 6.007 13 7.25h1.5q0-.915-.354-1.752-.342-.808-.964-1.43-.622-.622-1.43-.964Q10.915 2.75 10 2.75t-1.752.354q-.808.342-1.43.964-.622.622-.964 1.43Z"/>
                         </svg>
                         <input
-                          type="password"
+                          type={showPassword ? 'text' : 'password'}
                           placeholder="密码"
                           value={password}
                           onChange={e => setPassword(e.target.value)}
                           onKeyDown={handleKeyDown}
                         />
+                        <span onClick={() => setShowPassword(!showPassword)} style={{ cursor: 'pointer', padding: '0 8px', fontSize: 12, color: 'var(--text-muted)', userSelect: 'none', whiteSpace: 'nowrap' }}>
+                          {showPassword ? '隐藏' : '显示'}
+                        </span>
                       </div>
                       <div className="login-form-line" />
                     </div>
