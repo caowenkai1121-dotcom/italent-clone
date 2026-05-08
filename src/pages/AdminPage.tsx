@@ -455,6 +455,8 @@ function SettingsPage() {
 }
 
 function AuditPage() {
+  const [auditUser, setAuditUser] = useState('');
+  const [auditAction, setAuditAction] = useState('');
   const logs = [
     { id: 1, user: 'admin', action: '登录系统', target: '系统', time: '2026-05-08 10:30:15', ip: '192.168.1.100' },
     { id: 2, user: 'zhangsan', action: '修改用户', target: '李四', time: '2026-05-08 09:45:22', ip: '192.168.1.101' },
@@ -462,16 +464,18 @@ function AuditPage() {
     { id: 4, user: 'system', action: '自动备份', target: '数据库', time: '2026-05-08 03:00:00', ip: '10.0.0.1' },
     { id: 5, user: 'lisi', action: '修改权限', target: '角色配置', time: '2026-05-07 17:30:45', ip: '192.168.1.101' },
   ];
+  const filteredLogs = logs.filter(l => {
+    if (auditUser && !l.user.toLowerCase().includes(auditUser.toLowerCase())) return false;
+    if (auditAction && !l.action.toLowerCase().includes(auditAction.toLowerCase())) return false;
+    return true;
+  });
 
   return (
     <div style={{ background: 'white', borderRadius: 8 }}>
       <div style={{ padding: '14px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
-        <input placeholder="操作人" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140 }} />
-        <input placeholder="操作类型" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140 }} />
-        <input placeholder="开始日期" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 130 }} />
-        <span style={{ color: 'var(--text-muted)', fontSize: 13, padding: '6px 4px' }}>—</span>
-        <input placeholder="结束日期" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 130 }} />
-        <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>查询</button>
+        <input placeholder="操作人" value={auditUser} onChange={e => setAuditUser(e.target.value)} style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140 }} />
+        <input placeholder="操作类型" value={auditAction} onChange={e => setAuditAction(e.target.value)} style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140 }} />
+        <button onClick={() => { setAuditUser(''); setAuditAction(''); }} style={{ padding: '6px 16px', background: 'white', color: 'var(--text-secondary)', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>重置</button>
       </div>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
@@ -480,7 +484,10 @@ function AuditPage() {
           </tr>
         </thead>
         <tbody>
-          {logs.map(l => (
+          {filteredLogs.length === 0 ? (
+            <tr><td colSpan={5} style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配记录</td></tr>
+          ) : (
+            filteredLogs.map(l => (
             <tr key={l.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
               <td style={tdStyle}>{l.user}</td>
               <td style={tdStyle}>{l.action}</td>
@@ -488,10 +495,10 @@ function AuditPage() {
               <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{l.time}</td>
               <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12, fontFamily: 'monospace' }}>{l.ip}</td>
             </tr>
-          ))}
+          )))}
         </tbody>
       </table>
-      <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {logs.length} 条记录</div>
+      <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {filteredLogs.length} 条记录</div>
     </div>
   );
 }
