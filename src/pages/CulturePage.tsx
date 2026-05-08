@@ -1,3 +1,5 @@
+import { useState } from 'react';
+
 const tabs = [
   { key: '/culture/blessing', label: '祝福管理', icon: '🎉' },
   { key: '/culture/medal', label: '企业勋章管理', icon: '🏅' },
@@ -62,24 +64,26 @@ export default function CulturePage({ currentPath = '/culture/blessing', onNavig
 function BlessingTab() {
   const typeLabels: Record<string, string> = { birthday: '生日', anniversary: '周年', promotion: '晋升' };
   const typeColors: Record<string, string> = { birthday: '#ff7d00', anniversary: '#3370ff', promotion: '#00b42a' };
+  const [filter, setFilter] = useState('全部');
+  const filterMap: Record<string, string> = { '生日祝福': 'birthday', '入职周年': 'anniversary', '晋升祝贺': 'promotion' };
 
   return (
     <div>
       <div style={{ display: 'flex', gap: 14, marginBottom: 16 }}>
-        {['全部', '生日祝福', '入职周年', '晋升祝贺'].map((f, i) => (
-          <button key={f} style={{
-            padding: '6px 16px', background: i === 0 ? 'var(--primary-color)' : 'white',
-            color: i === 0 ? 'white' : 'var(--text-secondary)', border: i === 0 ? 'none' : '1px solid var(--border-color)',
+        {['全部', '生日祝福', '入职周年', '晋升祝贺'].map(f => (
+          <button key={f} onClick={() => setFilter(f)} style={{
+            padding: '6px 16px', background: filter === f ? 'var(--primary-color)' : 'white',
+            color: filter === f ? 'white' : 'var(--text-secondary)', border: filter === f ? 'none' : '1px solid var(--border-color)',
             borderRadius: 4, fontSize: 13, cursor: 'pointer'
           }}>{f}</button>
         ))}
         <button style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 发送祝福</button>
       </div>
       <div style={{ background: 'white', borderRadius: 8 }}>
-        {blessingData.map((b, i) => (
+        {blessingData.filter(b => filter === '全部' || b.type === filterMap[filter]).map((b, i, arr) => (
           <div key={b.id} style={{
             padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14,
-            borderBottom: i < blessingData.length - 1 ? '1px solid #f5f6f7' : 'none'
+            borderBottom: i < arr.length - 1 ? '1px solid #f5f6f7' : 'none'
           }}>
             <div style={{
               width: 40, height: 40, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
