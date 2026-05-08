@@ -126,7 +126,7 @@ export default function CommonPage({ currentPath = '/common', onNavigate }: { cu
             padding: '8px 28px', background: 'var(--primary-color)', color: 'white',
             border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer'
           }}>提交申请</button>
-          <button style={{
+          <button onClick={() => onNavigate?.('/')} style={{
             padding: '8px 28px', background: 'white', color: 'var(--text-secondary)',
             border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 14, cursor: 'pointer'
           }}>取消</button>
