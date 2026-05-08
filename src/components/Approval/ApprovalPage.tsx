@@ -53,9 +53,13 @@ const statusTabs = ['待处理', '已处理', '已申请'];
 
 export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPageProps) {
   const [activeStatusTab, setActiveStatusTab] = useState('待处理');
+  const [page, setPage] = useState(1);
+  const pageSize = 5;
 
   const statusFilter = activeStatusTab === '待处理' ? 'pending' : activeStatusTab === '已处理' ? 'done' : 'applied';
   const filteredItems = mockItems.filter(i => i.status === statusFilter);
+  const totalPages = Math.max(1, Math.ceil(filteredItems.length / pageSize));
+  const pagedItems = filteredItems.slice((page - 1) * pageSize, page * pageSize);
   const counts = { pending: mockItems.filter(i => i.status === 'pending').length, done: mockItems.filter(i => i.status === 'done').length, applied: mockItems.filter(i => i.status === 'applied').length };
 
   return (
@@ -101,7 +105,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
             <div className="approval-toolbar">
               <div className="approval-tabs">
                 {statusTabs.map(t => (
-                  <button key={t} className={`approval-tab ${t === activeStatusTab ? 'active' : ''}`} onClick={() => setActiveStatusTab(t)}>
+                  <button key={t} className={`approval-tab ${t === activeStatusTab ? 'active' : ''}`} onClick={() => { setActiveStatusTab(t); setPage(1); }}>
                     {t}
                   </button>
                 ))}
@@ -132,7 +136,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
           </div>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column' }}>
-            {filteredItems.map(item => (
+            {pagedItems.map(item => (
               <div key={item.id} style={{
                 display: 'flex', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #f5f6f7',
                 cursor: 'pointer'
@@ -167,7 +171,21 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
               </div>
             ))}
             <div style={{ padding: '12px 0', fontSize: 12, color: 'var(--text-muted)', textAlign: 'center' }}>
-              共 {filteredItems.length} 条记录
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span>共 {filteredItems.length} 条记录</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                  <button disabled={page <= 1} onClick={() => setPage(p => Math.max(1, p - 1))} style={pageBtnStyle(page <= 1)}>&lt;</button>
+                  {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => (
+                    <button key={p} onClick={() => setPage(p)} style={{
+                      padding: '4px 10px', fontSize: 12, borderRadius: 4, cursor: 'pointer',
+                      border: p === page ? '1px solid var(--primary-color)' : '1px solid var(--border-color)',
+                      background: p === page ? 'var(--primary-color)' : 'white',
+                      color: p === page ? 'white' : 'var(--text-secondary)'
+                    }}>{p}</button>
+                  ))}
+                  <button disabled={page >= totalPages} onClick={() => setPage(p => Math.min(totalPages, p + 1))} style={pageBtnStyle(page >= totalPages)}>&gt;</button>
+                </div>
+              </div>
             </div>
           </div>
         )}
@@ -234,4 +252,11 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
       </div>
     </div>
   );
+}
+
+function pageBtnStyle(disabled: boolean): React.CSSProperties {
+  return {
+    padding: '4px 8px', fontSize: 12, borderRadius: 4, cursor: disabled ? 'default' : 'pointer',
+    border: '1px solid var(--border-color)', background: 'white', color: disabled ? '#c9cdd4' : 'var(--text-secondary)'
+  };
 }
