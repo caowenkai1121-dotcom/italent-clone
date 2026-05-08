@@ -598,6 +598,9 @@ function LicensePage() {
 
 function FlowPage({ isNew }: { isNew: boolean }) {
   const [flowFilter, setFlowFilter] = useState('全部');
+  const [showNewFlow, setShowNewFlow] = useState(false);
+  const [editedFlowNames, setEditedFlowNames] = useState<Set<string>>(new Set());
+  const [deletedFlowNames, setDeletedFlowNames] = useState<Set<string>>(new Set());
   const flows = [
     { name: '请假审批流程', nodes: 5, status: '启用中', updatedAt: '2026-05-01' },
     { name: '报销审批流程', nodes: 7, status: '启用中', updatedAt: '2026-04-28' },
@@ -621,7 +624,7 @@ function FlowPage({ isNew }: { isNew: boolean }) {
             }}>{s}</button>
           ))}
         </div>
-        <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建流程</button>
+        <button onClick={() => setShowNewFlow(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建流程</button>
       </div>
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
@@ -643,13 +646,48 @@ function FlowPage({ isNew }: { isNew: boolean }) {
               </td>
               <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{f.updatedAt}</td>
               <td style={tdStyle}>
-                <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>编辑</a>
-                <a style={{ color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>删除</a>
+                <a onClick={() => setEditedFlowNames(prev => { const next = new Set(prev); if (next.has(f.name)) next.delete(f.name); else next.add(f.name); return next; })} style={{ color: editedFlowNames.has(f.name) ? '#00b42a' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>{editedFlowNames.has(f.name) ? '已编辑' : '编辑'}</a>
+                <a onClick={() => setDeletedFlowNames(prev => { const next = new Set(prev); if (next.has(f.name)) next.delete(f.name); else next.add(f.name); return next; })} style={{ color: deletedFlowNames.has(f.name) ? '#f53f3f' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, textDecoration: deletedFlowNames.has(f.name) ? 'line-through' : 'none' }}>{deletedFlowNames.has(f.name) ? '已删除' : '删除'}</a>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
+      {showNewFlow && (
+        <div onClick={() => setShowNewFlow(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 440, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新建流程</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '流程名称', type: 'text', placeholder: '输入流程名称' },
+                { label: '适用类型', type: 'select', options: ['请假', '报销', '出差', '合同', '入职', '离职'] },
+                { label: '节点数', type: 'text', placeholder: '输入审批节点数' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
+                  {f.type === 'select' ? (
+                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowNewFlow(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowNewFlow(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
