@@ -28,6 +28,7 @@ export default function SelfServicePage() {
   const [filter, setFilter] = useState('全部');
   const [recordSearch, setRecordSearch] = useState('');
   const [selectedService, setSelectedService] = useState<typeof serviceItems[0] | null>(null);
+  const [applyStep, setApplyStep] = useState<'detail' | 'form'>('detail');
 
   return (
     <div style={{ height: '100%', maxWidth: 1100, margin: '0 auto' }}>
@@ -163,8 +164,8 @@ export default function SelfServicePage() {
         </div>
       )}
 
-      {selectedService && (
-        <div onClick={() => setSelectedService(null)} style={{
+      {selectedService && applyStep === 'detail' && (
+        <div onClick={() => { setSelectedService(null); setApplyStep('detail'); }} style={{
           position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
           display: 'flex', alignItems: 'center', justifyContent: 'center'
         }}>
@@ -187,14 +188,86 @@ export default function SelfServicePage() {
               </div>
             </div>
             <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
-              <button onClick={() => setSelectedService(null)} style={{
+              <button onClick={() => { setSelectedService(null); setApplyStep('detail'); }} style={{
                 padding: '8px 24px', border: '1px solid var(--border-color)', borderRadius: 6,
                 background: 'white', fontSize: 14, cursor: 'pointer', color: 'var(--text-secondary)'
               }}>取消</button>
-              <button style={{
+              <button onClick={() => setApplyStep('form')} style={{
                 padding: '8px 24px', border: 'none', borderRadius: 6,
                 background: 'var(--primary-color)', color: 'white', fontSize: 14, cursor: 'pointer'
               }}>开始申请</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {selectedService && applyStep === 'form' && (
+        <div onClick={() => { setSelectedService(null); setApplyStep('detail'); }} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, padding: 28, width: 460,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>{selectedService.name}</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {selectedService.name === '请假申请' ? (
+                <>
+                  {[
+                    { label: '请假类型', type: 'select', options: ['年假', '事假', '病假', '婚假', '产假'] },
+                    { label: '开始日期', type: 'date' },
+                    { label: '结束日期', type: 'date' },
+                    { label: '请假原因', type: 'textarea', placeholder: '请输入请假原因' },
+                  ].map(f => (
+                    <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
+                      <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
+                      {f.type === 'select' ? (
+                        <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                          {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                        </select>
+                      ) : f.type === 'textarea' ? (
+                        <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                      ) : (
+                        <input type={f.type} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                      )}
+                    </div>
+                  ))}
+                </>
+              ) : selectedService.name === '出差申请' ? (
+                <>
+                  {[
+                    { label: '目的地', type: 'text', placeholder: '请输入出差目的地' },
+                    { label: '开始日期', type: 'date' },
+                    { label: '结束日期', type: 'date' },
+                    { label: '出差事由', type: 'textarea', placeholder: '请输入出差事由' },
+                  ].map(f => (
+                    <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
+                      <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
+                      {f.type === 'textarea' ? (
+                        <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                      ) : (
+                        <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                      )}
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <div style={{ padding: '20px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
+                  <div style={{ marginBottom: 12 }}>请填写{selectedService.name}相关信息</div>
+                  <textarea rows={4} placeholder="申请说明" style={{ width: '100%', padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                </div>
+              )}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setApplyStep('detail')} style={{
+                padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6,
+                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+              }}>上一步</button>
+              <button onClick={() => { setSelectedService(null); setApplyStep('detail'); }} style={{
+                padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
+                border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
+              }}>提交申请</button>
             </div>
           </div>
         </div>
