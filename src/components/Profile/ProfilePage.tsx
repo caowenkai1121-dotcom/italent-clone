@@ -48,6 +48,26 @@ export default function ProfilePage() {
         </div>
       </div>
 
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 16 }}>
+        {[
+          { label: '待审批', value: 5, color: '#ff7d00', icon: '📋' },
+          { label: '待签署', value: 2, color: '#3370ff', icon: '✍️' },
+          { label: '融入进度', value: '33%', color: '#00b42a', icon: '🎯' },
+          { label: '本月出勤', value: '5天', color: '#722ed1', icon: '📅' },
+        ].map(s => (
+          <div key={s.label} style={{
+            background: 'white', borderRadius: 8, padding: 16, border: '1px solid var(--border-color)',
+            display: 'flex', alignItems: 'center', gap: 12
+          }}>
+            <span style={{ fontSize: 24 }}>{s.icon}</span>
+            <div>
+              <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{s.label}</div>
+              <div style={{ fontSize: 20, fontWeight: 700, color: s.color }}>{s.value}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+
       <div className="profile-info-card">
         <h4>基本信息</h4>
         <div className="info-grid">
