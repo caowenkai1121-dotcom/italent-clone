@@ -12,6 +12,10 @@ export default function SalaryPage() {
     { month: '2025-12', gross: '17,200.00', net: '14,150.00', base: '12,000.00', bonus: '2,200.00', allowance: '2,000.00', insurance: '2,420.00', tax: '630.00' },
   ];
 
+  const ytdGross = months.filter(m => m.month.startsWith('2026')).reduce((s, m) => s + parseFloat(m.gross.replace(/,/g, '')), 0);
+  const ytdNet = months.filter(m => m.month.startsWith('2026')).reduce((s, m) => s + parseFloat(m.net.replace(/,/g, '')), 0);
+  const ytdMonths = months.filter(m => m.month.startsWith('2026')).length;
+
   return (
     <div className="salary-page">
       <div className="salary-header">
@@ -20,6 +24,24 @@ export default function SalaryPage() {
           <button className="export-btn">导出工资单</button>
         </div>
       </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 12, marginBottom: 20 }}>
+        {[
+          { label: '年度累计应发', value: `¥${ytdGross.toLocaleString('en-US', { minimumFractionDigits: 2 })}`, color: '#3370ff', bg: '#f0f4ff' },
+          { label: '年度累计实发', value: `¥${ytdNet.toLocaleString('en-US', { minimumFractionDigits: 2 })}`, color: '#00b42a', bg: '#f0fff4' },
+          { label: '月均应发', value: `¥${(ytdGross / ytdMonths).toLocaleString('en-US', { minimumFractionDigits: 2 })}`, color: '#ff7d00', bg: '#fff7e6' },
+          { label: '统计月份', value: `${ytdMonths} 个月`, color: '#722ed1', bg: '#f5f0ff' },
+        ].map(s => (
+          <div key={s.label} style={{
+            background: 'white', borderRadius: 8, padding: '14px 18px',
+            border: '1px solid var(--border-color)'
+          }}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>{s.label}</div>
+            <div style={{ fontSize: 18, fontWeight: 700, color: s.color }}>{s.value}</div>
+          </div>
+        ))}
+      </div>
+
       <div className="salary-list">
         {months.map(m => (
           <div key={m.month} className="salary-card">
