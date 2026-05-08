@@ -495,9 +495,19 @@ function AuditPage() {
 }
 
 function LicensePage() {
+  const usedPct = Math.round(156 / 200 * 100);
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>许可管理</h4>
+      <div style={{ marginBottom: 20 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginBottom: 8 }}>
+          <span style={{ color: 'var(--text-secondary)' }}>许可使用率</span>
+          <span style={{ fontWeight: 600 }}>{usedPct}%</span>
+        </div>
+        <div style={{ height: 10, background: '#f5f6f7', borderRadius: 5, overflow: 'hidden' }}>
+          <div style={{ height: '100%', width: `${usedPct}%`, background: usedPct > 80 ? '#ff7d00' : '#00b42a', borderRadius: 5, transition: 'width 0.5s' }} />
+        </div>
+      </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14, marginBottom: 20 }}>
         {[
           { label: '总许可数', value: '200', used: '156', color: '#3370ff' },
