@@ -130,6 +130,27 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
               </div>
             </div>
 
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 16 }}>
+              {[
+                { label: '年假剩余', total: 10, used: 3, color: '#3370ff' },
+                { label: '事假剩余', total: 5, used: 1, color: '#ff7d00' },
+                { label: '病假剩余', total: 12, used: 2, color: '#00b42a' },
+                { label: '调休剩余', total: 3, used: 0, color: '#722ed1' },
+              ].map(l => (
+                <div key={l.label} style={{
+                  background: 'white', borderRadius: 8, padding: 12, border: '1px solid var(--border-color)'
+                }}>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>{l.label}</div>
+                  <div style={{ fontSize: 22, fontWeight: 700, color: l.color }}>
+                    {l.total - l.used}<span style={{ fontSize: 12, fontWeight: 400, color: 'var(--text-muted)' }}>/{l.total}天</span>
+                  </div>
+                  <div style={{ marginTop: 4, height: 4, background: '#f5f6f7', borderRadius: 2, overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${Math.round((l.total - l.used) / l.total * 100)}%`, background: l.color, borderRadius: 2 }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+
             <div className="attendance-calendar">
               <div className="cal-header">
                 {['一','二','三','四','五','六','日'].map(d => (
