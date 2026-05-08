@@ -13,6 +13,8 @@ const subTabs = [
 
 export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate }: OpenAppPageProps) {
   const [showBind, setShowBind] = useState(false);
+  const [testResults, setTestResults] = useState<Record<string, string>>({});
+  const [unbinds, setUnbinds] = useState<Set<string>>(new Set());
   const [mappingSearch, setMappingSearch] = useState('');
   const apps = [
     { name: '企业微信', desc: '办公协同平台集成', icon: '💬', status: '已连接' },
@@ -68,7 +70,7 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
                   background: app.status === '已连接' ? '#f0fff4' : '#fff7e6',
                   color: app.status === '已连接' ? '#00b42a' : '#ff7d00'
                 }}>{app.status}</span>
-                <button style={{ marginTop: 8, padding: '4px 12px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 11, cursor: 'pointer', color: 'var(--text-secondary)', width: '100%' }}>测试连接</button>
+                <button onClick={() => setTestResults(prev => ({ ...prev, [app.name]: '连接成功' }))} style={{ marginTop: 8, padding: '4px 12px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 11, cursor: 'pointer', color: testResults[app.name] ? '#00b42a' : 'var(--text-secondary)', width: '100%' }}>{testResults[app.name] || '测试连接'}</button>
               </div>
             ))}
           </div>
@@ -137,9 +139,9 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
                   </td>
                   <td style={tdStyle}>
                     {a.status === '已绑定' ? (
-                      <a style={{ color: '#f53f3f', cursor: 'pointer', fontSize: 12 }}>解绑</a>
+                      <a onClick={() => setUnbinds(prev => { const next = new Set(prev); if (next.has(a.platform)) next.delete(a.platform); else next.add(a.platform); return next; })} style={{ color: unbinds.has(a.platform) ? 'var(--text-muted)' : '#f53f3f', cursor: 'pointer', fontSize: 12, textDecoration: unbinds.has(a.platform) ? 'line-through' : 'none' }}>{unbinds.has(a.platform) ? '已解绑' : '解绑'}</a>
                     ) : (
-                      <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>绑定</a>
+                      <a onClick={() => setShowBind(true)} style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>绑定</a>
                     )}
                   </td>
                 </tr>
