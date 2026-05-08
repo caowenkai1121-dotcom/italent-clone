@@ -599,6 +599,7 @@ function FlowPage({ isNew }: { isNew: boolean }) {
 }
 
 function LocalePage() {
+  const [saved, setSaved] = useState(false);
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>语言与时区</h4>
@@ -620,8 +621,9 @@ function LocalePage() {
           <option>24小时制</option><option>12小时制</option>
         </select>
       </div>
-      <div style={{ marginTop: 20, display: 'flex', gap: 12 }}>
-        <button style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
+      <div style={{ marginTop: 20, display: 'flex', gap: 12, alignItems: 'center' }}>
+        <button onClick={() => setSaved(true)} style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
+        {saved && <span style={{ fontSize: 13, color: '#00b42a' }}>设置已保存</span>}
       </div>
     </div>
   );
