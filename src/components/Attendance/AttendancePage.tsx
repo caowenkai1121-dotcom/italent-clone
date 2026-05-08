@@ -24,7 +24,51 @@ const dailyRecords = [
   { date: '2026-04-29', weekday: '二', checkIn: '09:03', checkOut: '17:55', status: '正常', statusColor: '#00b42a' },
 ];
 
+const vacationRecords = [
+  { type: '年假', startDate: '2026-05-10', endDate: '2026-05-12', days: 3, status: '审批中', statusColor: '#ff7d00' },
+  { type: '事假', startDate: '2026-04-15', endDate: '2026-04-15', days: 1, status: '已通过', statusColor: '#00b42a' },
+  { type: '病假', startDate: '2026-03-20', endDate: '2026-03-21', days: 2, status: '已通过', statusColor: '#00b42a' },
+];
+
+const overtimeRecords = [
+  { date: '2026-05-05', hours: 3, type: '工作日加班', status: '已通过', statusColor: '#00b42a' },
+  { date: '2026-04-28', hours: 8, type: '休息日加班', status: '已通过', statusColor: '#00b42a' },
+  { date: '2026-04-12', hours: 4, type: '工作日加班', status: '已驳回', statusColor: '#f53f3f' },
+];
+
+const travelRecords = [
+  { destination: '上海', startDate: '2026-05-15', endDate: '2026-05-17', days: 3, reason: '客户拜访', status: '审批中', statusColor: '#ff7d00' },
+  { destination: '深圳', startDate: '2026-04-08', endDate: '2026-04-10', days: 3, reason: '技术交流', status: '已通过', statusColor: '#00b42a' },
+];
+
+const outRecords = [
+  { date: '2026-05-08', duration: '14:00-17:00', reason: '银行办理业务', status: '已通过', statusColor: '#00b42a' },
+  { date: '2026-04-22', duration: '09:00-12:00', reason: '客户现场支持', status: '已通过', statusColor: '#00b42a' },
+];
+
 const mayFirstDay = 4; // 2026-05-01 is Thursday (0=Sun, 1=Mon... 4=Thu)
+
+function renderRecordTable(columns: string[], rows: React.ReactNode[][], total: number) {
+  return (
+    <div>
+      <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+        <thead>
+          <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+            {columns.map(c => <th key={c} style={thStyle}>{c}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, i) => (
+            <tr key={i} style={{ borderBottom: '1px solid #f5f6f7' }}>
+              {row.map((cell, j) => <td key={j} style={tdStyle}>{cell}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div style={{ padding: '12px 0', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {total} 条记录</div>
+    </div>
+  );
+}
 
 export default function AttendancePage({ currentPath, onNavigate }: AttendancePageProps) {
   const isMonthly = currentPath === '/attendance/monthly' || currentPath === '/attendance';
@@ -129,10 +173,78 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
               </table>
             </div>
           </>
+        ) : currentPath === '/attendance/work' ? (
+          <div>
+            <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 12 }}>出勤明细</h4>
+            {renderRecordTable(
+              ['日期', '上班打卡', '下班打卡', '状态'],
+              dailyRecords.map(r => [
+                <span><span style={{ marginRight: 6, color: 'var(--text-muted)', fontSize: 12 }}>{r.weekday}</span>{r.date}</span>,
+                r.checkIn,
+                r.checkOut,
+                <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
+              ]),
+              dailyRecords.length
+            )}
+          </div>
+        ) : currentPath === '/attendance/vacation' ? (
+          <div>
+            <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 12 }}>休假记录</h4>
+            {renderRecordTable(
+              ['休假类型', '开始日期', '结束日期', '天数', '状态'],
+              vacationRecords.map(r => [
+                r.type,
+                r.startDate,
+                r.endDate,
+                `${r.days}天`,
+                <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
+              ]),
+              vacationRecords.length
+            )}
+          </div>
+        ) : currentPath === '/attendance/overtime' ? (
+          <div>
+            <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 12 }}>加班记录</h4>
+            {renderRecordTable(
+              ['日期', '加班时长', '类型', '状态'],
+              overtimeRecords.map(r => [
+                r.date,
+                `${r.hours}小时`,
+                r.type,
+                <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
+              ]),
+              overtimeRecords.length
+            )}
+          </div>
+        ) : currentPath === '/attendance/travel' ? (
+          <div>
+            <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 12 }}>出差记录</h4>
+            {renderRecordTable(
+              ['目的地', '开始日期', '结束日期', '天数', '事由', '状态'],
+              travelRecords.map(r => [
+                r.destination,
+                r.startDate,
+                r.endDate,
+                `${r.days}天`,
+                r.reason,
+                <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
+              ]),
+              travelRecords.length
+            )}
+          </div>
         ) : (
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-            <div style={{ fontSize: 48, marginBottom: 12, opacity: 0.3 }}>📋</div>
-            <p style={{ fontSize: 13, color: 'var(--text-muted)' }}>暂无{subTabs.find(t => t.path === currentPath)?.name || ''}数据</p>
+          <div>
+            <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 12 }}>公出记录</h4>
+            {renderRecordTable(
+              ['日期', '外出时段', '事由', '状态'],
+              outRecords.map(r => [
+                r.date,
+                r.duration,
+                r.reason,
+                <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
+              ]),
+              outRecords.length
+            )}
           </div>
         )}
       </div>
