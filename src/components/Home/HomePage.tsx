@@ -238,6 +238,31 @@ export default function HomePage({ onNavigate, username }: { onNavigate: (path: 
           </div>
         )}
       </div>
+
+      <div className="home-section" style={{ marginTop: 16 }}>
+        <div className="section-header">
+          <span className="section-title">最近动态</span>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {[
+            { text: '张三 提交了年假申请', time: '10分钟前', icon: '🏖' },
+            { text: '李总监 审批通过了你的加班申请', time: '30分钟前', icon: '✅' },
+            { text: 'HR小助手 发布了一条公告', time: '1小时前', icon: '📢' },
+            { text: '薪酬系统 生成了4月工资单', time: '2小时前', icon: '💰' },
+            { text: '王五 评论了你的动态', time: '3小时前', icon: '💬' },
+          ].map((activity, i) => (
+            <div key={i} style={{
+              display: 'flex', alignItems: 'center', gap: 12,
+              padding: '12px 0', borderBottom: i < 4 ? '1px solid #f5f6f7' : 'none',
+              fontSize: 13
+            }}>
+              <span style={{ fontSize: 18 }}>{activity.icon}</span>
+              <span style={{ flex: 1, color: 'var(--text-secondary)' }}>{activity.text}</span>
+              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{activity.time}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
