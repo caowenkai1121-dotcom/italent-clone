@@ -111,6 +111,13 @@ const menuData: MenuCategory[] = [
   },
 ];
 
+const badgeCounts: Record<string, number> = {
+  '/approval/todo': 5,
+  '/approval/delegate': 1,
+  '/sign': 2,
+  '/integration': 4,
+};
+
 export default function Sidebar({ currentPath, onNavigate }: { currentPath: string; onNavigate: (path: string) => void }) {
   const [expandedMenus, setExpandedMenus] = useState<Set<string>>(new Set(['员工自助']));
   const [searchQuery, setSearchQuery] = useState('');
@@ -199,6 +206,12 @@ export default function Sidebar({ currentPath, onNavigate }: { currentPath: stri
                       <span style={highlight ? { color: '#3370ff', fontWeight: 500 } : undefined}>
                         {item.name}
                       </span>
+                      {(badgeCounts[item.path] ?? 0) > 0 && (
+                        <span style={{
+                          marginLeft: 6, padding: '1px 6px', borderRadius: 8, fontSize: 11,
+                          background: '#f53f3f', color: 'white', fontWeight: 500, lineHeight: '18px'
+                        }}>{badgeCounts[item.path]}</span>
+                      )}
                       {item.children && (
                         <svg
                           className={`item-arrow ${expandedMenus.has(item.name) || (q && item.children.some(c => c.name.toLowerCase().includes(q))) ? 'open' : ''}`}
@@ -218,6 +231,12 @@ export default function Sidebar({ currentPath, onNavigate }: { currentPath: stri
                             style={q && child.name.toLowerCase().includes(q) ? { color: '#3370ff', fontWeight: 500 } : undefined}
                           >
                             {child.name}
+                            {(badgeCounts[child.path] ?? 0) > 0 && (
+                              <span style={{
+                                marginLeft: 6, padding: '1px 6px', borderRadius: 8, fontSize: 11,
+                                background: '#f53f3f', color: 'white', fontWeight: 500, lineHeight: '18px'
+                              }}>{badgeCounts[child.path]}</span>
+                            )}
                           </div>
                         ))}
                       </div>
@@ -257,6 +276,12 @@ export default function Sidebar({ currentPath, onNavigate }: { currentPath: stri
                       onClick={() => { onNavigate(item.path); setShowAllMenu(false); }}
                     >
                       {item.name}
+                      {(badgeCounts[item.path] ?? 0) > 0 && (
+                        <span style={{
+                          marginLeft: 6, padding: '1px 6px', borderRadius: 8, fontSize: 11,
+                          background: '#f53f3f', color: 'white', fontWeight: 500, lineHeight: '18px'
+                        }}>{badgeCounts[item.path]}</span>
+                      )}
                     </div>
                     {item.children?.map(child => (
                       <div
@@ -269,6 +294,12 @@ export default function Sidebar({ currentPath, onNavigate }: { currentPath: stri
                         onClick={() => { onNavigate(child.path); setShowAllMenu(false); }}
                       >
                         {child.name}
+                        {(badgeCounts[child.path] ?? 0) > 0 && (
+                          <span style={{
+                            marginLeft: 6, padding: '1px 6px', borderRadius: 8, fontSize: 11,
+                            background: '#f53f3f', color: 'white', fontWeight: 500, lineHeight: '18px'
+                          }}>{badgeCounts[child.path]}</span>
+                        )}
                       </div>
                     ))}
                   </div>
