@@ -16,6 +16,7 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
   const [testResults, setTestResults] = useState<Record<string, string>>({});
   const [unbinds, setUnbinds] = useState<Set<string>>(new Set());
   const [mappingSearch, setMappingSearch] = useState('');
+  const [bindForm, setBindForm] = useState<Record<string, string>>({});
   const apps = [
     { name: '企业微信', desc: '办公协同平台集成', icon: '💬', status: '已连接' },
     { name: '钉钉', desc: '钉钉开放平台对接', icon: '📌', status: '已连接' },
@@ -194,18 +195,18 @@ export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate 
                 <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ width: 64, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
                   {f.type === 'select' ? (
-                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                    <select value={bindForm[f.label] || ''} onChange={e => setBindForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                       {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                     </select>
                   ) : (
-                    <input type="text" placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input type="text" placeholder={f.placeholder} value={bindForm[f.label] || ''} onChange={e => setBindForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowBind(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowBind(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认绑定</button>
+              <button onClick={() => { setBindForm({}); setShowBind(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => { setBindForm({}); setShowBind(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认绑定</button>
             </div>
           </div>
         </div>
