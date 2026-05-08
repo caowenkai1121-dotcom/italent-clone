@@ -314,7 +314,13 @@ function OrgPage() {
 
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
-      <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 16 }}>组织架构树</div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+        <span style={{ fontSize: 14, fontWeight: 500 }}>组织架构树</span>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button onClick={() => setExpanded(new Set(orgData.map(o => o.id)))} style={{ padding: '4px 12px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 12, cursor: 'pointer', color: 'var(--text-secondary)' }}>全部展开</button>
+          <button onClick={() => setExpanded(new Set())} style={{ padding: '4px 12px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 12, cursor: 'pointer', color: 'var(--text-secondary)' }}>全部折叠</button>
+        </div>
+      </div>
       {orgData.map(org => (
         <div key={org.id} style={{ marginBottom: 12 }}>
           <div onClick={() => toggle(org.id)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: '#f0f4ff', borderRadius: 6, marginBottom: 4, cursor: 'pointer', userSelect: 'none' }}>
