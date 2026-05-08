@@ -1,4 +1,7 @@
+import { useState } from 'react';
+
 export default function IntegrationPage() {
+  const [msgSent, setMsgSent] = useState(false);
   const tasks = [
     { title: '了解公司文化与规章制度', desc: '学习并了解公司的文化价值观和基本规章制度', status: 'done', date: '2026-04-20' },
     { title: '完成个人信息登记', desc: '完善个人档案信息，包括教育经历、工作经历等', status: 'done', date: '2026-04-22' },
@@ -43,7 +46,7 @@ export default function IntegrationPage() {
           <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 4 }}>你的入职导师</div>
           <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 2 }}>李总监</div>
           <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>技术部 · 技术总监</div>
-          <div style={{ marginTop: 6, fontSize: 12, color: 'var(--text-muted)' }}>首次面谈：2026-05-10 · <span style={{ color: '#3370ff', cursor: 'pointer' }}>发送消息</span></div>
+          <div style={{ marginTop: 6, fontSize: 12, color: 'var(--text-muted)' }}>首次面谈：2026-05-10 · <span style={{ color: '#3370ff', cursor: 'pointer' }} onClick={() => setMsgSent(true)}>{msgSent ? '✓ 已发送' : '发送消息'}</span></div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, textAlign: 'center' }}>
           <div style={{ padding: '4px 12px', background: '#f0fff4', color: '#00b42a', borderRadius: 4, whiteSpace: 'nowrap' }}>✓ 已完成</div>
