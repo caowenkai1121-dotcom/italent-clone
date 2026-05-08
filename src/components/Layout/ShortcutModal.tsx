@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 interface ShortcutModalProps {
   visible: boolean;
@@ -14,14 +14,17 @@ const available = [
 
 const defaultSelected = ['日程', '我要休假', '我要公出', '我的工资', '我要出差', '我要调动'];
 
-export default function ShortcutModal({ visible, onClose }: ShortcutModalProps) {
-  const [selected, setSelected] = useState<string[]>(defaultSelected);
-
-  useEffect(() => {
+function loadSelected(): string[] {
+  try {
     const saved = localStorage.getItem('shortcuts');
-    if (saved) setSelected(JSON.parse(saved));
-    else setSelected(defaultSelected);
-  }, [visible]);
+    return saved ? JSON.parse(saved) : defaultSelected;
+  } catch {
+    return defaultSelected;
+  }
+}
+
+export default function ShortcutModal({ visible, onClose }: ShortcutModalProps) {
+  const [selected, setSelected] = useState<string[]>(loadSelected);
 
   const toggle = (name: string) => {
     setSelected(prev => prev.includes(name) ? prev.filter(s => s !== name) : [...prev, name]);

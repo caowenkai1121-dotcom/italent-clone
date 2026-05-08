@@ -171,12 +171,13 @@ export default function App() {
         return <LogPage />;
       case '/italent/settings':
         return <SettingsPage />;
-      default:
+      default: {
         const page = pageMap[currentPath];
         if (page) {
           return <PlaceholderPage title={page.title} icon={page.icon} />;
         }
         return <PlaceholderPage title="页面未找到" icon="🔍" />;
+      }
     }
   };
 
