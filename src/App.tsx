@@ -165,7 +165,7 @@ export default function App() {
       case '/open/mapping':
       case '/open/account':
       case '/open/log':
-        return <OpenAppPage />;
+        return <OpenAppPage currentPath={currentPath} onNavigate={handleNavigate} />;
       case '/log/data':
       case '/log/checkin':
         return <LogPage />;

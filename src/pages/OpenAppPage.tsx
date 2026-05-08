@@ -1,4 +1,15 @@
-export default function OpenAppPage() {
+interface OpenAppPageProps {
+  currentPath?: string;
+  onNavigate?: (path: string) => void;
+}
+
+const subTabs = [
+  { key: '/open/mapping', label: '人员关系映射表' },
+  { key: '/open/account', label: '开放应用帐号' },
+  { key: '/open/log', label: '操作日志' },
+];
+
+export default function OpenAppPage({ currentPath = '/open/mapping', onNavigate }: OpenAppPageProps) {
   const apps = [
     { name: '企业微信', desc: '办公协同平台集成', icon: '💬', status: '已连接' },
     { name: '钉钉', desc: '钉钉开放平台对接', icon: '📌', status: '已连接' },
@@ -23,51 +34,74 @@ export default function OpenAppPage() {
 
   return (
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
-      <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>开放应用连接</h3>
+      <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>开放应用连接</h3>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginBottom: 24 }}>
-        {apps.map(app => (
-          <div key={app.name} style={{
-            background: 'white', borderRadius: 8, padding: 20, textAlign: 'center',
-            border: '1px solid var(--border-color)'
-          }}>
-            <div style={{ fontSize: 32, marginBottom: 10 }}>{app.icon}</div>
-            <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 4 }}>{app.name}</div>
-            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 10 }}>{app.desc}</div>
-            <span style={{
-              padding: '2px 10px', borderRadius: 10, fontSize: 11,
-              background: app.status === '已连接' ? '#f0fff4' : '#fff7e6',
-              color: app.status === '已连接' ? '#00b42a' : '#ff7d00'
-            }}>{app.status}</span>
-          </div>
+      <div style={{ display: 'flex', gap: 0, marginBottom: 16, background: 'white', borderRadius: '8px 8px 0 0', borderBottom: '1px solid var(--border-color)' }}>
+        {subTabs.map(tab => (
+          <button key={tab.key} onClick={() => onNavigate?.(tab.key)} style={{
+            padding: '10px 20px', background: 'none', border: 'none', fontSize: 13,
+            color: currentPath === tab.key ? 'var(--primary-color)' : 'var(--text-secondary)',
+            fontWeight: currentPath === tab.key ? 500 : 400, cursor: 'pointer',
+            borderBottom: currentPath === tab.key ? '2px solid var(--primary-color)' : '2px solid transparent'
+          }}>{tab.label}</button>
         ))}
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
-        <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
-          <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>人员关系映射表</h4>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
-                <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>iTalent字段</th>
-                <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>映射目标</th>
-                <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>系统</th>
-                <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>同步方式</th>
-              </tr>
-            </thead>
-            <tbody>
-              {mappings.map((m, i) => (
-                <tr key={i} style={{ borderBottom: '1px solid #f5f6f7' }}>
-                  <td style={{ padding: '10px 12px', fontSize: 13, fontWeight: 500 }}>{m.field}</td>
-                  <td style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-secondary)' }}>{m.target}</td>
-                  <td style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-secondary)' }}>{m.system}</td>
-                  <td style={{ padding: '10px 12px', fontSize: 12, color: 'var(--primary-color)' }}>{m.sync}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {currentPath === '/open/mapping' && (
+        <>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginBottom: 24 }}>
+            {apps.map(app => (
+              <div key={app.name} style={{
+                background: 'white', borderRadius: 8, padding: 20, textAlign: 'center',
+                border: '1px solid var(--border-color)'
+              }}>
+                <div style={{ fontSize: 32, marginBottom: 10 }}>{app.icon}</div>
+                <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 4 }}>{app.name}</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 10 }}>{app.desc}</div>
+                <span style={{
+                  padding: '2px 10px', borderRadius: 10, fontSize: 11,
+                  background: app.status === '已连接' ? '#f0fff4' : '#fff7e6',
+                  color: app.status === '已连接' ? '#00b42a' : '#ff7d00'
+                }}>{app.status}</span>
+              </div>
+            ))}
+          </div>
 
+          <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
+            <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>人员关系映射表</h4>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
+                  <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>iTalent字段</th>
+                  <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>映射目标</th>
+                  <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>系统</th>
+                  <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>同步方式</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mappings.map((m, i) => (
+                  <tr key={i} style={{ borderBottom: '1px solid #f5f6f7' }}>
+                    <td style={{ padding: '10px 12px', fontSize: 13, fontWeight: 500 }}>{m.field}</td>
+                    <td style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-secondary)' }}>{m.target}</td>
+                    <td style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-secondary)' }}>{m.system}</td>
+                    <td style={{ padding: '10px 12px', fontSize: 12, color: 'var(--primary-color)' }}>{m.sync}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+
+      {currentPath === '/open/account' && (
+        <div style={{ background: 'white', borderRadius: 8, padding: 40, textAlign: 'center' }}>
+          <div style={{ fontSize: 48, marginBottom: 12, opacity: 0.3 }}>🔑</div>
+          <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>开放应用帐号管理</p>
+          <p style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>配置第三方应用的帐号映射与权限</p>
+        </div>
+      )}
+
+      {currentPath === '/open/log' && (
         <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
           <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>操作日志</h4>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -88,7 +122,7 @@ export default function OpenAppPage() {
             ))}
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
