@@ -83,10 +83,10 @@ export default function AdminPage({ currentPath = '/admin', onNavigate }: { curr
 
 function Dashboard({ onNavigate }: { onNavigate?: (path: string) => void }) {
   const stats = [
-    { label: '用户总数', value: '156', color: '#3370ff' },
-    { label: '活跃用户', value: '89', color: '#00b42a' },
-    { label: '部门数量', value: '12', color: '#ff7d00' },
-    { label: '本月新增', value: '8', color: '#722ed1' },
+    { label: '用户总数', value: '156', color: '#3370ff', trend: '+12', trendUp: true },
+    { label: '活跃用户', value: '89', color: '#00b42a', trend: '+5', trendUp: true },
+    { label: '部门数量', value: '12', color: '#ff7d00', trend: '0', trendUp: false },
+    { label: '本月新增', value: '8', color: '#722ed1', trend: '+3', trendUp: true },
   ];
 
   return (
@@ -95,7 +95,12 @@ function Dashboard({ onNavigate }: { onNavigate?: (path: string) => void }) {
         {stats.map(s => (
           <div key={s.label} style={{ background: 'white', borderRadius: 8, padding: 20 }}>
             <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>{s.label}</div>
-            <div style={{ fontSize: 28, fontWeight: 700, color: s.color }}>{s.value}</div>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: 8 }}>
+              <span style={{ fontSize: 28, fontWeight: 700, color: s.color }}>{s.value}</span>
+              <span style={{ fontSize: 12, color: s.trendUp ? '#00b42a' : 'var(--text-muted)' }}>
+                {s.trendUp ? '↑' : '→'} {s.trend}
+              </span>
+            </div>
           </div>
         ))}
       </div>
