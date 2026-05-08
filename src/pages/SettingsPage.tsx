@@ -11,6 +11,7 @@ const notificationToggles = [
 
 export default function SettingsPage() {
   const [saved, setSaved] = useState(false);
+  const [notifToggles, setNotifToggles] = useState(notificationToggles);
 
   return (
     <div style={{ height: '100%', maxWidth: 1000, margin: '0 auto' }}>
@@ -51,18 +52,18 @@ export default function SettingsPage() {
               </tr>
             </thead>
             <tbody>
-              {notificationToggles.map((n, i) => (
+              {notifToggles.map((n, i) => (
                 <tr key={n.label} style={{ borderBottom: i < notificationToggles.length - 1 ? '1px solid #f5f6f7' : 'none' }}>
                   <td style={{ ...nLabelStyle }}>{n.label}</td>
                   <td style={{ ...nDescStyle }}>{n.desc}</td>
                   <td style={{ textAlign: 'center', padding: '10px 0' }}>
-                    <Toggle on={n.email} />
+                    <Toggle on={n.email} onClick={() => setNotifToggles(prev => prev.map((t, j) => j === i ? { ...t, email: !t.email } : t))} />
                   </td>
                   <td style={{ textAlign: 'center', padding: '10px 0' }}>
-                    <Toggle on={n.sms} />
+                    <Toggle on={n.sms} onClick={() => setNotifToggles(prev => prev.map((t, j) => j === i ? { ...t, sms: !t.sms } : t))} />
                   </td>
                   <td style={{ textAlign: 'center', padding: '10px 0' }}>
-                    <Toggle on={n.app} />
+                    <Toggle on={n.app} onClick={() => setNotifToggles(prev => prev.map((t, j) => j === i ? { ...t, app: !t.app } : t))} />
                   </td>
                 </tr>
               ))}
@@ -126,12 +127,13 @@ export default function SettingsPage() {
   );
 }
 
-function Toggle({ on }: { on: boolean }) {
+function Toggle({ on, onClick }: { on: boolean; onClick?: () => void }) {
   return (
-    <span style={{
+    <span onClick={onClick} style={{
       display: 'inline-block', width: 40, height: 22, borderRadius: 11,
       background: on ? '#3370ff' : '#c9cdd4', position: 'relative',
-      transition: 'background 0.2s', verticalAlign: 'middle'
+      transition: 'background 0.2s', verticalAlign: 'middle',
+      cursor: onClick ? 'pointer' : 'default'
     }}>
       <span style={{
         position: 'absolute', top: 2, left: on ? 20 : 2, width: 18, height: 18,
