@@ -141,6 +141,21 @@ function Dashboard({ onNavigate }: { onNavigate?: (path: string) => void }) {
 
 function UsersPage() {
   const [search, setSearch] = useState('');
+  const [selected, setSelected] = useState<Set<number>>(new Set());
+  const filtered = userData.filter(u => !search || u.name.includes(search) || u.account.includes(search));
+  const allSelected = filtered.length > 0 && filtered.every(u => selected.has(u.id));
+
+  const toggle = (id: number) => setSelected(prev => {
+    const next = new Set(prev);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    return next;
+  });
+
+  const toggleAll = () => {
+    if (allSelected) setSelected(new Set());
+    else setSelected(new Set(filtered.map(u => u.id)));
+  };
+
   return (
     <div style={{ background: 'white', borderRadius: 8 }}>
       <div style={{ padding: '14px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
@@ -150,15 +165,25 @@ function UsersPage() {
         </select>
         <button style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新增账号</button>
       </div>
+      {selected.size > 0 && (
+        <div style={{ padding: '8px 20px', background: '#f0f4ff', borderBottom: '1px solid #d6e4ff', display: 'flex', alignItems: 'center', gap: 12, fontSize: 12 }}>
+          <span style={{ color: 'var(--primary-color)' }}>已选择 {selected.size} 项</span>
+          <button style={{ padding: '4px 12px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 3, cursor: 'pointer' }}>批量启用</button>
+          <button style={{ padding: '4px 12px', border: '1px solid #f53f3f', color: '#f53f3f', background: 'white', borderRadius: 3, cursor: 'pointer' }}>批量禁用</button>
+          <button style={{ padding: '4px 12px', border: '1px solid var(--border-color)', color: 'var(--text-secondary)', background: 'white', borderRadius: 3, cursor: 'pointer', marginLeft: 'auto' }} onClick={() => setSelected(new Set())}>取消选择</button>
+        </div>
+      )}
       <table style={{ width: '100%', borderCollapse: 'collapse' }}>
         <thead>
           <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+            <th style={{ ...thStyle, width: 40 }}><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>
             <th style={thStyle}>姓名</th><th style={thStyle}>账号</th><th style={thStyle}>部门</th><th style={thStyle}>角色</th><th style={thStyle}>状态</th><th style={thStyle}>最近登录</th><th style={thStyle}>操作</th>
           </tr>
         </thead>
         <tbody>
-          {userData.filter(u => !search || u.name.includes(search) || u.account.includes(search)).map(u => (
-            <tr key={u.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+          {filtered.map(u => (
+            <tr key={u.id} style={{ borderBottom: '1px solid #f5f6f7', background: selected.has(u.id) ? '#f0f4ff' : 'transparent' }}>
+              <td style={{ ...tdStyle, width: 40 }}><input type="checkbox" checked={selected.has(u.id)} onChange={() => toggle(u.id)} /></td>
               <td style={tdStyle}>{u.name}</td>
               <td style={tdStyle}>{u.account}</td>
               <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{u.dept}</td>
