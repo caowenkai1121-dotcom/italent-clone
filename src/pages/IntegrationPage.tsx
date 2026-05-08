@@ -37,6 +37,21 @@ export default function IntegrationPage() {
         </div>
       </div>
 
+      <div style={{ background: 'white', borderRadius: 8, padding: 24, marginBottom: 20, display: 'flex', gap: 20, alignItems: 'center' }}>
+        <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#f0f4ff', color: '#3370ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24, fontWeight: 600, flexShrink: 0 }}>李</div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 4 }}>你的入职导师</div>
+          <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 2 }}>李总监</div>
+          <div style={{ fontSize: 12, color: 'var(--text-secondary)' }}>技术部 · 技术总监</div>
+          <div style={{ marginTop: 6, fontSize: 12, color: 'var(--text-muted)' }}>首次面谈：2026-05-10 · <span style={{ color: '#3370ff', cursor: 'pointer' }}>发送消息</span></div>
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6, fontSize: 12, textAlign: 'center' }}>
+          <div style={{ padding: '4px 12px', background: '#f0fff4', color: '#00b42a', borderRadius: 4, whiteSpace: 'nowrap' }}>✓ 已完成</div>
+          <div style={{ padding: '4px 12px', background: '#f0f4ff', color: '#3370ff', borderRadius: 4, whiteSpace: 'nowrap' }}>● 进行中</div>
+          <div style={{ padding: '4px 12px', background: '#f5f6f7', color: '#86909c', borderRadius: 4, whiteSpace: 'nowrap' }}>○ 待开始</div>
+        </div>
+      </div>
+
       <div style={{ background: 'var(--white)', borderRadius: 8, padding: 24 }}>
         <h4 style={{ fontSize: 15, fontWeight: 600, marginBottom: 20 }}>任务列表</h4>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
