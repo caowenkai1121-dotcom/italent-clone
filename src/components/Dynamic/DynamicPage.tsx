@@ -37,6 +37,8 @@ const feedCategories = ['我的动态', '公开动态', '工作计划', '招聘'
 export default function DynamicPage() {
   const [activeFilter, setActiveFilter] = useState('全部');
   const [activeCategory, setActiveCategory] = useState('我的动态');
+  const [postText, setPostText] = useState('');
+  const [showPostBox, setShowPostBox] = useState(false);
 
   const filteredPosts = feedPosts.filter(p => {
     if (activeFilter === '我发布的') return p.author === 'admin';
@@ -89,9 +91,33 @@ export default function DynamicPage() {
       </div>
 
       <div className="dynamic-right">
-        <div className="post-box">
-          <button className="post-mention">发分享（@Ta）</button>
-          <input type="text" placeholder="分享你的经验和想法..." readOnly />
+        <div className="post-box" onClick={() => setShowPostBox(true)} style={{ cursor: showPostBox ? 'default' : 'pointer' }}>
+          {showPostBox ? (
+            <div style={{ width: '100%' }}>
+              <textarea value={postText} onChange={e => setPostText(e.target.value)} placeholder="分享你的经验和想法..." rows={3} style={{
+                width: '100%', border: 'none', outline: 'none', fontSize: 14, resize: 'vertical',
+                padding: '4px 0', fontFamily: 'inherit'
+              }} autoFocus />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 }}>
+                <button className="post-mention" onClick={e => e.stopPropagation()}>@Ta</button>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <button onClick={e => { e.stopPropagation(); setShowPostBox(false); setPostText(''); }} style={{
+                    padding: '5px 16px', border: '1px solid var(--border-color)', borderRadius: 4,
+                    background: 'white', fontSize: 12, cursor: 'pointer', color: 'var(--text-secondary)'
+                  }}>取消</button>
+                  <button onClick={e => { e.stopPropagation(); setShowPostBox(false); setPostText(''); }} style={{
+                    padding: '5px 16px', background: 'var(--primary-color)', color: 'white',
+                    border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer'
+                  }}>发布</button>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <>
+              <button className="post-mention" onClick={e => e.stopPropagation()}>发分享（@Ta）</button>
+              <input type="text" placeholder="分享你的经验和想法..." readOnly />
+            </>
+          )}
         </div>
 
         <div className="feed-tabs">
