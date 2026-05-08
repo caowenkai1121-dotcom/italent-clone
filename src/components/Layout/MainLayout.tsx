@@ -65,8 +65,8 @@ export default function MainLayout({ children, currentPath, onNavigate, username
               </button>
               <button
                 className={`content-tab ${!isHome ? 'active' : ''}`}
-                onClick={() => {}}>
-                首页
+                onClick={() => onNavigate('/')}>
+                {isHome ? '首页' : pageInfo.title}
               </button>
             </div>
             <div style={{
