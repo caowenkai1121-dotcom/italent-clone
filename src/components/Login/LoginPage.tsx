@@ -9,6 +9,8 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
   const [phoneMode, setPhoneMode] = useState<'code' | 'password'>('code');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [codeSent, setCodeSent] = useState(false);
+  const [loginMethod, setLoginMethod] = useState<string | null>(null);
 
   const handleLogin = () => {
     if (!agreed) return;
@@ -170,7 +172,7 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
                             <path fill="#83898F" d="M7.591 9.436L6.53 10.497a.75.75 0 1 0 1.061 1.061l1.591 1.59 3.359-3.358a.75.75 0 0 0-1.06-1.06L9.89 12.442l-2.3-2.3Z"/>
                           </svg>
                           <input type="text" placeholder="验证码" maxLength={6} />
-                          <button className="get-code-btn">获取验证码</button>
+                          <button className="get-code-btn" onClick={() => setCodeSent(true)}>{codeSent ? '已发送' : '获取验证码'}</button>
                         </div>
                         <div className="login-form-line" />
                       </div>
@@ -243,8 +245,8 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
                     <div className="sso-login-line" />
                   </div>
                   <div className="sso-login-btn">
-                    <span className="sso-btn">SSO登录</span>
-                    <span className="sso-btn">企业编码登录</span>
+                    <span className="sso-btn" onClick={() => setLoginMethod('sso')}>{loginMethod === 'sso' ? 'SSO登录 ✓' : 'SSO登录'}</span>
+                    <span className="sso-btn" onClick={() => setLoginMethod('corp')}>{loginMethod === 'corp' ? '企业编码登录 ✓' : '企业编码登录'}</span>
                   </div>
                 </div>
               </div>
