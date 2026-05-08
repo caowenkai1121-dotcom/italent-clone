@@ -85,6 +85,7 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
   const isMonthly = currentPath === '/attendance/monthly' || currentPath === '/attendance';
   const [clockedIn, setClockedIn] = useState(false);
   const [clockTime, setClockTime] = useState('');
+  const [leaveFilter, setLeaveFilter] = useState('全部');
 
   const handleClock = () => {
     const now = new Date();
@@ -268,17 +269,30 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
         ) : currentPath === '/attendance/vacation' ? (
           <div>
             <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 12 }}>休假记录</h4>
-            {renderRecordTable(
-              ['休假类型', '开始日期', '结束日期', '天数', '状态'],
-              vacationRecords.map(r => [
-                r.type,
-                r.startDate,
-                r.endDate,
-                `${r.days}天`,
-                <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
-              ]),
-              vacationRecords.length
-            )}
+            <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+              {['全部', '年假', '事假', '病假'].map(t => (
+                <button key={t} onClick={() => setLeaveFilter(t)} style={{
+                  padding: '4px 12px', borderRadius: 4, fontSize: 12, cursor: 'pointer',
+                  border: leaveFilter === t ? '1px solid var(--primary-color)' : '1px solid var(--border-color)',
+                  background: leaveFilter === t ? 'var(--primary-color)' : 'white',
+                  color: leaveFilter === t ? 'white' : 'var(--text-secondary)'
+                }}>{t}</button>
+              ))}
+            </div>
+            {(() => {
+              const filtered = vacationRecords.filter(r => leaveFilter === '全部' || r.type === leaveFilter);
+              return renderRecordTable(
+                ['休假类型', '开始日期', '结束日期', '天数', '状态'],
+                filtered.map(r => [
+                  r.type,
+                  r.startDate,
+                  r.endDate,
+                  `${r.days}天`,
+                  <span style={{ color: r.statusColor, fontSize: 12 }}>{r.status}</span>
+                ]),
+                filtered.length
+              );
+            })()}
           </div>
         ) : currentPath === '/attendance/overtime' ? (
           <div>
