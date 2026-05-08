@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import './Attendance.css';
 
 interface AttendancePageProps {
@@ -82,6 +83,15 @@ function renderRecordTable(columns: string[], rows: React.ReactNode[][], total: 
 
 export default function AttendancePage({ currentPath, onNavigate }: AttendancePageProps) {
   const isMonthly = currentPath === '/attendance/monthly' || currentPath === '/attendance';
+  const [clockedIn, setClockedIn] = useState(false);
+  const [clockTime, setClockTime] = useState('');
+
+  const handleClock = () => {
+    const now = new Date();
+    const time = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+    setClockTime(time);
+    setClockedIn(!clockedIn);
+  };
 
   return (
     <div className="attendance-page">
@@ -109,6 +119,27 @@ export default function AttendancePage({ currentPath, onNavigate }: AttendancePa
                 <span>2026年5月</span>
                 <button className="period-arrow">&gt;</button>
               </div>
+            </div>
+
+            <div style={{ background: 'white', borderRadius: 8, padding: 16, marginBottom: 16, border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                <div style={{ width: 48, height: 48, borderRadius: '50%', background: clockedIn ? '#f0fff4' : '#f0f4ff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 24 }}>
+                  {clockedIn ? '🏢' : '👋'}
+                </div>
+                <div>
+                  <div style={{ fontSize: 15, fontWeight: 600 }}>{clockedIn ? '已签到' : '尚未签到'}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 2 }}>
+                    {clockedIn ? `签到时间：${clockTime}` : '请点击签到按钮记录上班打卡'}
+                  </div>
+                </div>
+              </div>
+              <button onClick={handleClock} style={{
+                padding: '10px 28px', borderRadius: 6, border: 'none', fontSize: 14, fontWeight: 500, cursor: 'pointer',
+                background: clockedIn ? '#f53f3f' : 'var(--primary-color)', color: 'white',
+                transition: 'background 0.2s'
+              }}>
+                {clockedIn ? '签退' : '签到'}
+              </button>
             </div>
 
             <div className="attendance-stats">
