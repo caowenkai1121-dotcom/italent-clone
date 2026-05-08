@@ -435,6 +435,7 @@ function SecurityPage() {
 }
 
 function SettingsPage() {
+  const [saved, setSaved] = useState(false);
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>全局设置</h4>
@@ -447,8 +448,9 @@ function SettingsPage() {
           <button style={{ padding: '7px 14px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 12, cursor: 'pointer' }}>更换Logo</button>
         </div>
       </div>
-      <div style={{ marginTop: 20, display: 'flex', gap: 12 }}>
-        <button style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
+      <div style={{ marginTop: 20, display: 'flex', gap: 12, alignItems: 'center' }}>
+        <button onClick={() => setSaved(true)} style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
+        {saved && <span style={{ fontSize: 13, color: '#00b42a' }}>设置已保存</span>}
       </div>
     </div>
   );
