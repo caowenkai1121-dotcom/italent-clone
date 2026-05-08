@@ -103,6 +103,17 @@ export default function HomePage({ onNavigate, username }: { onNavigate: (path: 
         </div>
       </div>
 
+      <div style={{
+        background: 'white', borderRadius: 8, padding: '12px 20px', marginBottom: 16,
+        border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', gap: 12
+      }}>
+        <span style={{ fontSize: 14 }}>📢</span>
+        <span style={{ fontSize: 13, color: 'var(--text-secondary)', flex: 1 }}>
+          【公告】Q2绩效考核已于5月6日启动，请在5月20日前完成自评 —— 查看详情
+        </span>
+        <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>2026-05-06</span>
+      </div>
+
       <div className="home-section">
         <div className="section-header">
           <span className="section-title">我的应用</span>
