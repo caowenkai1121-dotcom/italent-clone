@@ -4,6 +4,7 @@ import './Salary.css';
 export default function SalaryPage() {
   const [expandedMonth, setExpandedMonth] = useState<string | null>(null);
   const [selectedYear, setSelectedYear] = useState('2026');
+  const [exported, setExported] = useState(false);
 
   const months = [
     { month: '2026-04', gross: '18,500.00', net: '15,230.50', base: '12,000.00', bonus: '3,500.00', allowance: '2,000.00', insurance: '2,569.50', tax: '700.00' },
@@ -31,7 +32,7 @@ export default function SalaryPage() {
           }}>
             {years.map(y => <option key={y}>{y}</option>)}
           </select>
-          <button className="export-btn">导出工资单</button>
+          <button className="export-btn" onClick={() => setExported(true)}>{exported ? '✓ 已导出' : '导出工资单'}</button>
         </div>
       </div>
 
