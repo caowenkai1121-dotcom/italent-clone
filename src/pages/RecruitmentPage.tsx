@@ -146,7 +146,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
                     }}>{r.status}</span>
                   </td>
                   <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{r.date}</td>
-                  <td style={tdStyle}><a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>查看简历</a></td>
+                  <td style={tdStyle}><a onClick={() => onNavigate?.('/recruitment/interview')} style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>查看简历</a></td>
                 </tr>
               ))}
             </tbody>
