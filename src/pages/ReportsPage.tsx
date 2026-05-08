@@ -24,11 +24,14 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
   const isSubscription = currentPath === '/reports/subscription';
   const [selectedReport, setSelectedReport] = useState<typeof reports[0] | null>(null);
   const [exported, setExported] = useState(false);
+  const [reportSearch, setReportSearch] = useState('');
+  const filteredReports = reports.filter(r => !reportSearch || r.name.toLowerCase().includes(reportSearch.toLowerCase()) || r.desc.toLowerCase().includes(reportSearch.toLowerCase()));
 
   return (
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
         <h3 style={{ fontSize: 16, fontWeight: 600 }}>报表</h3>
+        {!isSubscription && <input placeholder="搜索报表" value={reportSearch} onChange={e => setReportSearch(e.target.value)} style={{ padding: '5px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 180 }} />}
       </div>
 
       <div style={{ display: 'flex', gap: 0, marginBottom: 20, background: 'white', borderRadius: '8px 8px 0 0', borderBottom: '1px solid var(--border-color)' }}>
@@ -51,7 +54,7 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
             <div key={cat} style={{ marginBottom: 24 }}>
               <h4 style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 12 }}>{cat}</h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
-                {reports.filter(r => r.category === cat).map(r => (
+                {filteredReports.filter(r => r.category === cat).map(r => (
                   <div key={r.name} style={{
                     background: 'white', borderRadius: 8, padding: 20, cursor: 'pointer',
                     border: '1px solid var(--border-color)', transition: 'box-shadow 0.2s'
