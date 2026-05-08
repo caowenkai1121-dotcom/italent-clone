@@ -11,6 +11,8 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
   const [showPassword, setShowPassword] = useState(false);
   const [codeSent, setCodeSent] = useState(false);
   const [loginMethod, setLoginMethod] = useState<string | null>(null);
+  const [phoneCode, setPhoneCode] = useState('');
+  const [phonePassword, setPhonePassword] = useState('');
 
   const handleLogin = () => {
     if (!agreed) return;
@@ -171,7 +173,7 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
                             <path fill="#83898F" fillRule="evenodd" d="M3.19 12.959a.982.982 0 0 1-.19-.584V5.62a1 1 0 0 1 .613-.922l6-2.519a1 1 0 0 1 .774 0l6 2.52A1 1 0 0 1 17 5.62v6.755c0 .21-.066.415-.19.584-1.655 2.243-3.31 3.618-3.5 3.618s-1.845-1.375-3.5-3.618Z"/>
                             <path fill="#83898F" d="M7.591 9.436L6.53 10.497a.75.75 0 1 0 1.061 1.061l1.591 1.59 3.359-3.358a.75.75 0 0 0-1.06-1.06L9.89 12.442l-2.3-2.3Z"/>
                           </svg>
-                          <input type="text" placeholder="验证码" maxLength={6} />
+                          <input type="text" placeholder="验证码" maxLength={6} value={phoneCode} onChange={e => setPhoneCode(e.target.value)} />
                           <button className="get-code-btn" onClick={() => setCodeSent(true)}>{codeSent ? '已发送' : '获取验证码'}</button>
                         </div>
                         <div className="login-form-line" />
@@ -183,7 +185,7 @@ export default function LoginPage({ onLogin }: { onLogin: (user: string) => void
                             <path fill="#83898F" fillRule="evenodd" d="M2.5 17V8a1 1 0 0 1 1-1h13a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1Zm13.5-.5H4v-8h12v8Z"/>
                             <path fill="#83898F" d="M9 14v-3a1 1 0 1 1 2 0v3a1 1 0 0 1-2 0Z"/>
                           </svg>
-                          <input type="password" placeholder="密码" />
+                          <input type="password" placeholder="密码" value={phonePassword} onChange={e => setPhonePassword(e.target.value)} />
                         </div>
                         <div className="login-form-line" />
                       </div>
