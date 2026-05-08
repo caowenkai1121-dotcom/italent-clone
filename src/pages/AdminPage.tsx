@@ -144,6 +144,7 @@ function UsersPage() {
   const [selected, setSelected] = useState<Set<number>>(new Set());
   const [sortKey, setSortKey] = useState<string>('');
   const [sortAsc, setSortAsc] = useState(true);
+  const [showNewUser, setShowNewUser] = useState(false);
   const filtered = userData
     .filter(u => !search || u.name.includes(search) || u.account.includes(search))
     .sort((a, b) => {
@@ -177,7 +178,7 @@ function UsersPage() {
         <select style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, color: 'var(--text-secondary)' }}>
           <option>全部状态</option><option>启用</option><option>禁用</option>
         </select>
-        <button style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新增账号</button>
+        <button onClick={() => setShowNewUser(true)} style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新增账号</button>
       </div>
       {selected.size > 0 && (
         <div style={{ padding: '8px 20px', background: '#f0f4ff', borderBottom: '1px solid #d6e4ff', display: 'flex', alignItems: 'center', gap: 12, fontSize: 12 }}>
@@ -216,6 +217,51 @@ function UsersPage() {
         </tbody>
       </table>
       <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {userData.length} 条记录</div>
+
+      {showNewUser && (
+        <div onClick={() => setShowNewUser(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 480, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新增账号</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px 0', fontSize: 13, maxWidth: 400 }}>
+              {[
+                { label: '姓名', type: 'text', placeholder: '请输入姓名' },
+                { label: '账号', type: 'text', placeholder: '请输入账号' },
+                { label: '部门', type: 'select', options: ['技术部', '产品部', '设计部', '市场部', '运营部'] },
+                { label: '角色', type: 'select', options: ['普通用户', '部门管理员', '系统管理员'] },
+                { label: '邮箱', type: 'text', placeholder: '请输入邮箱' },
+                { label: '手机号', type: 'text', placeholder: '请输入手机号' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'contents' }}>
+                  <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>{f.label}</span>
+                  {f.type === 'select' ? (
+                    <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <input placeholder={(f as { placeholder?: string }).placeholder} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowNewUser(false)} style={{
+                padding: '8px 22px', border: '1px solid var(--border-color)', borderRadius: 6,
+                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+              }}>取消</button>
+              <button onClick={() => setShowNewUser(false)} style={{
+                padding: '8px 22px', background: 'var(--primary-color)', color: 'white',
+                border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
+              }}>确认添加</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
