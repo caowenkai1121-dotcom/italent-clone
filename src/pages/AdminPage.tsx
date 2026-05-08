@@ -142,8 +142,22 @@ function Dashboard({ onNavigate }: { onNavigate?: (path: string) => void }) {
 function UsersPage() {
   const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<Set<number>>(new Set());
-  const filtered = userData.filter(u => !search || u.name.includes(search) || u.account.includes(search));
+  const [sortKey, setSortKey] = useState<string>('');
+  const [sortAsc, setSortAsc] = useState(true);
+  const filtered = userData
+    .filter(u => !search || u.name.includes(search) || u.account.includes(search))
+    .sort((a, b) => {
+      if (!sortKey) return 0;
+      const av = String(a[sortKey as keyof typeof a] ?? '');
+      const bv = String(b[sortKey as keyof typeof b] ?? '');
+      return sortAsc ? av.localeCompare(bv) : bv.localeCompare(av);
+    });
   const allSelected = filtered.length > 0 && filtered.every(u => selected.has(u.id));
+
+  const handleSort = (key: string) => {
+    if (sortKey === key) setSortAsc(!sortAsc);
+    else { setSortKey(key); setSortAsc(true); }
+  };
 
   const toggle = (id: number) => setSelected(prev => {
     const next = new Set(prev);
@@ -177,7 +191,13 @@ function UsersPage() {
         <thead>
           <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
             <th style={{ ...thStyle, width: 40 }}><input type="checkbox" checked={allSelected} onChange={toggleAll} /></th>
-            <th style={thStyle}>姓名</th><th style={thStyle}>账号</th><th style={thStyle}>部门</th><th style={thStyle}>角色</th><th style={thStyle}>状态</th><th style={thStyle}>最近登录</th><th style={thStyle}>操作</th>
+            {['name', 'account', 'dept', 'role', 'status', 'lastLogin'].map(k => (
+              <th key={k} onClick={() => handleSort(k)} style={{ ...thStyle, cursor: 'pointer', userSelect: 'none' }}>
+                {{name: '姓名', account: '账号', dept: '部门', role: '角色', status: '状态', lastLogin: '最近登录'}[k]}
+                {sortKey === k ? (sortAsc ? ' ▲' : ' ▼') : ''}
+              </th>
+            ))}
+            <th style={thStyle}>操作</th>
           </tr>
         </thead>
         <tbody>
