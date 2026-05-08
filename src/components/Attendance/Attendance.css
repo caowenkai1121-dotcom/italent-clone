@@ -1,0 +1,25 @@
+.attendance-page { display: flex; gap: 16px; height: 100%; max-width: 1100px; margin: 0 auto; }
+.attendance-sidebar { width: 150px; flex-shrink: 0; }
+.attendance-menu { background: var(--white); border-radius: 8px; overflow: hidden; }
+.att-menu-item { padding: 12px 16px; font-size: 13px; cursor: pointer; color: var(--text-secondary); transition: all 0.15s; }
+.att-menu-item:hover { background: #f5f6f7; }
+.att-menu-item.active { color: var(--primary-color); background: #f0f4ff; }
+.attendance-main { flex: 1; background: var(--white); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; }
+.attendance-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.attendance-header h3 { font-size: 16px; font-weight: 600; }
+.attendance-period { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.period-arrow { padding: 4px 8px; background: none; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer; color: var(--text-secondary); }
+.attendance-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.stat-card { background: #f5f6f7; border-radius: 8px; padding: 16px; text-align: center; }
+.stat-num { display: block; font-size: 28px; font-weight: 700; color: var(--primary-color); margin-bottom: 4px; }
+.stat-label { font-size: 12px; color: var(--text-muted); }
+.attendance-calendar { margin-bottom: 20px; }
+.cal-header, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; gap: 2px; }
+.cal-weekday { font-size: 12px; color: var(--text-muted); padding: 6px; }
+.cal-day { padding: 10px 4px; font-size: 13px; border-radius: 4px; cursor: pointer; }
+.cal-day:hover { background: #f0f4ff; }
+.cal-day.today { background: var(--primary-color); color: white; }
+.cal-day.weekend { color: var(--text-muted); }
+.attendance-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.attendance-empty svg { margin-bottom: 12px; }
+.attendance-empty p { font-size: 13px; color: var(--text-muted); }

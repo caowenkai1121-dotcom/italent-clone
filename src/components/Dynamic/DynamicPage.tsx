@@ -1,0 +1,140 @@
+import { useState } from 'react';
+import './Dynamic.css';
+
+const announcements = [
+  { title: '关于2026年五一劳动节放假安排的通知', time: '2026-04-28', dept: '行政部' },
+  { title: '2026年Q2绩效考核启动通知', time: '2026-04-20', dept: 'HR' },
+  { title: '公司年度体检安排通知', time: '2026-04-15', dept: '行政部' },
+];
+
+const onlineUsers = [
+  { name: '张三', dept: '技术部', avatar: 'Z' },
+  { name: '李四', dept: '产品部', avatar: 'L' },
+  { name: '王五', dept: '设计部', avatar: 'W' },
+  { name: '赵六', dept: '市场部', avatar: 'Z' },
+  { name: '孙七', dept: '运营部', avatar: 'S' },
+  { name: '陈八', dept: '技术部', avatar: 'C' },
+  { name: '周九', dept: '技术部', avatar: 'Z' },
+];
+
+const feedPosts = [
+  { id: 1, author: '张三', dept: '技术部', avatar: 'Z', content: '今天完成了新版本的性能优化，页面加载速度提升了40%！', time: '10分钟前', likes: 12, comments: 3, type: '分享' },
+  { id: 2, author: '李四', dept: '产品部', avatar: 'L', content: '新版需求文档已更新到知识库，欢迎大家查阅并提出意见。', time: '30分钟前', likes: 8, comments: 5, type: '动态' },
+  { id: 3, author: '王五', dept: '设计部', avatar: 'W', content: '分享了一组最新的UI设计规范文档', time: '1小时前', likes: 15, comments: 2, type: '分享' },
+  { id: 4, author: 'admin', dept: '技术部', avatar: 'A', content: '完成了本月的代码审查报告，整体质量良好。', time: '2小时前', likes: 20, comments: 7, type: '工作计划' },
+  { id: 5, author: '赵六', dept: '市场部', avatar: 'Z', content: '本周五下午2点在大会议室进行Q2市场策略讨论，请大家准时参加。', time: '3小时前', likes: 6, comments: 12, type: '动态' },
+];
+
+export default function DynamicPage() {
+  const [activeFilter, setActiveFilter] = useState('全部');
+
+  const filteredPosts = activeFilter === '全部' ? feedPosts : activeFilter === '我发布的' ? feedPosts.filter(p => p.author === 'admin') : feedPosts;
+  return (
+    <div className="dynamic-page">
+      <div className="dynamic-left">
+        <div className="dynamic-card">
+          <h4>公告</h4>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+            {announcements.map((a, i) => (
+              <div key={i} style={{ padding: '12px 0', borderBottom: i < announcements.length - 1 ? '1px solid #f5f6f7' : 'none' }}>
+                <div style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, cursor: 'pointer' }}>{a.title}</div>
+                <div style={{ fontSize: 12, color: 'var(--text-muted)', display: 'flex', gap: 12 }}>
+                  <span>{a.dept}</span><span>{a.time}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="dynamic-card">
+          <div className="online-header">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#14c9c9"><circle cx="12" cy="12" r="12"/></svg>
+            <h4>在线同事</h4>
+          </div>
+          <p className="online-count">在线{onlineUsers.length}人</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+            {onlineUsers.map((u, i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 0', width: '48%' }}>
+                <div style={{ width: 28, height: 28, borderRadius: '50%', background: '#3370ff', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12, fontWeight: 500 }}>
+                  {u.avatar}
+                </div>
+                <div>
+                  <div style={{ fontSize: 12, fontWeight: 500 }}>{u.name}</div>
+                  <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>{u.dept}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="dynamic-right">
+        <div className="post-box">
+          <button className="post-mention">发分享（@Ta）</button>
+          <input type="text" placeholder="分享你的经验和想法..." readOnly />
+        </div>
+
+        <div className="feed-tabs">
+          <button className="feed-category active">我的动态</button>
+          <button className="feed-category">公开动态</button>
+          <button className="feed-category">工作计划</button>
+          <button className="feed-category">招聘</button>
+          <button className="feed-category">假勤</button>
+          <button className="feed-category">薪酬</button>
+          <button className="feed-category">审批中心</button>
+          <button className="feed-category">Ocean</button>
+          <button className="feed-category">其他</button>
+        </div>
+
+        <div className="feed-filters">
+          <div className="filter-tabs">
+            {['全部', '@我的', '回复我的', '我关注的', '我发布的', '部门动态'].map(f => (
+              <button key={f} className={`filter-tab ${activeFilter === f ? 'active' : ''}`} onClick={() => setActiveFilter(f)}>{f}</button>
+            ))}
+          </div>
+          <div className="filter-search">
+            <input type="text" placeholder="搜索我的动态" />
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#86909c">
+              <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column' }}>
+          {filteredPosts.map(post => (
+            <div key={post.id} style={{ padding: '20px 0', borderBottom: '1px solid #f5f6f7' }}>
+              <div style={{ display: 'flex', gap: 12 }}>
+                <div style={{ width: 36, height: 36, borderRadius: '50%', background: '#3370ff', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, fontWeight: 500, flexShrink: 0 }}>
+                  {post.avatar}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                    <span style={{ fontSize: 14, fontWeight: 500 }}>{post.author}</span>
+                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{post.dept}</span>
+                    <span style={{ fontSize: 11, padding: '1px 6px', background: '#f0f4ff', color: '#3370ff', borderRadius: 3 }}>{post.type}</span>
+                  </div>
+                  <div style={{ fontSize: 13, lineHeight: 1.8, marginBottom: 10 }}>{post.content}</div>
+                  <div style={{ display: 'flex', gap: 16, fontSize: 12, color: 'var(--text-muted)' }}>
+                    <span>{post.time}</span>
+                    <span style={{ cursor: 'pointer' }}>👍 {post.likes}</span>
+                    <span style={{ cursor: 'pointer' }}>💬 {post.comments}</span>
+                    <span style={{ cursor: 'pointer' }}>↗ 分享</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+          {filteredPosts.length === 0 && (
+            <div style={{ padding: '60px 0', textAlign: 'center' }}>
+              <svg width="60" height="60" viewBox="0 0 120 120" fill="#e5e6eb">
+                <rect width="120" height="120" rx="12"/>
+                <rect x="35" y="38" width="50" height="5" rx="2" fill="#c9cdd4"/>
+                <rect x="30" y="52" width="60" height="5" rx="2" fill="#c9cdd4"/>
+              </svg>
+              <p style={{ marginTop: 12, color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配的动态</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,446 @@
+import { useState } from 'react';
+
+const adminTabs = [
+  { key: '/admin', label: '首页' },
+  { key: '/admin/users', label: '用户管理' },
+  { key: '/admin/permissions', label: '权限管理' },
+  { key: '/admin/org', label: '组织架构' },
+  { key: '/admin/import', label: '数据导入' },
+  { key: '/admin/security', label: '企业安全' },
+  { key: '/admin/audit', label: '日志审计' },
+  { key: '/admin/license', label: '许可管理' },
+  { key: '/admin/flow-new', label: '流程矩阵（新）' },
+  { key: '/admin/flow', label: '流程矩阵' },
+  { key: '/admin/locale', label: '语言与时区' },
+  { key: '/admin/settings', label: '设置' },
+];
+
+const userData = [
+  { id: 1, name: '张三', account: 'zhangsan', dept: '技术部', role: '管理员', status: '启用', lastLogin: '2026-05-08 10:30' },
+  { id: 2, name: '李四', account: 'lisi', dept: '产品部', role: '普通用户', status: '启用', lastLogin: '2026-05-08 09:15' },
+  { id: 3, name: '王五', account: 'wangwu', dept: '设计部', role: '普通用户', status: '启用', lastLogin: '2026-05-07 17:20' },
+  { id: 4, name: '赵六', account: 'zhaoliu', dept: '市场部', role: '普通用户', status: '禁用', lastLogin: '2026-04-30 14:00' },
+  { id: 5, name: '孙七', account: 'sunqi', dept: '运营部', role: '管理员', status: '启用', lastLogin: '2026-05-08 11:05' },
+];
+
+const roleData = [
+  { id: 1, name: '管理员', users: 8, desc: '拥有全部功能访问权限', permissions: ['用户管理', '权限管理', '组织架构', '企业安全', '日志审计'] },
+  { id: 2, name: 'HR管理员', users: 5, desc: '拥有人事相关功能权限', permissions: ['员工档案', '薪酬管理', '招聘管理', '考勤管理'] },
+  { id: 3, name: '部门主管', users: 12, desc: '拥有本部门管理权限', permissions: ['部门员工', '部门审批', '部门报表'] },
+  { id: 4, name: '普通用户', users: 131, desc: '拥有基本功能访问权限', permissions: ['个人中心', '自助申请', '我的审批', '我的日程'] },
+];
+
+const orgData = [
+  { id: 1, name: '总部', manager: '张总', count: 45, children: [
+    { id: 11, name: '技术部', manager: '李总监', count: 20 },
+    { id: 12, name: '产品部', manager: '王总监', count: 15 },
+    { id: 13, name: '设计部', manager: '赵总监', count: 10 },
+  ]},
+  { id: 2, name: '上海分部', manager: '刘总', count: 30, children: [
+    { id: 21, name: '市场部', manager: '陈经理', count: 18 },
+    { id: 22, name: '运营部', manager: '周经理', count: 12 },
+  ]},
+  { id: 3, name: '深圳办事处', manager: '吴总', count: 25 },
+];
+
+export default function AdminPage({ currentPath = '/admin', onNavigate }: { currentPath?: string; onNavigate?: (path: string) => void }) {
+  return (
+    <div style={{ height: '100%', maxWidth: 1300, margin: '0 auto' }}>
+      <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>企业设置</h3>
+
+      <div style={{ display: 'flex', gap: 0, marginBottom: 16, background: 'white', borderRadius: '8px 8px 0 0', borderBottom: '1px solid var(--border-color)', flexWrap: 'wrap' }}>
+        {adminTabs.map(tab => (
+          <button key={tab.key} onClick={() => onNavigate?.(tab.key)} style={{
+            padding: '9px 16px', background: 'none', border: 'none', fontSize: 13,
+            color: currentPath === tab.key ? 'var(--primary-color)' : 'var(--text-secondary)',
+            fontWeight: currentPath === tab.key ? 500 : 400, cursor: 'pointer',
+            borderBottom: currentPath === tab.key ? '2px solid var(--primary-color)' : '2px solid transparent',
+            whiteSpace: 'nowrap'
+          }}>{tab.label}</button>
+        ))}
+      </div>
+
+      {currentPath === '/admin' && <Dashboard />}
+      {currentPath === '/admin/users' && <UsersPage />}
+      {currentPath === '/admin/permissions' && <PermissionsPage />}
+      {currentPath === '/admin/org' && <OrgPage />}
+      {currentPath === '/admin/import' && <ImportPage />}
+      {currentPath === '/admin/security' && <SecurityPage />}
+      {currentPath === '/admin/settings' && <SettingsPage />}
+      {currentPath === '/admin/audit' && <AuditPage />}
+      {currentPath === '/admin/license' && <LicensePage />}
+      {currentPath === '/admin/flow' && <FlowPage isNew={false} />}
+      {currentPath === '/admin/flow-new' && <FlowPage isNew />}
+      {currentPath === '/admin/locale' && <LocalePage />}
+    </div>
+  );
+}
+
+function Dashboard() {
+  const stats = [
+    { label: '用户总数', value: '156', color: '#3370ff' },
+    { label: '活跃用户', value: '89', color: '#00b42a' },
+    { label: '部门数量', value: '12', color: '#ff7d00' },
+    { label: '本月新增', value: '8', color: '#722ed1' },
+  ];
+
+  return (
+    <div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginBottom: 16 }}>
+        {stats.map(s => (
+          <div key={s.label} style={{ background: 'white', borderRadius: 8, padding: 20 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>{s.label}</div>
+            <div style={{ fontSize: 28, fontWeight: 700, color: s.color }}>{s.value}</div>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16 }}>
+        <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
+          <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>快捷入口</h4>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+            {['用户管理', '权限管理', '组织架构', '数据导入', '企业安全', '日志审计'].map(item => (
+              <div key={item} style={{
+                padding: '14px 12px', border: '1px solid var(--border-color)', borderRadius: 6,
+                textAlign: 'center', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+              }}>{item}</div>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
+          <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>操作日志</h4>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12 }}>
+            {[
+              { action: '新增用户', target: '张三', time: '10:30' },
+              { action: '修改权限', target: '李四', time: '09:15' },
+              { action: '数据导出', target: '薪酬报表', time: '昨天 17:20' },
+              { action: '系统备份', target: '全量备份', time: '昨天 03:00' },
+            ].map((log, i) => (
+              <div key={i} style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: i < 3 ? '1px solid #f5f6f7' : 'none' }}>
+                <span>{log.action} - <span style={{ color: 'var(--text-muted)' }}>{log.target}</span></span>
+                <span style={{ color: 'var(--text-muted)' }}>{log.time}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function UsersPage() {
+  const [search, setSearch] = useState('');
+  return (
+    <div style={{ background: 'white', borderRadius: 8 }}>
+      <div style={{ padding: '14px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
+        <input placeholder="搜索用户名/账号" value={search} onChange={e => setSearch(e.target.value)} style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 200 }} />
+        <select style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, color: 'var(--text-secondary)' }}>
+          <option>全部状态</option><option>启用</option><option>禁用</option>
+        </select>
+        <button style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新增账号</button>
+      </div>
+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <thead>
+          <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+            <th style={thStyle}>姓名</th><th style={thStyle}>账号</th><th style={thStyle}>部门</th><th style={thStyle}>角色</th><th style={thStyle}>状态</th><th style={thStyle}>最近登录</th><th style={thStyle}>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {userData.filter(u => !search || u.name.includes(search) || u.account.includes(search)).map(u => (
+            <tr key={u.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+              <td style={tdStyle}>{u.name}</td>
+              <td style={tdStyle}>{u.account}</td>
+              <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{u.dept}</td>
+              <td style={tdStyle}>{u.role}</td>
+              <td style={tdStyle}><span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 12, background: u.status === '启用' ? '#f0fff4' : '#fff2f0', color: u.status === '启用' ? '#00b42a' : '#f53f3f' }}>{u.status}</span></td>
+              <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{u.lastLogin}</td>
+              <td style={tdStyle}><a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>编辑</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {userData.length} 条记录</div>
+    </div>
+  );
+}
+
+function PermissionsPage() {
+  return (
+    <div style={{ background: 'white', borderRadius: 8 }}>
+      <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between' }}>
+        <span style={{ fontSize: 14, fontWeight: 500 }}>角色列表</span>
+        <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建角色</button>
+      </div>
+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <thead>
+          <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+            <th style={thStyle}>角色名称</th><th style={thStyle}>用户数</th><th style={thStyle}>描述</th><th style={thStyle}>权限范围</th><th style={thStyle}>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {roleData.map(r => (
+            <tr key={r.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+              <td style={{ ...tdStyle, fontWeight: 500 }}>{r.name}</td>
+              <td style={tdStyle}>{r.users}</td>
+              <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{r.desc}</td>
+              <td style={tdStyle}>
+                <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                  {r.permissions.map(p => (
+                    <span key={p} style={{ padding: '1px 6px', background: '#f0f4ff', color: 'var(--primary-color)', borderRadius: 3, fontSize: 11 }}>{p}</span>
+                  ))}
+                </div>
+              </td>
+              <td style={tdStyle}><a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12 }}>编辑</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function OrgPage() {
+  return (
+    <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
+      <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 16 }}>组织架构树</div>
+      {orgData.map(org => (
+        <div key={org.id} style={{ marginBottom: 12 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: '#f0f4ff', borderRadius: 6, marginBottom: 4 }}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3370ff"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+            <span style={{ fontSize: 14, fontWeight: 500 }}>{org.name}</span>
+            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{org.manager} · {org.count}人</span>
+          </div>
+          {org.children?.map(child => (
+            <div key={child.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px 8px 40px', borderBottom: '1px solid #f5f6f7', fontSize: 13 }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#86909c"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+              <span>{child.name}</span>
+              <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{child.manager} · {child.count}人</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ImportPage() {
+  return (
+    <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+      <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>数据导入</h4>
+      <div style={{ border: '2px dashed #e5e6eb', borderRadius: 8, padding: '40px 20px', textAlign: 'center', marginBottom: 20 }}>
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="#c9cdd4" style={{ marginBottom: 12 }}><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+        <p style={{ fontSize: 14, color: 'var(--text-secondary)', marginBottom: 4 }}>拖拽文件到此处或点击上传</p>
+        <p style={{ fontSize: 12, color: 'var(--text-muted)' }}>支持 .xlsx / .csv 格式，最大50MB</p>
+      </div>
+      <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+        <p style={{ fontWeight: 500, marginBottom: 8, color: 'var(--text-secondary)' }}>导入说明</p>
+        <ul style={{ paddingLeft: 20, lineHeight: 2 }}>
+          <li>请使用系统提供的标准模板进行数据导入</li>
+          <li>导入前请确认数据格式和字段映射关系</li>
+          <li>大量数据导入建议在非高峰时段进行</li>
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+function SecurityPage() {
+  return (
+    <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+      <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>企业安全设置</h4>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px 0', fontSize: 13, maxWidth: 600 }}>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>密码策略</span>
+        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+          <option>中（8位以上含字母数字）</option>
+          <option>高（8位以上含大小写字母数字符号）</option>
+          <option>低（6位以上）</option>
+        </select>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>登录锁定</span>
+        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+          <option>5次失败后锁定30分钟</option>
+          <option>3次失败后锁定15分钟</option>
+          <option>不锁定</option>
+        </select>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>会话超时</span>
+        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+          <option>4小时</option>
+          <option>2小时</option>
+          <option>8小时</option>
+        </select>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>IP白名单</span>
+        <input placeholder="多个IP用逗号分隔" style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>数据水印</span>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0' }}><input type="checkbox" defaultChecked /> 启用页面水印（显示账号名）</label>
+      </div>
+      <div style={{ marginTop: 20, display: 'flex', gap: 12 }}>
+        <button style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
+      </div>
+    </div>
+  );
+}
+
+function SettingsPage() {
+  return (
+    <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+      <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>全局设置</h4>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px 0', fontSize: 13, maxWidth: 600 }}>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>企业名称</span>
+        <input defaultValue="示例企业" style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>Logo</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 48, height: 48, background: '#f0f4ff', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-color)', fontWeight: 700, fontSize: 20 }}>i</div>
+          <button style={{ padding: '7px 14px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 12, cursor: 'pointer' }}>更换Logo</button>
+        </div>
+      </div>
+      <div style={{ marginTop: 20, display: 'flex', gap: 12 }}>
+        <button style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
+      </div>
+    </div>
+  );
+}
+
+function AuditPage() {
+  const logs = [
+    { id: 1, user: 'admin', action: '登录系统', target: '系统', time: '2026-05-08 10:30:15', ip: '192.168.1.100' },
+    { id: 2, user: 'zhangsan', action: '修改用户', target: '李四', time: '2026-05-08 09:45:22', ip: '192.168.1.101' },
+    { id: 3, user: 'admin', action: '导出数据', target: '用户列表', time: '2026-05-08 09:12:08', ip: '192.168.1.100' },
+    { id: 4, user: 'system', action: '自动备份', target: '数据库', time: '2026-05-08 03:00:00', ip: '10.0.0.1' },
+    { id: 5, user: 'lisi', action: '修改权限', target: '角色配置', time: '2026-05-07 17:30:45', ip: '192.168.1.101' },
+  ];
+
+  return (
+    <div style={{ background: 'white', borderRadius: 8 }}>
+      <div style={{ padding: '14px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
+        <input placeholder="操作人" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140 }} />
+        <input placeholder="操作类型" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140 }} />
+        <input placeholder="开始日期" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 130 }} />
+        <span style={{ color: 'var(--text-muted)', fontSize: 13, padding: '6px 4px' }}>—</span>
+        <input placeholder="结束日期" style={{ padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 130 }} />
+        <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>查询</button>
+      </div>
+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <thead>
+          <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+            <th style={thStyle}>操作人</th><th style={thStyle}>操作类型</th><th style={thStyle}>操作对象</th><th style={thStyle}>时间</th><th style={thStyle}>IP</th>
+          </tr>
+        </thead>
+        <tbody>
+          {logs.map(l => (
+            <tr key={l.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+              <td style={tdStyle}>{l.user}</td>
+              <td style={tdStyle}>{l.action}</td>
+              <td style={{ ...tdStyle, color: 'var(--text-secondary)' }}>{l.target}</td>
+              <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{l.time}</td>
+              <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12, fontFamily: 'monospace' }}>{l.ip}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {logs.length} 条记录</div>
+    </div>
+  );
+}
+
+function LicensePage() {
+  return (
+    <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+      <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>许可管理</h4>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14, marginBottom: 20 }}>
+        {[
+          { label: '总许可数', value: '200', used: '156', color: '#3370ff' },
+          { label: '已使用', value: '156', used: '78%', color: '#00b42a' },
+          { label: '可用', value: '44', used: '22%', color: '#ff7d00' },
+        ].map(s => (
+          <div key={s.label} style={{ border: '1px solid var(--border-color)', borderRadius: 8, padding: 20 }}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>{s.label}</div>
+            <div style={{ fontSize: 28, fontWeight: 700, color: s.color }}>{s.value}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 4 }}>{s.used}</div>
+          </div>
+        ))}
+      </div>
+      <div style={{ fontSize: 13, color: 'var(--text-muted)' }}>
+        <p style={{ fontWeight: 500, marginBottom: 4, color: 'var(--text-secondary)' }}>许可证信息</p>
+        <p>计划类型：企业版 · 有效期至：2026-12-31</p>
+      </div>
+    </div>
+  );
+}
+
+function FlowPage({ isNew }: { isNew: boolean }) {
+  const flows = [
+    { name: '请假审批流程', nodes: 5, status: '启用中', updatedAt: '2026-05-01' },
+    { name: '报销审批流程', nodes: 7, status: '启用中', updatedAt: '2026-04-28' },
+    { name: '合同审批流程', nodes: 6, status: '草稿', updatedAt: '2026-04-20' },
+    { name: '入职审批流程', nodes: 4, status: '启用中', updatedAt: '2026-04-15' },
+    { name: '离职审批流程', nodes: 8, status: '已停用', updatedAt: '2026-03-10' },
+  ];
+
+  return (
+    <div style={{ background: 'white', borderRadius: 8 }}>
+      <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span style={{ fontSize: 14, fontWeight: 500 }}>流程矩阵{isNew ? '（新）' : ''}</span>
+        <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建流程</button>
+      </div>
+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <thead>
+          <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+            <th style={thStyle}>流程名称</th><th style={thStyle}>节点数</th><th style={thStyle}>状态</th><th style={thStyle}>更新时间</th><th style={thStyle}>操作</th>
+          </tr>
+        </thead>
+        <tbody>
+          {flows.map((f, i) => (
+            <tr key={i} style={{ borderBottom: '1px solid #f5f6f7' }}>
+              <td style={{ ...tdStyle, fontWeight: 500 }}>{f.name}</td>
+              <td style={tdStyle}>{f.nodes}</td>
+              <td style={tdStyle}>
+                <span style={{
+                  padding: '2px 8px', borderRadius: 3, fontSize: 12,
+                  background: f.status === '启用中' ? '#f0fff4' : f.status === '草稿' ? '#fff7e6' : '#fff2f0',
+                  color: f.status === '启用中' ? '#00b42a' : f.status === '草稿' ? '#ff7d00' : '#f53f3f'
+                }}>{f.status}</span>
+              </td>
+              <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{f.updatedAt}</td>
+              <td style={tdStyle}>
+                <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>编辑</a>
+                <a style={{ color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>删除</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function LocalePage() {
+  return (
+    <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
+      <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>语言与时区</h4>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px 0', fontSize: 13, maxWidth: 600 }}>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>默认语言</span>
+        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+          <option>简体中文</option><option>English</option><option>繁體中文</option><option>日本語</option>
+        </select>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>默认时区</span>
+        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+          <option>(GMT+08:00) 北京时间</option><option>(GMT+09:00) 东京时间</option><option>(GMT+00:00) 伦敦时间</option>
+        </select>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>日期格式</span>
+        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+          <option>YYYY-MM-DD</option><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option>
+        </select>
+        <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>时间格式</span>
+        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+          <option>24小时制</option><option>12小时制</option>
+        </select>
+      </div>
+      <div style={{ marginTop: 20, display: 'flex', gap: 12 }}>
+        <button style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
+      </div>
+    </div>
+  );
+}
+
+const thStyle: React.CSSProperties = { padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 };
+const tdStyle: React.CSSProperties = { padding: '12px 16px', fontSize: 13 };

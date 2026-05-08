@@ -1,0 +1,94 @@
+export default function OpenAppPage() {
+  const apps = [
+    { name: '企业微信', desc: '办公协同平台集成', icon: '💬', status: '已连接' },
+    { name: '钉钉', desc: '钉钉开放平台对接', icon: '📌', status: '已连接' },
+    { name: '飞书', desc: '飞书应用集成', icon: '🐦', status: '未连接' },
+    { name: '微信服务号', desc: '企业微信服务号对接', icon: '📱', status: '已连接' },
+  ];
+
+  const mappings = [
+    { field: '员工编号', target: 'employeeId', system: '企业微信', sync: '双向同步' },
+    { field: '姓名', target: 'name', system: '钉钉', sync: '单向推送' },
+    { field: '部门', target: 'department', system: '企业微信', sync: '双向同步' },
+    { field: '手机号', target: 'mobile', system: '飞书', sync: '单向拉取' },
+    { field: '邮箱', target: 'email', system: '钉钉', sync: '双向同步' },
+  ];
+
+  const logs = [
+    { time: '2026-05-08 10:23:15', action: '数据同步完成', detail: '企业微信 - 用户数据同步 156条', status: 'success' },
+    { time: '2026-05-08 09:45:02', action: '映射表更新', detail: '更新员工编号映射规则', status: 'info' },
+    { time: '2026-05-07 18:30:00', action: '应用连接断开', detail: '飞书应用Token过期，需重新授权', status: 'error' },
+    { time: '2026-05-07 14:12:33', action: '数据同步完成', detail: '钉钉 - 组织架构同步 12个部门', status: 'success' },
+  ];
+
+  return (
+    <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
+      <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>开放应用连接</h3>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginBottom: 24 }}>
+        {apps.map(app => (
+          <div key={app.name} style={{
+            background: 'white', borderRadius: 8, padding: 20, textAlign: 'center',
+            border: '1px solid var(--border-color)'
+          }}>
+            <div style={{ fontSize: 32, marginBottom: 10 }}>{app.icon}</div>
+            <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 4 }}>{app.name}</div>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 10 }}>{app.desc}</div>
+            <span style={{
+              padding: '2px 10px', borderRadius: 10, fontSize: 11,
+              background: app.status === '已连接' ? '#f0fff4' : '#fff7e6',
+              color: app.status === '已连接' ? '#00b42a' : '#ff7d00'
+            }}>{app.status}</span>
+          </div>
+        ))}
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+        <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
+          <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>人员关系映射表</h4>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid var(--border-color)' }}>
+                <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>iTalent字段</th>
+                <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>映射目标</th>
+                <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>系统</th>
+                <th style={{ padding: '8px 12px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>同步方式</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mappings.map((m, i) => (
+                <tr key={i} style={{ borderBottom: '1px solid #f5f6f7' }}>
+                  <td style={{ padding: '10px 12px', fontSize: 13, fontWeight: 500 }}>{m.field}</td>
+                  <td style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-secondary)' }}>{m.target}</td>
+                  <td style={{ padding: '10px 12px', fontSize: 13, color: 'var(--text-secondary)' }}>{m.system}</td>
+                  <td style={{ padding: '10px 12px', fontSize: 12, color: 'var(--primary-color)' }}>{m.sync}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style={{ background: 'white', borderRadius: 8, padding: 20 }}>
+          <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>操作日志</h4>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {logs.map((log, i) => (
+              <div key={i} style={{
+                padding: '10px 14px', background: '#fafbfc', borderRadius: 6,
+                border: '1px solid var(--border-color)', fontSize: 12
+              }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
+                  <span style={{
+                    color: log.status === 'success' ? '#00b42a' : log.status === 'error' ? '#f53f3f' : '#3370ff',
+                    fontWeight: 500
+                  }}>{log.action}</span>
+                  <span style={{ color: 'var(--text-muted)' }}>{log.time}</span>
+                </div>
+                <div style={{ color: 'var(--text-secondary)' }}>{log.detail}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

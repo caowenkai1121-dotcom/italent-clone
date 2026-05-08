@@ -1,0 +1,159 @@
+import { useState } from 'react';
+
+const reports = [
+  { name: '员工花名册', desc: '查看和导出公司员工基本信息汇总', icon: '👥', category: '人员报表' },
+  { name: '入职离职报表', desc: '统计一段时间内的入职和离职数据', icon: '📋', category: '人员报表' },
+  { name: '考勤统计报表', desc: '查看部门或个人的考勤统计数据', icon: '📊', category: '假勤报表' },
+  { name: '加班统计报表', desc: '统计员工加班时长和加班费用', icon: '⏰', category: '假勤报表' },
+  { name: '薪酬汇总报表', desc: '查看各部门薪酬汇总数据', icon: '💰', category: '薪酬报表' },
+  { name: '个税申报报表', desc: '个人所得税申报相关数据报表', icon: '🧾', category: '薪酬报表' },
+  { name: '招聘漏斗报表', desc: '招聘各阶段转化率分析', icon: '🔻', category: '招聘报表' },
+  { name: '培训完成率报表', desc: '各部门培训完成情况统计', icon: '📖', category: '培训报表' },
+];
+
+const subscriptions = [
+  { id: 1, name: '员工花名册', frequency: '每月', recipients: 'admin, zhangsan', format: 'Excel', status: '启用', nextRun: '2026-06-01' },
+  { id: 2, name: '考勤统计报表', frequency: '每周', recipients: 'lisi, wangwu', format: 'PDF', status: '启用', nextRun: '2026-05-15' },
+  { id: 3, name: '薪酬汇总报表', frequency: '每月', recipients: 'admin', format: 'Excel', status: '暂停', nextRun: '-' },
+  { id: 4, name: '招聘漏斗报表', frequency: '每季度', recipients: 'zhaoliu', format: 'PDF', status: '启用', nextRun: '2026-07-01' },
+];
+
+const categories = [...new Set(reports.map(r => r.category))];
+
+export default function ReportsPage({ currentPath = '/reports', onNavigate }: { currentPath?: string; onNavigate?: (path: string) => void }) {
+  const isSubscription = currentPath === '/reports/subscription';
+  const [selectedReport, setSelectedReport] = useState<typeof reports[0] | null>(null);
+
+  return (
+    <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+        <h3 style={{ fontSize: 16, fontWeight: 600 }}>报表</h3>
+      </div>
+
+      <div style={{ display: 'flex', gap: 0, marginBottom: 20, background: 'white', borderRadius: '8px 8px 0 0', borderBottom: '1px solid var(--border-color)' }}>
+        {[
+          { key: '/reports', label: '报表列表' },
+          { key: '/reports/subscription', label: '订阅管理' },
+        ].map(tab => (
+          <button key={tab.key} onClick={() => onNavigate?.(tab.key)} style={{
+            padding: '10px 20px', background: 'none', border: 'none', fontSize: 13,
+            color: currentPath === tab.key ? 'var(--primary-color)' : 'var(--text-secondary)',
+            fontWeight: currentPath === tab.key ? 500 : 400, cursor: 'pointer',
+            borderBottom: currentPath === tab.key ? '2px solid var(--primary-color)' : '2px solid transparent'
+          }}>{tab.label}</button>
+        ))}
+      </div>
+
+      {!isSubscription ? (
+        <>
+          {categories.map(cat => (
+            <div key={cat} style={{ marginBottom: 24 }}>
+              <h4 style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 12 }}>{cat}</h4>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
+                {reports.filter(r => r.category === cat).map(r => (
+                  <div key={r.name} style={{
+                    background: 'white', borderRadius: 8, padding: 20, cursor: 'pointer',
+                    border: '1px solid var(--border-color)', transition: 'box-shadow 0.2s'
+                  }} onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)'}
+                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = 'none'}
+                     onClick={() => setSelectedReport(r)}>
+                    <div style={{ fontSize: 24, marginBottom: 10 }}>{r.icon}</div>
+                    <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 4 }}>{r.name}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{r.desc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </>
+      ) : (
+        <div style={{ background: 'white', borderRadius: 8 }}>
+          <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)' }}>
+            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建订阅</button>
+          </div>
+          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <thead>
+              <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+                <th style={thStyle}>报表名称</th><th style={thStyle}>频率</th><th style={thStyle}>接收人</th><th style={thStyle}>格式</th><th style={thStyle}>状态</th><th style={thStyle}>下次发送</th><th style={thStyle}>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {subscriptions.map(s => (
+                <tr key={s.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
+                  <td style={{ ...tdStyle, fontWeight: 500 }}>{s.name}</td>
+                  <td style={tdStyle}>{s.frequency}</td>
+                  <td style={{ ...tdStyle, color: 'var(--text-secondary)', fontSize: 12 }}>{s.recipients}</td>
+                  <td style={tdStyle}>{s.format}</td>
+                  <td style={tdStyle}>
+                    <span style={{
+                      padding: '2px 8px', borderRadius: 3, fontSize: 12,
+                      background: s.status === '启用' ? '#f0fff4' : '#fff2f0',
+                      color: s.status === '启用' ? '#00b42a' : '#f53f3f'
+                    }}>{s.status}</span>
+                  </td>
+                  <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{s.nextRun}</td>
+                  <td style={tdStyle}>
+                    <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 10 }}>编辑</a>
+                    <a style={{ color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>删除</a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {subscriptions.length} 条订阅</div>
+        </div>
+      )}
+
+      {selectedReport && (
+        <div style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', display: 'flex',
+          alignItems: 'center', justifyContent: 'center', zIndex: 1000
+        }} onClick={() => setSelectedReport(null)}>
+          <div style={{
+            background: 'white', borderRadius: 12, width: 560, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }} onClick={e => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span style={{ fontSize: 28 }}>{selectedReport.icon}</span>
+                <div>
+                  <h3 style={{ fontSize: 16, fontWeight: 600 }}>{selectedReport.name}</h3>
+                  <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{selectedReport.category}</span>
+                </div>
+              </div>
+              <button onClick={() => setSelectedReport(null)} style={{
+                background: 'none', border: 'none', fontSize: 20, cursor: 'pointer',
+                color: 'var(--text-muted)', padding: 4, lineHeight: 1
+              }}>×</button>
+            </div>
+            <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>{selectedReport.desc}</p>
+            <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: 16 }}>
+              <div style={{ fontSize: 13, marginBottom: 12 }}>
+                <span style={{ color: 'var(--text-muted)' }}>数据范围：</span>最近6个月
+              </div>
+              <div style={{ fontSize: 13, marginBottom: 12 }}>
+                <span style={{ color: 'var(--text-muted)' }}>更新频率：</span>每日
+              </div>
+              <div style={{ fontSize: 13, marginBottom: 12 }}>
+                <span style={{ color: 'var(--text-muted)' }}>报表格式：</span>Excel / PDF
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 10, marginTop: 20, justifyContent: 'flex-end' }}>
+              <button style={{
+                padding: '8px 18px', border: '1px solid var(--border-color)', borderRadius: 4,
+                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+              }} onClick={() => setSelectedReport(null)}>取消</button>
+              <button style={{
+                padding: '8px 18px', background: 'var(--primary-color)', color: 'white',
+                border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer'
+              }}>导出报表</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const thStyle: React.CSSProperties = { padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 };
+const tdStyle: React.CSSProperties = { padding: '12px 16px', fontSize: 13 };

@@ -1,0 +1,18 @@
+.salary-page { height: 100%; max-width: 1000px; margin: 0 auto; }
+.salary-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.salary-header h2 { font-size: 18px; font-weight: 600; }
+.export-btn { padding: 7px 18px; background: var(--white); border: 1px solid var(--border-color); border-radius: 4px; font-size: 13px; color: var(--text-secondary); cursor: pointer; }
+.export-btn:hover { border-color: var(--primary-color); color: var(--primary-color); }
+.salary-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+.salary-card { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; background: var(--white); border-radius: 8px; }
+.salary-month { font-size: 15px; font-weight: 500; }
+.salary-detail { display: flex; gap: 40px; }
+.salary-row { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.salary-row span:first-child { color: var(--text-muted); }
+.salary-amount { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+.salary-amount.highlight { color: var(--primary-color); }
+.view-detail-btn { padding: 6px 14px; background: none; border: 1px solid var(--border-color); border-radius: 4px; font-size: 12px; color: var(--primary-color); cursor: pointer; }
+.view-detail-btn:hover { background: #f0f4ff; }
+.salary-empty { text-align: center; padding: 60px 0; background: var(--white); border-radius: 8px; }
+.salary-empty svg { margin-bottom: 16px; }
+.salary-empty p { font-size: 14px; color: var(--text-muted); }

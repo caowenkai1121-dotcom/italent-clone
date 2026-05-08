@@ -1,0 +1,445 @@
+.login-page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.login-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.login-bg-cover {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #eef2f8 0%, #e3e9f2 30%, #eaedf3 50%, #e8ecf4 70%, #edf0f6 100%);
+}
+
+.login-bg-cover::before {
+  content: '';
+  position: absolute;
+  top: -120px;
+  right: -80px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(ellipse at center, rgba(51,112,255,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.login-bg-cover::after {
+  content: '';
+  position: absolute;
+  bottom: -100px;
+  left: -60px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(ellipse at center, rgba(51,112,255,0.05) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.login-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-pop {
+  width: 420px;
+}
+
+.login-home {
+  position: relative;
+}
+
+/* Language selector */
+.lang-choose {
+  position: absolute;
+  top: -36px;
+  right: 0;
+}
+
+.lang-choose-main {
+  display: flex;
+  align-items: center;
+}
+
+.lang-choose-left {
+  line-height: 0;
+}
+
+.lang-choose-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #565E66;
+  color: white;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+  line-height: 20px;
+}
+
+/* Logo */
+.login-home-hd {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-top: 8px;
+}
+
+.login-home-wrap {
+  background: white;
+  border-radius: 12px;
+  padding: 0 36px 36px;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+
+.login-home-bd {
+  /* content area */
+}
+
+/* Phoenix Tabs */
+.phoenix-tabs {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.phoenix-tabs-nav {
+  display: flex;
+  border-bottom: 1px solid #e5e6eb;
+}
+
+.phoenix-tab {
+  flex: 1;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #86909c;
+  cursor: pointer;
+  transition: color 0.2s;
+  position: relative;
+  text-align: center;
+}
+
+.phoenix-tab:hover {
+  color: #4e5969;
+}
+
+.phoenix-tab-active {
+  color: #3370ff;
+  font-weight: 500;
+}
+
+.phoenix-tabs-ink-bar {
+  height: 2px;
+  background: #3370ff;
+  transition: left 0.3s ease;
+  position: absolute;
+  bottom: 0;
+}
+
+.phoenix-tabs-ink-bar-bottom {
+  height: 1px;
+  background: #e5e6eb;
+}
+
+/* Form items */
+.login-form-item {
+  margin-bottom: 16px;
+}
+
+.login-form-wrap {
+  display: flex;
+  align-items: center;
+  height: 42px;
+}
+
+.login-form-wrap input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: #1d2129;
+  background: transparent;
+  width: 100%;
+}
+
+.login-form-wrap input::placeholder {
+  color: #c9cdd4;
+}
+
+.login-form-line {
+  height: 1px;
+  background: #e5e6eb;
+  margin-top: 0;
+  transition: background 0.2s;
+}
+
+.login-form-line-active {
+  background: #3370ff;
+}
+
+.login-form-item:focus-within .login-form-line {
+  background: #3370ff;
+}
+
+/* Account operate */
+.login-account-operate {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.login-account-right {
+  display: flex;
+  gap: 16px;
+}
+
+.forget-link, .faq-link {
+  font-size: 13px;
+  color: #86909c;
+  text-decoration: none;
+}
+
+.forget-link:hover, .faq-link:hover {
+  color: #3370ff;
+}
+
+/* Phone input */
+.phone-input-wrapper {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  height: 100%;
+}
+
+.phone-prefix-select {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-right: 10px;
+  border-right: 1px solid #e5e6eb;
+  font-size: 14px;
+  color: #4e5969;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.phone-prefix-select span {
+  min-width: 30px;
+}
+
+.phone-input-wrapper input {
+  padding-left: 12px;
+}
+
+.get-code-btn {
+  padding: 5px 14px;
+  background: #3370ff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  min-width: 80px;
+}
+
+.get-code-btn:hover {
+  background: #2b5fd9;
+}
+
+.phone-switch-row {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.phone-switch-link {
+  font-size: 13px;
+  color: #3370ff;
+  cursor: pointer;
+}
+
+.phone-switch-link:hover {
+  color: #2b5fd9;
+}
+
+/* QR Code */
+.login-qr {
+  text-align: center;
+  padding: 20px 0 8px;
+}
+
+.qr-code-box {
+  display: inline-block;
+}
+
+.qr-tip {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #86909c;
+}
+
+/* Submit Button */
+.login-home-ft {
+  margin-top: 8px;
+}
+
+.login-submit-btn {
+  width: 100%;
+  height: 46px;
+  background: #3370ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.login-submit-btn:hover {
+  background: #2b5fd9;
+}
+
+.login-submit-btn:disabled {
+  background: #a0c4ff;
+  cursor: not-allowed;
+}
+
+/* Protocol Checkbox */
+.login-protocol {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.phoenix-checkbox {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.phoenix-checkbox input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.phoenix-checkbox-real {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #c9cdd4;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  background: white;
+  flex-shrink: 0;
+}
+
+.phoenix-checkbox input:checked + .phoenix-checkbox-real {
+  background: #3370ff;
+  border-color: #3370ff;
+}
+
+.phoenix-checkbox input:checked + .phoenix-checkbox-real::after {
+  content: '';
+  width: 5px;
+  height: 9px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.phoenix-checkbox input:focus-visible + .phoenix-checkbox-real {
+  box-shadow: 0 0 0 2px rgba(51,112,255,0.2);
+}
+
+.protocol-text {
+  font-size: 12px;
+  color: #86909c;
+}
+
+.protocol-text a {
+  color: #3370ff;
+  text-decoration: none;
+}
+
+.protocol-text a:hover {
+  color: #2b5fd9;
+}
+
+/* SSO / More methods */
+.sso-login {
+  margin-top: 22px;
+}
+
+.sso-login-lint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sso-login-line {
+  flex: 1;
+  height: 1px;
+  background: #e5e6eb;
+}
+
+.sso-login-label {
+  font-size: 12px;
+  color: #c9cdd4;
+  white-space: nowrap;
+}
+
+.sso-login-btn {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.sso-btn {
+  font-size: 13px;
+  color: #3370ff;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.sso-btn:hover {
+  color: #2b5fd9;
+  text-decoration: underline;
+}
+
+/* Footer */
+.login-ft {
+  text-align: center;
+  font-size: 12px;
+  color: #86909c;
+  margin-top: 24px;
+  line-height: 22px;
+}
+
+.login-ft a {
+  color: #86909c;
+  text-decoration: none;
+}
+
+.login-ft a:hover {
+  color: #3370ff;
+}
