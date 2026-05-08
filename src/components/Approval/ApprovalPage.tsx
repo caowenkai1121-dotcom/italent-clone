@@ -57,6 +57,9 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
   const [processingItem, setProcessingItem] = useState<ApprovalItem | null>(null);
   const [showDelegate, setShowDelegate] = useState(false);
   const [showOpinion, setShowOpinion] = useState(false);
+  const [opinionEditedIds, setOpinionEditedIds] = useState<Set<number>>(new Set());
+  const [opinionDeletedIds, setOpinionDeletedIds] = useState<Set<number>>(new Set());
+  const [approvalComment, setApprovalComment] = useState('');
   const [approvalSearch, setApprovalSearch] = useState('');
   const pageSize = 5;
 
@@ -120,7 +123,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
                   <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
                 </svg>
                 <input type="text" placeholder="搜索内容/发起人" value={approvalSearch} onChange={e => { setApprovalSearch(e.target.value); setPage(1); }} />
-                <button className="approval-center-btn">
+                <button className="approval-center-btn" onClick={() => onNavigate('/approval/todo')}>
                   待办中心
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1S9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm-2 14l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/>
@@ -142,7 +145,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {pagedItems.map(item => (
-              <div key={item.id} style={{
+              <div key={item.id} onClick={() => item.status === 'pending' ? setProcessingItem(item) : null} style={{
                 display: 'flex', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #f5f6f7',
                 cursor: 'pointer'
               }}>
@@ -246,8 +249,8 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
                   <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>使用 {o.usedCount} 次</span>
-                  <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>编辑</a>
-                  <a style={{ color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>删除</a>
+                  <a onClick={() => setOpinionEditedIds(prev => { const next = new Set(prev); if (next.has(o.id)) next.delete(o.id); else next.add(o.id); return next; })} style={{ color: opinionEditedIds.has(o.id) ? '#00b42a' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>{opinionEditedIds.has(o.id) ? '已编辑' : '编辑'}</a>
+                  <a onClick={() => setOpinionDeletedIds(prev => { const next = new Set(prev); if (next.has(o.id)) next.delete(o.id); else next.add(o.id); return next; })} style={{ color: opinionDeletedIds.has(o.id) ? '#f53f3f' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, textDecoration: opinionDeletedIds.has(o.id) ? 'line-through' : 'none' }}>{opinionDeletedIds.has(o.id) ? '已删除' : '删除'}</a>
                 </div>
               </div>
             ))}
@@ -336,7 +339,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
             </div>
             <div style={{ marginBottom: 16 }}>
               <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 8 }}>审批意见</div>
-              <textarea rows={3} placeholder="请输入审批意见（可选）" style={{
+              <textarea rows={3} placeholder="请输入审批意见（可选）" value={approvalComment} onChange={e => setApprovalComment(e.target.value)} style={{
                 width: '100%', padding: '8px 12px', border: '1px solid var(--border-color)',
                 borderRadius: 4, fontSize: 13, resize: 'vertical', boxSizing: 'border-box'
               }} />
@@ -345,7 +348,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
               <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 8 }}>常用意见</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {commonOpinions.slice(0, 3).map(o => (
-                  <span key={o.id} style={{
+                  <span key={o.id} onClick={() => setApprovalComment(o.text)} style={{
                     padding: '4px 10px', background: '#f5f6f7', borderRadius: 4, fontSize: 12,
                     cursor: 'pointer', color: 'var(--text-secondary)'
                   }}>{o.text}</span>
