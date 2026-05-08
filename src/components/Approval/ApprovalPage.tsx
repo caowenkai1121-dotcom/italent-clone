@@ -61,6 +61,8 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
   const [opinionDeletedIds, setOpinionDeletedIds] = useState<Set<number>>(new Set());
   const [approvalComment, setApprovalComment] = useState('');
   const [approvalSearch, setApprovalSearch] = useState('');
+  const [opinionText, setOpinionText] = useState('');
+  const [delegateForm, setDelegateForm] = useState<Record<string, string>>({});
   const pageSize = 5;
 
   const statusFilter = activeStatusTab === '待处理' ? 'pending' : activeStatusTab === '已处理' ? 'done' : 'applied';
@@ -204,7 +206,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
         <div>
           <div style={{ padding: '14px 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span style={{ fontSize: 14, fontWeight: 500 }}>委托记录</span>
-            <button onClick={() => setShowDelegate(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建委托</button>
+            <button onClick={() => { setDelegateForm({}); setShowDelegate(true); }} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建委托</button>
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -271,12 +273,12 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
                 <span style={{ width: 56, fontSize: 13, color: 'var(--text-muted)', paddingTop: 8 }}>意见</span>
-                <textarea rows={3} placeholder="输入常用的审批意见" style={{ flex: 1, padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                <textarea rows={3} placeholder="输入常用的审批意见" value={opinionText} onChange={e => setOpinionText(e.target.value)} style={{ flex: 1, padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
               </div>
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowOpinion(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowOpinion(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>保存</button>
+              <button onClick={() => { setOpinionText(''); setShowOpinion(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => { setOpinionText(''); setShowOpinion(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>保存</button>
             </div>
           </div>
         </div>
@@ -303,18 +305,18 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
                 <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ width: 80, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
                   {f.type === 'select' ? (
-                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                    <select value={delegateForm[f.label] || ''} onChange={e => setDelegateForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
                       {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
                     </select>
                   ) : (
-                    <input type={f.type} defaultValue={(f as { value?: string }).value} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                    <input type={f.type} value={delegateForm[f.label] || (f as { value?: string }).value || ''} onChange={e => setDelegateForm(prev => ({ ...prev, [f.label]: e.target.value }))} placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
                   )}
                 </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => setShowDelegate(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowDelegate(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认</button>
+              <button onClick={() => { setDelegateForm({}); setShowDelegate(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => { setDelegateForm({}); setShowDelegate(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认</button>
             </div>
           </div>
         </div>
