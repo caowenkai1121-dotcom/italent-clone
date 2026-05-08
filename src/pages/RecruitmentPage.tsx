@@ -38,6 +38,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
   const [resumeStatus, setResumeStatus] = useState('全部状态');
   const [showNewDemand, setShowNewDemand] = useState(false);
   const [feedbackInterview, setFeedbackInterview] = useState<typeof interviews[0] | null>(null);
+  const [rescheduledIds, setRescheduledIds] = useState<Set<number>>(new Set());
 
   const filteredDemands = demands.filter(d => demandStatus === '全部状态' || d.status === demandStatus);
   const filteredResumes = resumes.filter(r => {
@@ -179,7 +180,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
                   </td>
                   <td style={tdStyle}>
                     <a onClick={() => setFeedbackInterview(iv)} style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 10 }}>填写评价</a>
-                    <a style={{ color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>改期</a>
+                    <a onClick={() => setRescheduledIds(prev => { const next = new Set(prev); if (next.has(iv.id)) next.delete(iv.id); else next.add(iv.id); return next; })} style={{ color: rescheduledIds.has(iv.id) ? '#00b42a' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>{rescheduledIds.has(iv.id) ? '已改期' : '改期'}</a>
                   </td>
                 </tr>
               ))}
