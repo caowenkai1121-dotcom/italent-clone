@@ -22,7 +22,7 @@ export default function SchedulePage() {
           <button className="nav-arrow">&lt;</button>
           <h3>{currentMonth}</h3>
           <button className="nav-arrow">&gt;</button>
-          <button className="today-btn">今天</button>
+          <button className="today-btn" onClick={() => setViewMode('day')}>今天</button>
         </div>
         <div className="schedule-views">
           {(['month', 'week', 'day'] as const).map(v => (
