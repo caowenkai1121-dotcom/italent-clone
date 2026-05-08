@@ -24,6 +24,9 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
   const isSubscription = currentPath === '/reports/subscription';
   const [selectedReport, setSelectedReport] = useState<typeof reports[0] | null>(null);
   const [exported, setExported] = useState(false);
+  const [showNewSub, setShowNewSub] = useState(false);
+  const [editedSubIds, setEditedSubIds] = useState<Set<number>>(new Set());
+  const [deletedSubIds, setDeletedSubIds] = useState<Set<number>>(new Set());
   const [reportSearch, setReportSearch] = useState('');
   const filteredReports = reports.filter(r => !reportSearch || r.name.toLowerCase().includes(reportSearch.toLowerCase()) || r.desc.toLowerCase().includes(reportSearch.toLowerCase()));
 
@@ -73,7 +76,7 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
       ) : (
         <div style={{ background: 'white', borderRadius: 8 }}>
           <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)' }}>
-            <button style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建订阅</button>
+            <button onClick={() => setShowNewSub(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建订阅</button>
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
@@ -97,8 +100,8 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                   </td>
                   <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{s.nextRun}</td>
                   <td style={tdStyle}>
-                    <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 10 }}>编辑</a>
-                    <a style={{ color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>删除</a>
+                    <a onClick={() => setEditedSubIds(prev => { const next = new Set(prev); if (next.has(s.id)) next.delete(s.id); else next.add(s.id); return next; })} style={{ color: editedSubIds.has(s.id) ? '#00b42a' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 10 }}>{editedSubIds.has(s.id) ? '已编辑' : '编辑'}</a>
+                    <a onClick={() => setDeletedSubIds(prev => { const next = new Set(prev); if (next.has(s.id)) next.delete(s.id); else next.add(s.id); return next; })} style={{ color: deletedSubIds.has(s.id) ? '#f53f3f' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, textDecoration: deletedSubIds.has(s.id) ? 'line-through' : 'none' }}>{deletedSubIds.has(s.id) ? '已删除' : '删除'}</a>
                   </td>
                 </tr>
               ))}
@@ -173,6 +176,42 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                 </div>
               </>
             )}
+          </div>
+        </div>
+      )}
+      {showNewSub && (
+        <div onClick={() => setShowNewSub(false)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 440, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新建订阅</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '报表名称', type: 'select', options: reports.map(r => r.name) },
+                { label: '发送频率', type: 'select', options: ['每天', '每周', '每月', '每季度'] },
+                { label: '接收人', type: 'text', placeholder: '多个接收人用逗号分隔' },
+                { label: '格式', type: 'select', options: ['Excel', 'PDF'] },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
+                  {f.type === 'select' ? (
+                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <input type="text" placeholder={(f as { placeholder?: string }).placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setShowNewSub(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setShowNewSub(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
+            </div>
           </div>
         </div>
       )}
