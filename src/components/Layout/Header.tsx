@@ -167,10 +167,11 @@ export default function Header({ currentPath, onNavigate, username }: { currentP
               <div className="dropdown-panel notify-panel" style={{ width: 320 }}>
                 <div className="panel-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span>通知</span>
-                  <span style={{ fontSize: 12, color: 'var(--primary-color)', cursor: 'pointer', fontWeight: 400 }}>全部已读</span>
+                  <span style={{ fontSize: 12, color: 'var(--primary-color)', cursor: 'pointer', fontWeight: 400 }}
+                    onClick={() => setNotifications(prev => prev.map(n => ({ ...n, unread: false })))}>全部已读</span>
                 </div>
                 {notifications.map(n => (
-                  <div key={n.id} style={{
+                  <div key={n.id} onClick={() => setNotifications(prev => prev.map(x => x.id === n.id ? { ...x, unread: false } : x))} style={{
                     padding: '12px 16px', borderBottom: '1px solid #f5f6f7', cursor: 'pointer',
                     background: n.unread ? '#fafbfc' : 'white'
                   }}>
