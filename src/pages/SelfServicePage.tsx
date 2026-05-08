@@ -26,6 +26,7 @@ const records = [
 export default function SelfServicePage() {
   const [activeTab, setActiveTab] = useState<'apply' | 'records'>('apply');
   const [filter, setFilter] = useState('全部');
+  const [selectedService, setSelectedService] = useState<typeof serviceItems[0] | null>(null);
 
   return (
     <div style={{ height: '100%', maxWidth: 1100, margin: '0 auto' }}>
@@ -48,7 +49,7 @@ export default function SelfServicePage() {
             <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>人事申请</h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
               {serviceItems.filter(s => s.category === '人事').map(item => (
-                <div key={item.name} style={{
+                <div key={item.name} onClick={() => setSelectedService(item)} style={{
                   padding: 20, border: '1px solid var(--border-color)', borderRadius: 8,
                   cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s'
                 }}
@@ -67,7 +68,7 @@ export default function SelfServicePage() {
             <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>考勤申请</h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
               {serviceItems.filter(s => s.category === '考勤').map(item => (
-                <div key={item.name} style={{
+                <div key={item.name} onClick={() => setSelectedService(item)} style={{
                   padding: 20, border: '1px solid var(--border-color)', borderRadius: 8,
                   cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s'
                 }}
@@ -86,7 +87,7 @@ export default function SelfServicePage() {
             <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>行政申请</h4>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 16 }}>
               {serviceItems.filter(s => s.category === '行政').map(item => (
-                <div key={item.name} style={{
+                <div key={item.name} onClick={() => setSelectedService(item)} style={{
                   padding: 20, border: '1px solid var(--border-color)', borderRadius: 8,
                   cursor: 'pointer', textAlign: 'center', transition: 'all 0.2s'
                 }}
@@ -142,6 +143,43 @@ export default function SelfServicePage() {
             </tbody>
           </table>
           <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {records.length} 条记录</div>
+        </div>
+      )}
+
+      {selectedService && (
+        <div onClick={() => setSelectedService(null)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, padding: 32, width: 420,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <div style={{ textAlign: 'center', marginBottom: 20 }}>
+              <span style={{ fontSize: 48, display: 'block', marginBottom: 12 }}>{selectedService.icon}</span>
+              <h3 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 8px' }}>{selectedService.name}</h3>
+              <p style={{ fontSize: 14, color: 'var(--text-secondary)', margin: 0 }}>{selectedService.desc}</p>
+            </div>
+            <div style={{ background: '#f7f8fa', borderRadius: 8, padding: 16, marginBottom: 20 }}>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 8 }}>流程说明</div>
+              <div style={{ fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.8 }}>
+                1. 填写申请表单并提交<br />
+                2. 直属上级审批<br />
+                3. 部门负责人审批<br />
+                4. HR确认归档
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 12, justifyContent: 'center' }}>
+              <button onClick={() => setSelectedService(null)} style={{
+                padding: '8px 24px', border: '1px solid var(--border-color)', borderRadius: 6,
+                background: 'white', fontSize: 14, cursor: 'pointer', color: 'var(--text-secondary)'
+              }}>取消</button>
+              <button style={{
+                padding: '8px 24px', border: 'none', borderRadius: 6,
+                background: 'var(--primary-color)', color: 'white', fontSize: 14, cursor: 'pointer'
+              }}>开始申请</button>
+            </div>
+          </div>
         </div>
       )}
     </div>
