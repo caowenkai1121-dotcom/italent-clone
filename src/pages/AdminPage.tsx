@@ -329,6 +329,8 @@ function PermissionsPage() {
 
 function OrgPage() {
   const [expanded, setExpanded] = useState<Set<number>>(new Set(orgData.map(o => o.id)));
+  const [orgSearch, setOrgSearch] = useState('');
+  const filteredOrgs = orgData.filter(o => !orgSearch || o.name.includes(orgSearch) || o.manager.includes(orgSearch) || (o.children && o.children.some(c => c.name.includes(orgSearch))));
 
   const toggle = (id: number) => setExpanded(prev => {
     const next = new Set(prev);
@@ -341,11 +343,15 @@ function OrgPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <span style={{ fontSize: 14, fontWeight: 500 }}>组织架构树</span>
         <div style={{ display: 'flex', gap: 8 }}>
+          <input placeholder="搜索部门/负责人" value={orgSearch} onChange={e => setOrgSearch(e.target.value)} style={{ padding: '4px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, width: 160 }} />
           <button onClick={() => setExpanded(new Set(orgData.map(o => o.id)))} style={{ padding: '4px 12px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 12, cursor: 'pointer', color: 'var(--text-secondary)' }}>全部展开</button>
           <button onClick={() => setExpanded(new Set())} style={{ padding: '4px 12px', border: '1px solid var(--border-color)', borderRadius: 4, background: 'white', fontSize: 12, cursor: 'pointer', color: 'var(--text-secondary)' }}>全部折叠</button>
         </div>
       </div>
-      {orgData.map(org => (
+      {filteredOrgs.length === 0 ? (
+        <div style={{ padding: '40px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配的部门</div>
+      ) : (
+        filteredOrgs.map(org => (
         <div key={org.id} style={{ marginBottom: 12 }}>
           <div onClick={() => toggle(org.id)} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', background: '#f0f4ff', borderRadius: 6, marginBottom: 4, cursor: 'pointer', userSelect: 'none' }}>
             <span style={{ fontSize: 12, transition: 'transform 0.2s', display: 'inline-block', transform: expanded.has(org.id) ? 'rotate(90deg)' : 'rotate(0deg)' }}>▶</span>
@@ -361,7 +367,7 @@ function OrgPage() {
             </div>
           ))}
         </div>
-      ))}
+      )))}
     </div>
   );
 }
