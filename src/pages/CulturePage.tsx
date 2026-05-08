@@ -65,6 +65,7 @@ function BlessingTab() {
   const typeLabels: Record<string, string> = { birthday: '生日', anniversary: '周年', promotion: '晋升' };
   const typeColors: Record<string, string> = { birthday: '#ff7d00', anniversary: '#3370ff', promotion: '#00b42a' };
   const [filter, setFilter] = useState('全部');
+  const [showSend, setShowSend] = useState(false);
   const filterMap: Record<string, string> = { '生日祝福': 'birthday', '入职周年': 'anniversary', '晋升祝贺': 'promotion' };
 
   return (
@@ -77,7 +78,7 @@ function BlessingTab() {
             borderRadius: 4, fontSize: 13, cursor: 'pointer'
           }}>{f}</button>
         ))}
-        <button style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 发送祝福</button>
+        <button onClick={() => setShowSend(true)} style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 发送祝福</button>
       </div>
       <div style={{ background: 'white', borderRadius: 8 }}>
         {blessingData.filter(b => filter === '全部' || b.type === filterMap[filter]).map((b, i, arr) => (
@@ -106,6 +107,57 @@ function BlessingTab() {
           </div>
         ))}
       </div>
+
+      {showSend && (
+        <div onClick={() => setShowSend(false)} style={{
+          position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", zIndex: 1000,
+          display: "flex", alignItems: "center", justifyContent: "center"
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: "white", borderRadius: 12, width: 460, padding: 28,
+            boxShadow: "0 8px 40px rgba(0,0,0,0.12)"
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>发送祝福</h3>
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {[
+                { label: "接收人", type: "text", placeholder: "请选择同事" },
+                { label: "祝福类型", type: "select", options: ["生日祝福", "入职周年", "晋升祝贺"] },
+                { label: "祝福日期", type: "date" },
+                { label: "祝福语", type: "textarea", placeholder: "写下你的祝福..." },
+              ].map(f => (
+                <div key={f.label} style={{ display: "flex", alignItems: f.type === "textarea" ? "flex-start" : "center", gap: 12 }}>
+                  <span style={{ width: 80, fontSize: 13, color: "var(--text-muted)", flexShrink: 0, paddingTop: f.type === "textarea" ? 8 : 0 }}>{f.label}</span>
+                  {f.type === "select" ? (
+                    <select style={{ flex: 1, padding: "7px 12px", border: "1px solid var(--border-color)", borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : f.type === "textarea" ? (
+                    <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} style={{
+                      flex: 1, padding: "8px 12px", border: "1px solid var(--border-color)",
+                      borderRadius: 4, fontSize: 13, resize: "vertical"
+                    }} />
+                  ) : (
+                    <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} style={{
+                      flex: 1, padding: "7px 12px", border: "1px solid var(--border-color)",
+                      borderRadius: 4, fontSize: 13
+                    }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", marginTop: 20 }}>
+              <button onClick={() => setShowSend(false)} style={{
+                padding: "8px 20px", border: "1px solid var(--border-color)", borderRadius: 6,
+                background: "white", fontSize: 13, cursor: "pointer", color: "var(--text-secondary)"
+              }}>取消</button>
+              <button onClick={() => setShowSend(false)} style={{
+                padding: "8px 20px", background: "var(--primary-color)", color: "white",
+                border: "none", borderRadius: 6, fontSize: 13, cursor: "pointer"
+              }}>发送</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
