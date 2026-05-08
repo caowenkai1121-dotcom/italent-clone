@@ -114,6 +114,27 @@ export default function HomePage({ onNavigate, username }: { onNavigate: (path: 
         <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>2026-05-06</span>
       </div>
 
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 16 }}>
+        {[
+          { label: '待审批', count: 5, path: '/approval/todo', color: '#ff7d00' },
+          { label: '待签署', count: 2, path: '/sign', color: '#3370ff' },
+          { label: '我的日程', count: 4, path: '/schedule', color: '#00b42a' },
+          { label: '融入任务', count: 4, path: '/integration', color: '#722ed1' },
+        ].map(item => (
+          <div key={item.label} onClick={() => onNavigate(item.path)} style={{
+            background: 'white', borderRadius: 8, padding: '14px 16px', cursor: 'pointer',
+            border: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between',
+            alignItems: 'center', transition: 'box-shadow 0.2s'
+          }}
+          onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 8px rgba(0,0,0,0.06)'}
+          onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = 'none'}
+          >
+            <span style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{item.label}</span>
+            <span style={{ fontSize: 20, fontWeight: 700, color: item.color }}>{item.count}</span>
+          </div>
+        ))}
+      </div>
+
       <div className="home-section">
         <div className="section-header">
           <span className="section-title">我的应用</span>
