@@ -54,6 +54,7 @@ const statusTabs = ['待处理', '已处理', '已申请'];
 export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPageProps) {
   const [activeStatusTab, setActiveStatusTab] = useState('待处理');
   const [page, setPage] = useState(1);
+  const [processingItem, setProcessingItem] = useState<ApprovalItem | null>(null);
   const pageSize = 5;
 
   const statusFilter = activeStatusTab === '待处理' ? 'pending' : activeStatusTab === '已处理' ? 'done' : 'applied';
@@ -160,7 +161,7 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
                     {item.type} · {item.applicant} · {item.date}
                   </div>
                 </div>
-                <button style={{
+                <button onClick={() => item.status === 'pending' ? setProcessingItem(item) : null} style={{
                   padding: '5px 16px', borderRadius: 4, fontSize: 12, cursor: 'pointer',
                   border: '1px solid ' + (item.status === 'pending' ? 'var(--primary-color)' : 'var(--border-color)'),
                   background: item.status === 'pending' ? 'var(--primary-color)' : 'white',
@@ -246,6 +247,55 @@ export default function ApprovalPage({ currentPath, onNavigate }: ApprovalPagePr
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {processingItem && (
+        <div onClick={() => setProcessingItem(null)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 500, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 16 }}>审批处理</h3>
+            <div style={{ background: '#fafbfc', borderRadius: 8, padding: 16, marginBottom: 16 }}>
+              <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 6 }}>{processingItem.title}</div>
+              <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+                {processingItem.type} · {processingItem.applicant} · {processingItem.date}
+                {processingItem.urgency === 'urgent' && <span style={{ padding: '1px 6px', background: '#fff2f0', color: '#f53f3f', borderRadius: 3, fontSize: 11, marginLeft: 8 }}>紧急</span>}
+              </div>
+            </div>
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 8 }}>审批意见</div>
+              <textarea rows={3} placeholder="请输入审批意见（可选）" style={{
+                width: '100%', padding: '8px 12px', border: '1px solid var(--border-color)',
+                borderRadius: 4, fontSize: 13, resize: 'vertical', boxSizing: 'border-box'
+              }} />
+            </div>
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 8 }}>常用意见</div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {commonOpinions.slice(0, 3).map(o => (
+                  <span key={o.id} style={{
+                    padding: '4px 10px', background: '#f5f6f7', borderRadius: 4, fontSize: 12,
+                    cursor: 'pointer', color: 'var(--text-secondary)'
+                  }}>{o.text}</span>
+                ))}
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+              <button onClick={() => setProcessingItem(null)} style={{
+                padding: '8px 22px', border: '1px solid var(--border-color)', borderRadius: 6,
+                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+              }}>驳回</button>
+              <button onClick={() => setProcessingItem(null)} style={{
+                padding: '8px 22px', background: 'var(--primary-color)', color: 'white',
+                border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
+              }}>同意</button>
+            </div>
           </div>
         </div>
       )}
