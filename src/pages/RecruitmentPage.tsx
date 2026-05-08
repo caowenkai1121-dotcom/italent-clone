@@ -37,6 +37,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
   const [resumeSearch, setResumeSearch] = useState('');
   const [resumeStatus, setResumeStatus] = useState('全部状态');
   const [showNewDemand, setShowNewDemand] = useState(false);
+  const [feedbackInterview, setFeedbackInterview] = useState<typeof interviews[0] | null>(null);
 
   const filteredDemands = demands.filter(d => demandStatus === '全部状态' || d.status === demandStatus);
   const filteredResumes = resumes.filter(r => {
@@ -177,7 +178,7 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
                     }}>{iv.status}</span>
                   </td>
                   <td style={tdStyle}>
-                    <a style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 10 }}>填写评价</a>
+                    <a onClick={() => setFeedbackInterview(iv)} style={{ color: 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 10 }}>填写评价</a>
                     <a style={{ color: 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>改期</a>
                   </td>
                 </tr>
@@ -185,6 +186,45 @@ export default function RecruitmentPage({ currentPath = '/recruitment/demand', o
             </tbody>
           </table>
           <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {interviews.length} 场面试</div>
+        </div>
+      )}
+
+      {feedbackInterview && (
+        <div onClick={() => setFeedbackInterview(null)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 460, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>面试评价 - {feedbackInterview.name}</h3>
+            <div style={{ background: '#fafbfc', borderRadius: 8, padding: 12, marginBottom: 16, fontSize: 13 }}>
+              <div>应聘职位：{feedbackInterview.position} · {feedbackInterview.round}</div>
+              <div style={{ marginTop: 4, color: 'var(--text-muted)' }}>面试官：{feedbackInterview.interviewer} · {feedbackInterview.time}</div>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {[
+                { label: '面试结果', type: 'select', options: ['通过', '待定', '不通过'] },
+                { label: '评价内容', type: 'textarea', placeholder: '请填写面试评价...' },
+              ].map(f => (
+                <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
+                  <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
+                  {f.type === 'select' ? (
+                    <select style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <textarea rows={3} placeholder={f.placeholder} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
+              <button onClick={() => setFeedbackInterview(null)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
+              <button onClick={() => setFeedbackInterview(null)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>提交</button>
+            </div>
+          </div>
         </div>
       )}
 
