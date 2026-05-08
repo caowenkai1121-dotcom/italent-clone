@@ -13,6 +13,7 @@ export default function SchedulePage() {
   const currentMonth = '2026年05月';
   const [showNewEvent, setShowNewEvent] = useState(false);
   const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
+  const [selectedEvent, setSelectedEvent] = useState<typeof events[0] | null>(null);
 
   return (
     <div className="schedule-page">
@@ -77,7 +78,7 @@ export default function SchedulePage() {
                 <div className="event-grid">
                   <div style={{ padding: '12px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {events.map(e => (
-                      <div key={e.id} style={{
+                      <div key={e.id} onClick={() => setSelectedEvent(e)} style={{
                         padding: '10px 14px', borderRadius: 6, fontSize: 13,
                         background: e.bg, borderLeft: '3px solid ' + e.color,
                         cursor: 'pointer'
@@ -193,6 +194,46 @@ export default function SchedulePage() {
                 padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
                 border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
               }}>保存</button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {selectedEvent && (
+        <div onClick={() => setSelectedEvent(null)} style={{
+          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center'
+        }}>
+          <div onClick={e => e.stopPropagation()} style={{
+            background: 'white', borderRadius: 12, width: 440, padding: 28,
+            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
+          }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+              <h3 style={{ fontSize: 16, fontWeight: 600 }}>{selectedEvent.title}</h3>
+              <button onClick={() => setSelectedEvent(null)} style={{
+                background: 'none', border: 'none', fontSize: 20, cursor: 'pointer',
+                color: 'var(--text-muted)', padding: 4, lineHeight: 1
+              }}>×</button>
+            </div>
+            <div style={{ background: '#fafbfc', borderRadius: 8, padding: 16, marginBottom: 16 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13 }}>
+                <span style={{ color: 'var(--text-muted)' }}>时间</span>
+                <span style={{ color: selectedEvent.color, fontWeight: 500 }}>{selectedEvent.time}</span>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
+                <span style={{ color: 'var(--text-muted)' }}>地点</span>
+                <span>会议室A</span>
+              </div>
+            </div>
+            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+              <button onClick={() => setSelectedEvent(null)} style={{
+                padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6,
+                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
+              }}>关闭</button>
+              <button style={{
+                padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
+                border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
+              }}>编辑日程</button>
             </div>
           </div>
         </div>
