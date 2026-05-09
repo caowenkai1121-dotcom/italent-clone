@@ -698,24 +698,25 @@ function FlowPage({ isNew }: { isNew: boolean }) {
 
 function LocalePage() {
   const [saved, setSaved] = useState(false);
+  const [localeForm, setLocaleForm] = useState<Record<string, string>>({});
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>语言与时区</h4>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px 0', fontSize: 13, maxWidth: 600 }}>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>默认语言</span>
-        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+        <select value={localeForm['默认语言'] || ''} onChange={e => setLocaleForm(prev => ({ ...prev, ['默认语言']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
           <option>简体中文</option><option>English</option><option>繁體中文</option><option>日本語</option>
         </select>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>默认时区</span>
-        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+        <select value={localeForm['默认时区'] || ''} onChange={e => setLocaleForm(prev => ({ ...prev, ['默认时区']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
           <option>(GMT+08:00) 北京时间</option><option>(GMT+09:00) 东京时间</option><option>(GMT+00:00) 伦敦时间</option>
         </select>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>日期格式</span>
-        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+        <select value={localeForm['日期格式'] || ''} onChange={e => setLocaleForm(prev => ({ ...prev, ['日期格式']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
           <option>YYYY-MM-DD</option><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option>
         </select>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>时间格式</span>
-        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+        <select value={localeForm['时间格式'] || ''} onChange={e => setLocaleForm(prev => ({ ...prev, ['时间格式']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
           <option>24小时制</option><option>12小时制</option>
         </select>
       </div>
