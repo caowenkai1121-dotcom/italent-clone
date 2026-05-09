@@ -495,12 +495,13 @@ function SecurityPage() {
 function SettingsPage() {
   const [saved, setSaved] = useState(false);
   const [logoChanged, setLogoChanged] = useState(false);
+  const [globalForm, setGlobalForm] = useState<Record<string, string>>({});
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>全局设置</h4>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px 0', fontSize: 13, maxWidth: 600 }}>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>企业名称</span>
-        <input defaultValue="示例企业" style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+        <input value={globalForm['企业名称'] || ''} onChange={e => setGlobalForm(prev => ({ ...prev, ['企业名称']: e.target.value }))} placeholder="示例企业" style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>Logo</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div style={{ width: 48, height: 48, background: '#f0f4ff', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-color)', fontWeight: 700, fontSize: 20 }}>i</div>
