@@ -456,36 +456,37 @@ function ImportPage() {
 
 function SecurityPage() {
   const [saved, setSaved] = useState(false);
+  const [securityForm, setSecurityForm] = useState<Record<string, string>>({});
   return (
     <div style={{ background: 'white', borderRadius: 8, padding: 24 }}>
       <h4 style={{ fontSize: 14, fontWeight: 600, marginBottom: 20 }}>企业安全设置</h4>
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '14px 0', fontSize: 13, maxWidth: 600 }}>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>密码策略</span>
-        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+        <select value={securityForm['密码策略'] || ''} onChange={e => setSecurityForm(prev => ({ ...prev, ['密码策略']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
           <option>中（8位以上含字母数字）</option>
           <option>高（8位以上含大小写字母数字符号）</option>
           <option>低（6位以上）</option>
         </select>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>登录锁定</span>
-        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+        <select value={securityForm['登录锁定'] || ''} onChange={e => setSecurityForm(prev => ({ ...prev, ['登录锁定']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
           <option>5次失败后锁定30分钟</option>
           <option>3次失败后锁定15分钟</option>
           <option>不锁定</option>
         </select>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>会话超时</span>
-        <select style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
+        <select value={securityForm['会话超时'] || ''} onChange={e => setSecurityForm(prev => ({ ...prev, ['会话超时']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
           <option>4小时</option>
           <option>2小时</option>
           <option>8小时</option>
         </select>
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>IP白名单</span>
-        <input placeholder="多个IP用逗号分隔" style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
+        <input placeholder="多个IP用逗号分隔" value={securityForm['IP白名单'] || ''} onChange={e => setSecurityForm(prev => ({ ...prev, ['IP白名单']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>数据水印</span>
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0' }}><input type="checkbox" defaultChecked /> 启用页面水印（显示账号名）</label>
       </div>
       <div style={{ marginTop: 20, display: 'flex', gap: 12, alignItems: 'center' }}>
         <button onClick={() => setSaved(true)} style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
-        {saved && <span style={{ fontSize: 13, color: '#00b42a' }}>✓ 安全设置已保存</span>}
+        {saved && <span style={{ fontSize: 13, color: '#00b42a' }}>安全设置已保存</span>}
       </div>
     </div>
   );
