@@ -174,9 +174,9 @@ export default function App() {
       default: {
         const page = pageMap[currentPath];
         if (page) {
-          return <PlaceholderPage title={page.title} icon={page.icon} />;
+          return <PlaceholderPage title={page.title} icon={page.icon} onNavigate={handleNavigate} />;
         }
-        return <PlaceholderPage title="页面未找到" icon="🔍" />;
+        return <PlaceholderPage title="页面未找到" icon="🔍" onNavigate={handleNavigate} />;
       }
     }
   };

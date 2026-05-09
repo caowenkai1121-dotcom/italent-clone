@@ -3,9 +3,10 @@ import './Placeholder.css';
 interface PlaceholderPageProps {
   title: string;
   icon?: string;
+  onNavigate?: (path: string) => void;
 }
 
-export default function PlaceholderPage({ title, icon = '📄' }: PlaceholderPageProps) {
+export default function PlaceholderPage({ title, icon = '📄', onNavigate }: PlaceholderPageProps) {
   const quickLinks = [
     { label: '返回首页', icon: '🏠', path: '/' },
     { label: '我的审批', icon: '✅', path: '/approval' },
@@ -32,12 +33,12 @@ export default function PlaceholderPage({ title, icon = '📄' }: PlaceholderPag
           <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 12 }}>你可以前往以下页面：</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
             {quickLinks.map(link => (
-              <a key={link.path} href={link.path} style={{
+              <a key={link.path} onClick={() => onNavigate?.(link.path)} style={{
                 display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '8px 16px', background: 'white', borderRadius: 20,
                 border: '1px solid var(--border-color)', fontSize: 13,
                 textDecoration: 'none', color: 'var(--text-secondary)',
-                transition: 'all 0.2s'
+                cursor: 'pointer', transition: 'all 0.2s'
               }} onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--primary-color)'; (e.currentTarget as HTMLElement).style.color = 'var(--primary-color)'; }}
                  onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-color)'; (e.currentTarget as HTMLElement).style.color = 'var(--text-secondary)'; }}>
                 <span>{link.icon}</span>
