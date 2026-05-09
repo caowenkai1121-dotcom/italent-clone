@@ -15,6 +15,7 @@ export default function SchedulePage() {
   const [selectedEvent, setSelectedEvent] = useState<typeof events[0] | null>(null);
   const [monthOffset, setMonthOffset] = useState(0);
   const [eventForm, setEventForm] = useState<Record<string, string>>({});
+  const [calChecked, setCalChecked] = useState(true);
   const displayMonth = (() => {
     const d = new Date(2026, 4 + monthOffset, 1);
     return `${d.getFullYear()}年${d.getMonth() + 1}月`;
@@ -59,7 +60,7 @@ export default function SchedulePage() {
                 border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer'
               }}>+ 新建</button>
             </div>
-            <label className="cal-checkbox"><input type="checkbox" defaultChecked /> 我的日程</label>
+            <label className="cal-checkbox"><input type="checkbox" checked={calChecked} onChange={e => setCalChecked(e.target.checked)} /> 我的日程</label>
           </div>
         </div>
 

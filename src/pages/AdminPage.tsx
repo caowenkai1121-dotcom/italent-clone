@@ -482,7 +482,7 @@ function SecurityPage() {
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>IP白名单</span>
         <input placeholder="多个IP用逗号分隔" value={securityForm['IP白名单'] || ''} onChange={e => setSecurityForm(prev => ({ ...prev, ['IP白名单']: e.target.value }))} style={{ padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
         <span style={{ color: 'var(--text-muted)', padding: '8px 0' }}>数据水印</span>
-        <label style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0' }}><input type="checkbox" defaultChecked /> 启用页面水印（显示账号名）</label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 0' }}><input type="checkbox" checked={securityForm['数据水印'] !== 'false'} onChange={e => setSecurityForm(prev => ({ ...prev, ['数据水印']: e.target.checked ? 'true' : 'false' }))} /> 启用页面水印（显示账号名）</label>
       </div>
       <div style={{ marginTop: 20, display: 'flex', gap: 12, alignItems: 'center' }}>
         <button onClick={() => setSaved(true)} style={{ padding: '8px 24px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}>保存</button>
