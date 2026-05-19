@@ -1,0 +1,152 @@
+# metric_direction: higher_is_better
+iteration	commit	metric	delta	guard	guard-metric	status	description
+0	dffcca6	1	0.0	pass	-	baseline	initial state — 51 modules, 341KB JS, build pass
+1	6371d6b	1	0.0	pass	-	keep	add mock approval items with tab filtering
+2	0f36954	1	0.0	pass	-	keep	add mock notifications to bell dropdown
+3	d401716	1	0.0	pass	-	keep	add breadcrumb page title to content area
+4	5f51eef	1	0.0	pass	-	keep	make admin dashboard quick entries clickable
+5	627447f	1	0.0	pass	-	keep	add global table hover and button transitions
+6	eb27028	1	0.0	pass	-	keep	remove global button hover, keep table transitions
+7	9338a40	1	0.0	pass	-	keep	add more service items and admin category section
+8	0a80a9f	1	0.0	pass	-	keep	add mock attendance stats, calendar alignment, daily punch records
+9	4d29393	1	0.0	pass	-	keep	add sub-tab switching to OpenAppPage with path-aware content
+10	164e1d0	1	0.0	pass	-	keep	make RecruitmentPage tabs path-aware with routing
+11	b3249a3	1	0.0	pass	-	keep	wire content-tabs navigation, 导航台 clicks navigate home
+12	fc4aca3	1	0.0	pass	-	keep	add functional header search with dropdown menu results
+13	b9c0686	1	0.0	pass	-	keep	add welcome banner with greeting and pending count to home
+14	b9dc367	1	0.0	pass	pass	keep	fix lint errors: no-case-declarations and set-state-in-effect
+15	a266f1c	1	0.0	pass	-	keep	make DynamicPage feed category tabs functional with filtering
+16	45439c7	1	0.0	pass	-	keep	add mock data for all attendance sub-tabs
+17	f6f546d	1	0.0	pass	-	keep	add approval delegate and common opinions content
+18	4b0e390	1	0.0	pass	-	keep	make culture blessing tab filters functional
+19	2914ef5	1	0.0	pass	-	keep	update page title and add iTalent favicon
+20	c5cd4a7	1	0.0	pass	-	keep	add copyright footer to layout
+21	782f0a3	1	0.0	pass	-	keep	show current page title in content-tab
+22	488d77c	1	0.0	pass	-	keep	add click-to-open service detail modal on SelfServicePage
+23	fa6932d	1	0.0	pass	-	keep	add notification badge counts to sidebar menu items
+24	6c408cb	1	0.0	pass	-	keep	replace open app account tab placeholder with bound accounts table
+25	bbdc206	1	0.0	pass	-	keep	add summary stat cards to approval page for pending/done/applied counts
+26	e6bb922	1	0.0	pass	-	keep	add calendar status indicator dots and legend to attendance page
+27	176b568	1	0.0	pass	-	keep	add announcement banner to home page
+28	270fa25	1	0.0	pass	-	keep	add new event button and creation modal to schedule page
+29	6d6c2cf	1	0.0	pass	-	keep	add pending tasks summary cards to profile page
+30	948ccf1	1	0.0	pass	-	keep	add mark all as read button to notification dropdown
+31	74c6832	1	0.0	pass	-	keep	add 7 more feed posts covering all dynamic categories with proper type filtering
+32	d97b528	1	0.0	pass	-	keep	add pagination controls to approval page
+33	7244f16	1	0.0	pass	-	keep	add trend indicators to admin dashboard stat cards
+34	87cf2cc	1	0.0	pass	-	keep	add quick shortcut cards to home page for pending tasks
+35	769465d	1	0.0	pass	-	keep	add checkboxes and batch action bar to admin users page
+37	c5b9316	1	0.0	pass	-	keep	add sortable column headers to admin users table
+38	4daf0bf	1	0.0	pass	-	keep	add annual summary stat cards with YTD totals to salary page
+39	77633b7	1	0.0	pass	-	keep	add notification preferences with toggle switches to settings page
+40	e5a6093	1	0.0	pass	-	keep	add summary stat cards to recruitment page
+41	38d8b62	1	0.0	pass	-	keep	add e-signature preview modal to sign page
+42	3ec0c78	1	0.0	pass	-	keep	add leave balance cards with progress bars to attendance page
+43	8b7f28f	1	0.0	pass	-	keep	add send blessing modal to culture page
+44	f066877	1	0.0	pass	-	keep	add working search and filter controls to log page data tab
+45	96f1a29	1	0.0	pass	-	keep	add working search to self-service records list
+46	3b25b01	1	0.0	pass	-	keep	make schedule month/week/day view switcher functional
+47	6a82c6e	1	0.0	pass	-	keep	make dynamic post box interactive with textarea and publish/cancel
+48	0b89580	1	0.0	pass	-	keep	add new user creation modal to admin users page
+49	713e1a9	1	0.0	pass	-	keep	add approval processing modal with approve/reject and common opinion quick-tags
+50	ddafb5e	1	0.0	pass	-	keep	add expand/collapse toggle to admin org chart tree view
+51	022a3b4	1	0.0	pass	-	keep	add export confirmation and format selector to reports modal
+52	2db3e2a	1	0.0	pass	-	keep	add quick navigation links to placeholder page empty state
+53	1c720f7	1	0.0	pass	-	keep	add mentor info card with progress legend to integration page
+54	4111da7	1	0.0	pass	-	keep	add contract info card to profile page
+55	8f72f39	1	0.0	pass	-	keep	add recent activity feed to home page
+56	a22ca81	1	0.0	pass	-	keep	add year selector and filtered salary list to salary page
+57	dadec3f	1	0.0	pass	-	keep	add clock-in/out button to attendance page
+58	9d8ec07	1	0.0	pass	-	keep	wire up search and status filters in recruitment page
+59	74ff939	1	0.0	pass	-	keep	add password change form to settings page
+60	9dad787	1	0.0	pass	-	keep	add reward send modal to culture page
+61	363f811	1	0.0	pass	-	keep	add delegate creation modal to approval page
+62	773ba75	1	0.0	pass	-	keep	add bind account modal to open app page
+63	1ac0562	1	0.0	pass	-	keep	add new tag modal to culture page
+63	d7407b3	1	0.0	pass	-	keep	add new tag modal to culture page
+64	7bc7c2c	1	0.0	pass	-	keep	add new medal modal to culture page
+65	b26fdc8	1	0.0	pass	-	keep	add new opinion modal to approval page
+66	ad9aac4	1	0.0	pass	-	keep	add date range filter to log page
+67	569ce3a	1	0.0	pass	-	keep	wire up status filter in admin user list
+68	b5a3102	1	0.0	pass	-	keep	add expand/collapse all to admin org tree
+69	162935f	1	0.0	pass	-	keep	add summary stats to sign page
+70	0915c28	1	0.0	pass	-	keep	add expandable role details to admin permissions
+71	c04cf38	1	0.0	pass	-	keep	add contract action buttons to profile page
+72	0e554a5	1	0.0	pass	-	keep	add view all link to dynamic announcements
+73	fdaf4af	1	0.0	pass	-	keep	add connection test button to open app cards
+74	bb43acd	1	0.0	pass	-	keep	add demand creation modal to recruitment page
+75	50b2898	1	0.0	pass	-	keep	add leave type filter to attendance vacation tab
+76	a9d46ef	1	0.0	pass	-	keep	add interview feedback modal to recruitment page
+77	c320798	1	0.0	pass	-	keep	add overtime type filter to attendance page
+78	94b4176	1	0.0	pass	-	keep	add date filters to checkin logs tab
+79	2da6732	1	0.0	pass	-	keep	add search filter to reward records in culture page
+80	4e612d9	1	0.0	pass	-	keep	add event detail modal to schedule page
+81	8f91b3e	1	0.0	pass	-	keep	add search filter to sign page
+82	e8104a8	1	0.0	pass	-	keep	add application form step to self-service modal
+83	b925eac	1	0.0	pass	-	keep	add search filter to blessing tab in culture page
+84	3eb5638	1	0.0	pass	-	keep	add show/hide password toggle to login page
+85	fe1d550	1	0.0	pass	-	keep	add file upload interaction to admin import page
+86	0fcf9ae	1	0.0	pass	-	keep	add progress bar to license management page
+87	b4382bf	1	0.0	pass	-	keep	add status filter to flow matrix page
+88	bd5dac2	1	0.0	pass	-	keep	add save confirmation to security settings page
+89	dfb064d	1	0.0	pass	-	keep	wire search filters in audit log page
+90	3417e20	1	0.0	pass	-	keep	wire search filter to approval list
+91	316d51b	1	0.0	pass	-	keep	add save confirmation to settings page
+92	aad26ef	1	0.0	pass	-	keep	add save confirmation to locale settings page
+93	0530aa3	1	0.0	pass	-	keep	add search filter to permissions role list
+94	b9b81c5	1	0.0	pass	-	keep	add search filter to org chart page
+95	e9fb9e0	1	0.0	pass	-	keep	add search filter to reports list
+96	3ef6342	1	0.0	pass	-	keep	add month navigation to attendance calendar
+97	9b3ca6e	1	0.0	pass	-	keep	wire search filter in feed page
+98	31ffae2	1	0.0	pass	-	keep	add edit mode toggle for profile fields
+99	b4bc0f8	1	0.0	pass	-	keep	add search filter to field mapping table
+100	6a6a862	1	0.0	pass	-	keep	make notification toggles interactive
+101\tdd441c6\t1\t0.0\tpass\t-\tkeep\twire notification mark-read interactions in header
+102\t3d864e4\t1\t0.0\tpass\t-\tkeep\twire cancel button to navigate home in CommonPage
+103\t01dd056\t1\t0.0\tpass\t-\tkeep\twire export button with confirmation in SalaryPage
+104\ta28b346\t1\t0.0\tpass\t-\tkeep\twire send-message button in IntegrationPage
+105\t984fc94\t1\t0.0\tpass\t-\tkeep\twire todo-center button to navigate to approval
+106\t3f4b933\t1\t0.0\tpass\t-\tkeep\twire edit-event button in SchedulePage event detail
+108\tada8e6b\t1\t0.0\tpass\t-\tkeep\twire demand view link to navigate to resume tab
+109\t3eb9c21\t1\t0.0\tpass\t-\tkeep\twire reschedule toggle in recruitment interview tab
+110\t4083985\t1\t0.0\tpass\t-\tkeep\twire delete toggle in culture tag management
+111\t3f13136\t1\t0.0\tpass\t-\tkeep\twire edit link in culture tag management
+112\t99bde74\t1\t0.0\tpass\t-\tkeep\twire resume view link in recruitment
+113	ccc5121	1	0.0	pass	-	keep	add help modal to floating help button
+114	3bcb06f	1	0.0	pass	-	keep	wire schedule month nav arrows
+115	bb76f57	1	0.0	pass	-	keep	wire reports subscription actions
+116	63d053c	1	0.0	pass	-	keep	wire open app connection actions
+117	3dba2b8	1	0.0	pass	-	keep	wire profile contract buttons
+118	a4e2751	1	0.0	pass	-	keep	wire settings cancel button
+119	bbec80e	1	0.0	pass	-	keep	wire approval page dead elements
+120	5c14292	1	0.0	pass	-	keep	wire admin batch actions and user edit
+120	e9d4ca2	1	0.0	pass	-	keep	wire admin batch actions and user edit
+121	1a8b7fd	1	0.0	pass	-	keep	wire admin roles import logo buttons
+122	9be0425	1	0.0	pass	-	keep	wire admin flow page actions
+123	1b8f7c3	1	0.0	pass	-	keep	wire dynamic page interactions
+124	0d6f6cc	1	0.0	pass	-	keep	wire schedule week view events
+125	6668d5c	1	0.0	pass	-	keep	wire header section dropdown and notifications
+126	9bcb386	1	0.0	pass	-	keep	wire login page buttons
+127	85aa702	1	0.0	pass	-	keep	wire dynamic comment interaction
+128	3c73a22	1	0.0	pass	-	keep	wire medal card detail modal
+129	1c35b92	1	0.0	pass	-	keep	wire todo list item detail modal
+130	86c63cd	1	0.0	pass	-	keep	wire phone login inputs
+131	8cbc910	1	0.0	pass	-	keep	wire settings form fields
+132	af47210	1	0.0	pass	-	keep	wire common page form fields
+133	2ba416a	1	0.0	pass	-	keep	wire self-service form fields
+134	578540b	1	0.0	pass	-	keep	wire reports subscription form
+135	bfef1de	1	0.0	pass	-	keep	wire recruitment form fields
+136	77a865c	1	0.0	pass	-	keep	wire culture modal form fields
+137	37b3489	1	0.0	pass	-	keep	wire schedule event form
+138	3d0aad4	1	0.0	pass	-	keep	wire open-app bind form
+139	47c5f76	1	0.0	pass	-	keep	wire admin modal forms
+140	9e8e833	1	0.0	pass	-	keep	wire admin flow form
+141	2a21756	1	0.0	pass	-	keep	wire approval delegate form
+142	7003c80	1	0.0	pass	-	keep	wire reports format select
+143	9450b5c	1	0.0	pass	-	keep	wire settings password form
+144	fc9c6c1	1	0.0	pass	-	keep	wire admin security page form
+145	8a8b314	1	0.0	pass	-	keep	wire admin locale page selects
+146	221b955	1	0.0	pass	-	keep	wire admin settings page input
+147	d4403f1	1	0.0	pass	-	keep	fix placeholder SPA navigation
+148	c33b1b7	1	0.0	pass	-	keep	wire remaining checkboxes
+149	7b3889a	1	0.0	pass	-	keep	configure dev server port 80

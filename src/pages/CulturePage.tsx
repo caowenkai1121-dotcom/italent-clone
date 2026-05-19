@@ -1,473 +1,429 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { announcementApi, cultureApi, medalGradeApi, type Announcement, type EnterpriseMedal, type MedalGradeItem } from '../api/client';
+import FormModal, { type FormField } from '../components/shared/FormModal';
+
+const th: React.CSSProperties = { padding: '10px 12px', textAlign: 'left', fontWeight: 500, color: 'var(--text-secondary)', whiteSpace: 'nowrap', fontSize: 12 };
+const td: React.CSSProperties = { padding: '10px 12px', color: 'var(--text-primary)', fontSize: 12, whiteSpace: 'nowrap' };
+
+interface Activity { id: number; title: string; type: string; date: string; participants: number; status: string; description: string; }
+interface Award { id: number; employeeName: string; awardType: string; medalName: string; date: string; level: string; }
+interface CompanyValue { id: number; title: string; description: string; icon: string; }
+
+const seedActivities: Activity[] = [
+  { id: 1, title: '春季团建活动', type: '团建', date: '2026-05-01', participants: 120, status: '已完成', description: '全体员工春季户外拓展团建' },
+  { id: 2, title: 'AI技术分享会', type: '学习', date: '2026-05-15', participants: 45, status: '进行中', description: '大模型技术专题分享与研讨' },
+  { id: 3, title: '五月员工生日会', type: '关怀', date: '2026-05-20', participants: 28, status: '筹备中', description: '五月寿星集体生日庆祝' },
+];
+
+const seedAwards: Award[] = [
+  { id: 1, employeeName: '张三', awardType: '季度之星', medalName: '卓越贡献勋章', date: '2026-04-01', level: '金' },
+  { id: 2, employeeName: '李四', awardType: '创新先锋', medalName: '创新突破勋章', date: '2026-04-15', level: '银' },
+  { id: 3, employeeName: '王五', awardType: '服务之星', medalName: '客户满意勋章', date: '2026-03-20', level: '金' },
+];
+
+const companyValues: CompanyValue[] = [
+  { id: 1, title: '客户第一', description: '始终以客户价值为导向，超越期望，创造惊喜。', icon: 'star' },
+  { id: 2, title: '诚信正直', description: '言行一致，坦诚相待，坚守商业道德底线。', icon: 'shield' },
+  { id: 3, title: '拥抱变化', description: '主动适应变化，勇于创新，持续学习成长。', icon: 'lightning' },
+  { id: 4, title: '团队合作', description: '利他共赢，共享共担，平凡人做非凡事。', icon: 'team' },
+];
+
+const activityTypes = ['团建', '学习', '关怀', '庆典', '运动', '其他'];
+const activityStatuses = ['筹备中', '进行中', '已完成', '已取消'];
+const awardLevels = ['金', '银', '铜'];
+
+function SvgIcon({ name, size = 16, color = 'var(--text-muted)' }: { name: string; size?: number; color?: string }) {
+  const s = size;
+  const icons: Record<string, React.ReactNode> = {
+    announcement: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 14H5.17L4 17.17V4h16v12zM11 5h2v6h-2zm0 8h2v2h-2z"/></svg>,
+    activity: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>,
+    award: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>,
+    value: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L12 15.45 7.77 18l1.12-4.81-3.73-3.23 4.92-.42L12 5l1.92 4.54 4.92.42-3.73 3.23L16.23 18z"/></svg>,
+    medal: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>,
+    star: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>,
+    shield: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>,
+    lightning: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.59-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83zM11 15h2v-2h-2v2z"/></svg>,
+    team: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>,
+    add: <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>,
+    search: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>,
+    calendar: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>,
+    people: <svg width={s} height={s} viewBox="0 0 24 24" fill={color}><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>,
+    delete: <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>,
+    edit: <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>,
+    check: <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>,
+    close: <svg width={s} height={s} viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>,
+  };
+  return icons[name] || null;
+}
+
+function StatCard({ label, value, color, icon }: { label: string; value: number | string; color: string; icon: string }) {
+  return (
+    <div style={{ background: 'white', borderRadius: 8, padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14 }}>
+      <div style={{ width: 44, height: 44, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${color}12` }}>
+        <SvgIcon name={icon} size={22} color={color} />
+      </div>
+      <div>
+        <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{label}</div>
+        <div style={{ fontSize: 22, fontWeight: 700, color: 'var(--text-primary)' }}>{value}</div>
+      </div>
+    </div>
+  );
+}
 
 const tabs = [
-  { key: '/culture/blessing', label: '祝福管理', icon: '🎉' },
-  { key: '/culture/medal', label: '企业勋章管理', icon: '🏅' },
-  { key: '/culture/tag', label: '企业标签管理', icon: '🏷' },
-  { key: '/culture/reward', label: '打赏管理', icon: '💝' },
+  { key: 'announcement', label: '公告通知', icon: 'announcement' },
+  { key: 'activity', label: '文化活动', icon: 'activity' },
+  { key: 'award', label: '荣誉奖项', icon: 'award' },
+  { key: 'value', label: '企业价值观', icon: 'value' },
 ];
 
-const medals = [
-  { name: '最佳新人', level: '金', count: 5, icon: '🌟', desc: '授予表现突出的新员工' },
-  { name: '优秀员工', level: '金', count: 12, icon: '🏆', desc: '授予年度表现优秀的员工' },
-  { name: '技术创新', level: '银', count: 3, icon: '💡', desc: '授予有技术突破的团队' },
-  { name: '团队合作', level: '银', count: 8, icon: '🤝', desc: '授予跨部门合作标杆' },
-  { name: '服务之星', level: '铜', count: 20, icon: '⭐', desc: '授予客户服务优秀的员工' },
-];
+export default function CulturePage({ onNavigate: _onNavigate }: { onNavigate: (path: string) => void }) {
+  const [activeTab, setActiveTab] = useState('announcement');
+  const [announcements, setAnnouncements] = useState<(Announcement & { published: boolean; important: boolean })[]>([]);
+  const [activities, setActivities] = useState<Activity[]>(seedActivities);
+  const [awards, setAwards] = useState<Award[]>(seedAwards);
+  const [loading, setLoading] = useState(true);
 
-const blessingData = [
-  { id: 1, name: '张三', event: '生日快乐', date: '2026-05-08', msg: '祝工作顺利，生活美满！', type: 'birthday' },
-  { id: 2, name: '李四', event: '入职周年', date: '2026-05-06', msg: '感谢你3年的贡献与付出！', type: 'anniversary' },
-  { id: 3, name: '王五', event: '晋升', date: '2026-05-05', msg: '恭喜晋升为高级工程师！', type: 'promotion' },
-  { id: 4, name: '赵六', event: '入职周年', date: '2026-05-01', msg: '感谢你5年的辛勤工作！', type: 'anniversary' },
-];
+  useEffect(() => {
+    let cancelled = false;
+    announcementApi.list().then(data => {
+      if (!cancelled) {
+        setAnnouncements(data.map(a => ({ ...a, published: true, important: a.category === '重要' })));
+        setLoading(false);
+      }
+    }).catch(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, []);
 
-const tagData = [
-  { id: 1, name: '技术专家', color: '#3370ff', users: 15 },
-  { id: 2, name: '金牌导师', color: '#ff7d00', users: 8 },
-  { id: 3, name: '创新先锋', color: '#00b42a', users: 5 },
-  { id: 4, name: '服务之星', color: '#722ed1', users: 12 },
-  { id: 5, name: '安全卫士', color: '#f53f3f', users: 3 },
-];
-
-const rewardData = [
-  { id: 1, from: '张三', to: '李四', amount: 50, reason: '协助解决技术难题', time: '2026-05-08 10:30' },
-  { id: 2, from: '王五', to: '赵六', amount: 30, reason: '优秀的客户服务', time: '2026-05-07 15:20' },
-  { id: 3, from: '李四', to: '张三', amount: 100, reason: '项目攻坚贡献突出', time: '2026-05-06 09:00' },
-  { id: 4, from: 'admin', to: '王五', amount: 88, reason: '年度技术创新奖', time: '2026-05-05 14:00' },
-];
-
-export default function CulturePage({ currentPath = '/culture/blessing', onNavigate }: { currentPath?: string; onNavigate?: (path: string) => void }) {
   return (
     <div style={{ height: '100%', maxWidth: 1100, margin: '0 auto' }}>
-      <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 12 }}>文化激励</h3>
-
-      <div style={{ display: 'flex', gap: 0, marginBottom: 16, background: 'white', borderRadius: '8px 8px 0 0', borderBottom: '1px solid var(--border-color)' }}>
+      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>组织员工 / 企业文化</div>
+      <h3 style={{ fontSize: 18, fontWeight: 600, margin: '0 0 16px 0' }}>企业文化</h3>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 14, marginBottom: 16 }}>
+        <StatCard label="公告通知" value={announcements.length} color="var(--primary-color)" icon="announcement" />
+        <StatCard label="文化活动" value={activities.length} color="var(--success)" icon="activity" />
+        <StatCard label="荣誉奖项" value={awards.length} color="var(--warning)" icon="award" />
+      </div>
+      <div style={{ display: 'flex', gap: 0, marginBottom: 0, background: 'white', borderRadius: '8px 8px 0 0', borderBottom: '1px solid var(--border-color)' }}>
         {tabs.map(tab => (
-          <button key={tab.key} onClick={() => onNavigate?.(tab.key)} style={{
-            padding: '10px 20px', background: 'none', border: 'none', fontSize: 13,
-            color: currentPath === tab.key ? 'var(--primary-color)' : 'var(--text-secondary)',
-            fontWeight: currentPath === tab.key ? 500 : 400, cursor: 'pointer',
-            borderBottom: currentPath === tab.key ? '2px solid var(--primary-color)' : '2px solid transparent'
-          }}>{tab.icon} {tab.label}</button>
+          <button key={tab.key} onClick={() => setActiveTab(tab.key)} style={{
+            padding: '10px 20px', background: 'none', border: 'none', fontSize: 13, cursor: 'pointer',
+            color: activeTab === tab.key ? 'var(--primary-color)' : 'var(--text-secondary)',
+            fontWeight: activeTab === tab.key ? 500 : 400,
+            borderBottom: activeTab === tab.key ? '2px solid var(--primary-color)' : '2px solid transparent',
+            display: 'flex', alignItems: 'center', gap: 6,
+          }}><SvgIcon name={tab.icon} size={14} color={activeTab === tab.key ? 'var(--primary-color)' : 'var(--text-muted)'} />{tab.label}</button>
         ))}
       </div>
-
-      {currentPath === '/culture/blessing' && <BlessingTab />}
-      {currentPath === '/culture/medal' && <MedalTab />}
-      {currentPath === '/culture/tag' && <TagTab />}
-      {currentPath === '/culture/reward' && <RewardTab />}
+      <div style={{ background: 'white', borderRadius: '0 0 8px 8px', padding: 0 }}>
+        {activeTab === 'announcement' && <AnnouncementTab announcements={announcements} setAnnouncements={setAnnouncements} loading={loading} />}
+        {activeTab === 'activity' && <ActivityTab activities={activities} setActivities={setActivities} />}
+        {activeTab === 'award' && <AwardTab awards={awards} setAwards={setAwards} />}
+        {activeTab === 'value' && <ValueTab />}
+      </div>
     </div>
   );
 }
 
-function BlessingTab() {
-  const typeLabels: Record<string, string> = { birthday: '生日', anniversary: '周年', promotion: '晋升' };
-  const typeColors: Record<string, string> = { birthday: '#ff7d00', anniversary: '#3370ff', promotion: '#00b42a' };
-  const [filter, setFilter] = useState('全部');
-  const [showSend, setShowSend] = useState(false);
-  const [blessingSearch, setBlessingSearch] = useState('');
-  const [blessingForm, setBlessingForm] = useState<Record<string, string>>({});
-  const filterMap: Record<string, string> = { '生日祝福': 'birthday', '入职周年': 'anniversary', '晋升祝贺': 'promotion' };
-  const filteredBlessings = blessingData
-    .filter(b => filter === '全部' || b.type === filterMap[filter])
-    .filter(b => !blessingSearch || b.name.toLowerCase().includes(blessingSearch.toLowerCase()));
+function AnnouncementTab({ announcements, setAnnouncements, loading }: {
+  announcements: (Announcement & { published: boolean; important: boolean })[];
+  setAnnouncements: React.Dispatch<React.SetStateAction<(Announcement & { published: boolean; important: boolean })[]>>;
+  loading: boolean;
+}) {
+  const [search, setSearch] = useState('');
+  const [dateFilter, setDateFilter] = useState('');
+  const [showModal, setShowModal] = useState(false);
+  const [editId, setEditId] = useState<number | null>(null);
+  const [form, setForm] = useState<Record<string, string>>({});
+  const [categoryFilter, setCategoryFilter] = useState('全部');
+  const categories = ['全部', '重要', '紧急', '普通', '制度'];
+
+  const filtered = announcements
+    .filter(a => categoryFilter === '全部' || a.category === categoryFilter)
+    .filter(a => !search || a.title.toLowerCase().includes(search.toLowerCase()) || a.publisher?.toLowerCase().includes(search.toLowerCase()))
+    .filter(a => !dateFilter || (a.publishDate && a.publishDate.startsWith(dateFilter)));
+
+  const togglePublished = (id: number) => {
+    setAnnouncements(prev => prev.map(a => a.id === id ? { ...a, published: !a.published } : a));
+  };
+
+  const openCreate = () => { setEditId(null); setForm({}); setShowModal(true); };
+  const openEdit = (a: Announcement & { published: boolean; important: boolean }) => {
+    setEditId(a.id);
+    setForm({ title: a.title, content: a.content, category: a.category, publisher: a.publisher, publishDate: a.publishDate || '' });
+    setShowModal(true);
+  };
+
+  const handleConfirm = () => {
+    if (!form.title) return;
+    if (editId) {
+      setAnnouncements(prev => prev.map(a => a.id === editId ? { ...a, title: form.title, content: form.content || '', category: form.category || '普通', publisher: form.publisher || '', publishDate: form.publishDate || '' } : a));
+    } else {
+      const newId = Math.max(0, ...announcements.map(a => a.id)) + 1;
+      setAnnouncements(prev => [...prev, { id: newId, title: form.title, content: form.content || '', category: form.category || '普通', publisher: form.publisher || '', publishDate: form.publishDate || '', createdAt: new Date().toISOString(), published: true, important: form.category === '重要' }]);
+    }
+    setShowModal(false);
+  };
+
+  const deleteAnnouncement = (id: number) => {
+    if (window.confirm('确定删除此公告？')) setAnnouncements(prev => prev.filter(a => a.id !== id));
+  };
+
+  const announcementFields: FormField[] = [
+    { key: 'title', label: '公告标题', type: 'text', placeholder: '输入公告标题', required: true },
+    { key: 'category', label: '分类', type: 'select', options: ['重要', '紧急', '普通', '制度'] },
+    { key: 'publisher', label: '发布人', type: 'text', placeholder: '发布人姓名' },
+    { key: 'publishDate', label: '发布日期', type: 'date' },
+    { key: 'content', label: '内容', type: 'textarea', placeholder: '公告正文内容...' },
+  ];
+
+  const categoryColors: Record<string, string> = { '重要': 'var(--danger)', '紧急': 'var(--warning)', '普通': 'var(--text-muted)', '制度': 'var(--primary-color)' };
 
   return (
-    <div>
-      <div style={{ display: 'flex', gap: 14, marginBottom: 16 }}>
-        {['全部', '生日祝福', '入职周年', '晋升祝贺'].map(f => (
-          <button key={f} onClick={() => setFilter(f)} style={{
-            padding: '6px 16px', background: filter === f ? 'var(--primary-color)' : 'white',
-            color: filter === f ? 'white' : 'var(--text-secondary)', border: filter === f ? 'none' : '1px solid var(--border-color)',
-            borderRadius: 4, fontSize: 13, cursor: 'pointer'
-          }}>{f}</button>
+    <div style={{ padding: 16 }}>
+      <div style={{ display: 'flex', gap: 10, marginBottom: 14, flexWrap: 'wrap', alignItems: 'center' }}>
+        {categories.map(c => (
+          <button key={c} onClick={() => setCategoryFilter(c)} style={{
+            padding: '4px 14px', border: categoryFilter === c ? 'none' : '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, cursor: 'pointer',
+            background: categoryFilter === c ? 'var(--primary-color)' : 'white', color: categoryFilter === c ? 'white' : 'var(--text-secondary)',
+          }}>{c}</button>
         ))}
-        <input placeholder="搜索接收人" value={blessingSearch} onChange={e => setBlessingSearch(e.target.value)} style={{
-          padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 160
-        }} />
-        <button onClick={() => setShowSend(true)} style={{ marginLeft: 'auto', padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 发送祝福</button>
-      </div>
-      <div style={{ background: 'white', borderRadius: 8 }}>
-        {filteredBlessings.length === 0 ? (
-          <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配的祝福记录</div>
-        ) : (
-          filteredBlessings.map((b, i, arr) => (
-          <div key={b.id} style={{
-            padding: '16px 20px', display: 'flex', alignItems: 'center', gap: 14,
-            borderBottom: i < arr.length - 1 ? '1px solid #f5f6f7' : 'none'
-          }}>
-            <div style={{
-              width: 40, height: 40, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center',
-              background: (typeColors[b.type] || '#86909c') + '15', fontSize: 20
-            }}>
-              {b.type === 'birthday' ? '🎂' : b.type === 'anniversary' ? '🎊' : '🎖'}
-            </div>
-            <div style={{ flex: 1 }}>
-              <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 2 }}>
-                {b.name} - {b.event}
-              </div>
-              <div style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{b.msg}</div>
-            </div>
-            <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{b.date}</span>
-            <span style={{
-              padding: '2px 8px', borderRadius: 3, fontSize: 11,
-              background: (typeColors[b.type] || '#86909c') + '15',
-              color: typeColors[b.type] || '#86909c'
-            }}>{typeLabels[b.type]}</span>
-          </div>
-        )))}
-      </div>
-
-      {showSend && (
-        <div onClick={() => setShowSend(false)} style={{
-          position: "fixed", inset: 0, background: "rgba(0,0,0,0.45)", zIndex: 1000,
-          display: "flex", alignItems: "center", justifyContent: "center"
-        }}>
-          <div onClick={e => e.stopPropagation()} style={{
-            background: "white", borderRadius: 12, width: 460, padding: 28,
-            boxShadow: "0 8px 40px rgba(0,0,0,0.12)"
-          }}>
-            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>发送祝福</h3>
-            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              {[
-                { label: "接收人", type: "text", placeholder: "请选择同事" },
-                { label: "祝福类型", type: "select", options: ["生日祝福", "入职周年", "晋升祝贺"] },
-                { label: "祝福日期", type: "date" },
-                { label: "祝福语", type: "textarea", placeholder: "写下你的祝福..." },
-              ].map(f => (
-                <div key={f.label} style={{ display: "flex", alignItems: f.type === "textarea" ? "flex-start" : "center", gap: 12 }}>
-                  <span style={{ width: 80, fontSize: 13, color: "var(--text-muted)", flexShrink: 0, paddingTop: f.type === "textarea" ? 8 : 0 }}>{f.label}</span>
-                  {f.type === "select" ? (
-                    <select value={blessingForm[f.label] || ''} onChange={e => setBlessingForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: "7px 12px", border: "1px solid var(--border-color)", borderRadius: 4, fontSize: 13 }}>
-                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
-                    </select>
-                  ) : f.type === "textarea" ? (
-                    <textarea rows={3} placeholder={(f as { placeholder?: string }).placeholder} value={blessingForm[f.label] || ''} onChange={e => setBlessingForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{
-                      flex: 1, padding: "8px 12px", border: "1px solid var(--border-color)",
-                      borderRadius: 4, fontSize: 13, resize: "vertical"
-                    }} />
-                  ) : (
-                    <input type={f.type} placeholder={(f as { placeholder?: string }).placeholder} value={blessingForm[f.label] || ''} onChange={e => setBlessingForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{
-                      flex: 1, padding: "7px 12px", border: "1px solid var(--border-color)",
-                      borderRadius: 4, fontSize: 13
-                    }} />
-                  )}
-                </div>
-              ))}
-            </div>
-            <div style={{ display: "flex", gap: 10, justifyContent: "flex-end", marginTop: 20 }}>
-              <button onClick={() => { setBlessingForm({}); setShowSend(false); }} style={{
-                padding: "8px 20px", border: "1px solid var(--border-color)", borderRadius: 6,
-                background: "white", fontSize: 13, cursor: "pointer", color: "var(--text-secondary)"
-              }}>取消</button>
-              <button onClick={() => { setBlessingForm({}); setShowSend(false); }} style={{
-                padding: "8px 20px", background: "var(--primary-color)", color: "white",
-                border: "none", borderRadius: 6, fontSize: 13, cursor: "pointer"
-              }}>发送</button>
-            </div>
-          </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, border: '1px solid var(--border-color)', borderRadius: 4, padding: '0 8px', marginLeft: 'auto' }}>
+          <SvgIcon name="search" size={14} /><input placeholder="搜索公告" value={search} onChange={e => setSearch(e.target.value)} style={{ border: 'none', outline: 'none', padding: '5px 4px', fontSize: 12, width: 140 }} />
         </div>
-      )}
-    </div>
-  );
-}
-
-function MedalTab() {
-  const [showNewMedal, setShowNewMedal] = useState(false);
-  const [selectedMedal, setSelectedMedal] = useState<typeof medals[0] | null>(null);
-  const [medalForm, setMedalForm] = useState<Record<string, string>>({});
-  return (
-    <div>
-      <div style={{ display: 'flex', gap: 14, marginBottom: 16 }}>
-        <button onClick={() => setShowNewMedal(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建勋章</button>
+        <input type="date" value={dateFilter} onChange={e => setDateFilter(e.target.value)} style={{ padding: '4px 10px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12 }} />
+        <button onClick={openCreate} style={{ padding: '5px 14px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <SvgIcon name="add" size={14} color="white" />新建公告
+        </button>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
-        {medals.map(m => (
-          <div key={m.name} onClick={() => setSelectedMedal(m)} style={{
-            background: 'white', borderRadius: 8, padding: 20, display: 'flex',
-            alignItems: 'center', gap: 16, border: '1px solid var(--border-color)',
-            cursor: 'pointer', transition: 'box-shadow 0.2s'
-          }}
-          onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)'}
-          onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = 'none'}
-          >
-            <div style={{
-              width: 52, height: 52, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 28,
-              background: m.level === '金' ? '#fff7e6' : m.level === '银' ? '#f5f6f7' : '#fff7e6'
-            }}>{m.icon}</div>
-            <div style={{ flex: 1 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                <span style={{ fontSize: 15, fontWeight: 600 }}>{m.name}</span>
-                <span style={{
-                  padding: '1px 6px', borderRadius: 3, fontSize: 11,
-                  background: m.level === '金' ? '#fff7e6' : m.level === '银' ? '#f5f6f7' : '#fff7e6',
-                  color: m.level === '金' ? '#ff7d00' : m.level === '银' ? '#86909c' : '#c9cdd4'
-                }}>{m.level}</span>
-              </div>
-              <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 2 }}>{m.desc}</div>
-              <div style={{ fontSize: 12, color: 'var(--primary-color)' }}>{m.count}人获得</div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {showNewMedal && (
-        <div onClick={() => setShowNewMedal(false)} style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
-          display: 'flex', alignItems: 'center', justifyContent: 'center'
-        }}>
-          <div onClick={e => e.stopPropagation()} style={{
-            background: 'white', borderRadius: 12, width: 400, padding: 28,
-            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
-          }}>
-            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新建勋章</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {[
-                { label: '勋章名称', type: 'text', placeholder: '输入勋章名称' },
-                { label: '等级', type: 'select', options: ['金', '银', '铜'] },
-                { label: '描述', type: 'textarea', placeholder: '勋章说明' },
-              ].map(f => (
-                <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
-                  <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
-                  {f.type === 'select' ? (
-                    <select value={medalForm[f.label] || ''} onChange={e => setMedalForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }}>
-                      {(f as { options?: string[] }).options?.map(o => <option key={o}>{o}</option>)}
-                    </select>
-                  ) : f.type === 'textarea' ? (
-                    <textarea rows={2} placeholder={f.placeholder} value={medalForm[f.label] || ''} onChange={e => setMedalForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
-                  ) : (
-                    <input type="text" placeholder={f.placeholder} value={medalForm[f.label] || ''} onChange={e => setMedalForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
-                  )}
-                </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => { setMedalForm({}); setShowNewMedal(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => { setMedalForm({}); setShowNewMedal(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>创建</button>
-            </div>
-          </div>
-        </div>
-      )}
-      {selectedMedal && (
-        <div onClick={() => setSelectedMedal(null)} style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
-          display: 'flex', alignItems: 'center', justifyContent: 'center'
-        }}>
-          <div onClick={e => e.stopPropagation()} style={{
-            background: 'white', borderRadius: 12, width: 420, padding: 28,
-            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{
-                  width: 48, height: 48, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  fontSize: 26,
-                  background: selectedMedal.level === '金' ? '#fff7e6' : selectedMedal.level === '银' ? '#f5f6f7' : '#fff7e6'
-                }}>{selectedMedal.icon}</div>
-                <div>
-                  <h3 style={{ fontSize: 16, fontWeight: 600 }}>{selectedMedal.name}</h3>
-                  <span style={{
-                    padding: '1px 6px', borderRadius: 3, fontSize: 11,
-                    background: selectedMedal.level === '金' ? '#fff7e6' : selectedMedal.level === '银' ? '#f5f6f7' : '#fff7e6',
-                    color: selectedMedal.level === '金' ? '#ff7d00' : selectedMedal.level === '银' ? '#86909c' : '#c9cdd4'
-                  }}>{selectedMedal.level}勋章</span>
-                </div>
-              </div>
-              <button onClick={() => setSelectedMedal(null)} style={{
-                background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: 'var(--text-muted)', padding: 4
-              }}>×</button>
-            </div>
-            <div style={{ background: '#fafbfc', borderRadius: 8, padding: 16, marginBottom: 16 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13 }}>
-                <span style={{ color: 'var(--text-muted)' }}>描述</span>
-                <span>{selectedMedal.desc}</span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-                <span style={{ color: 'var(--text-muted)' }}>获得人数</span>
-                <span style={{ color: 'var(--primary-color)', fontWeight: 500 }}>{selectedMedal.count}人</span>
-              </div>
-            </div>
-            <button onClick={() => setSelectedMedal(null)} style={{
-              width: '100%', padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
-              border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
-            }}>关闭</button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function TagTab() {
-  const [showNewTag, setShowNewTag] = useState(false);
-  const [deletedTagIds, setDeletedTagIds] = useState<Set<number>>(new Set());
-  const [tagForm, setTagForm] = useState<Record<string, string>>({});
-  return (
-    <div>
-      <div style={{ display: 'flex', gap: 14, marginBottom: 16 }}>
-        <button onClick={() => setShowNewTag(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建标签</button>
-      </div>
-      <div style={{ background: 'white', borderRadius: 8 }}>
+      {loading ? <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>加载中...</div> : filtered.length === 0 ? <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无公告</div> : (
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-          <thead>
-            <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
-              <th style={thStyle}>标签名称</th><th style={thStyle}>颜色</th><th style={thStyle}>使用人数</th><th style={thStyle}>操作</th>
-            </tr>
-          </thead>
+          <thead><tr style={{ borderBottom: '1px solid var(--border-color)', background: 'var(--bg-disabled, #fafafa)' }}>
+            <th style={th}>标题</th><th style={th}>分类</th><th style={th}>发布人</th><th style={th}>日期</th><th style={th}>状态</th><th style={{ ...th, textAlign: 'center' }}>操作</th>
+          </tr></thead>
           <tbody>
-            {tagData.map(t => (
-              <tr key={t.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
-                <td style={tdStyle}>
-                  <span style={{ padding: '3px 10px', borderRadius: 4, fontSize: 12, background: t.color + '15', color: t.color, fontWeight: 500 }}>{t.name}</span>
+            {filtered.map((a, i) => (
+              <tr key={a.id} style={{ borderBottom: i < filtered.length - 1 ? '1px solid var(--bg-hover, #f5f5f5)' : 'none' }}>
+                <td style={{ ...td, fontWeight: a.important ? 600 : 400, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  {a.important && <span style={{ fontSize: 14 }}>🔴</span>}{a.title}
                 </td>
-                <td style={tdStyle}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <div style={{ width: 16, height: 16, borderRadius: 3, background: t.color }} />
-                    <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{t.color}</span>
-                  </div>
+                <td style={td}><span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 11, background: `${categoryColors[a.category] || 'var(--text-muted)'}15`, color: categoryColors[a.category] || 'var(--text-muted)' }}>{a.category}</span></td>
+                <td style={td}>{a.publisher}</td>
+                <td style={{ ...td, color: 'var(--text-muted)' }}>{a.publishDate?.substring(0, 10) || '-'}</td>
+                <td style={td}>
+                  <button onClick={() => togglePublished(a.id)} style={{
+                    padding: '2px 10px', borderRadius: 3, fontSize: 11, cursor: 'pointer', border: 'none',
+                    background: a.published ? 'var(--success)' : 'var(--text-muted)', color: 'white',
+                  }}>{a.published ? '已发布' : '未发布'}</button>
                 </td>
-                <td style={tdStyle}>{t.users}人</td>
-                <td style={tdStyle}>
-                  <a onClick={() => setDeletedTagIds(prev => { const next = new Set(prev); next.add(t.id); return next; })} style={{ color: deletedTagIds.has(t.id) ? '#00b42a' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 12 }}>编辑</a>
-                  <a onClick={() => setDeletedTagIds(prev => { const next = new Set(prev); if (next.has(t.id)) next.delete(t.id); else next.add(t.id); return next; })} style={{ color: deletedTagIds.has(t.id) ? '#f53f3f' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12 }}>{deletedTagIds.has(t.id) ? '已删除' : '删除'}</a>
+                <td style={{ ...td, textAlign: 'center' }}>
+                  <button onClick={() => openEdit(a)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 2 }}><SvgIcon name="edit" size={14} color="var(--primary-color)" /></button>
+                  <button onClick={() => deleteAnnouncement(a.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 2, marginLeft: 4 }}><SvgIcon name="delete" size={14} color="var(--danger)" /></button>
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-
-      {showNewTag && (
-        <div onClick={() => setShowNewTag(false)} style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
-          display: 'flex', alignItems: 'center', justifyContent: 'center'
-        }}>
-          <div onClick={e => e.stopPropagation()} style={{
-            background: 'white', borderRadius: 12, width: 400, padding: 28,
-            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
-          }}>
-            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>新建标签</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {[
-                { label: '标签名称', type: 'text', placeholder: '输入标签名称' },
-                { label: '标签颜色', type: 'text', placeholder: '例如：#3370ff' },
-                { label: '描述', type: 'textarea', placeholder: '标签说明' },
-              ].map(f => (
-                <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
-                  <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
-                  {f.type === 'textarea' ? (
-                    <textarea rows={2} placeholder={f.placeholder} value={tagForm[f.label] || ''} onChange={e => setTagForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
-                  ) : (
-                    <input type="text" placeholder={f.placeholder} value={tagForm[f.label] || ''} onChange={e => setTagForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
-                  )}
-                </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => { setTagForm({}); setShowNewTag(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => { setTagForm({}); setShowNewTag(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>创建</button>
-            </div>
-          </div>
-        </div>
       )}
+      <FormModal visible={showModal} title={editId ? '编辑公告' : '新建公告'} fields={announcementFields} form={form} setForm={setForm} onConfirm={handleConfirm} confirmText={editId ? '保存' : '创建'} onClose={() => setShowModal(false)} />
     </div>
   );
 }
 
-function RewardTab() {
-  const [showReward, setShowReward] = useState(false);
-  const [rewardSearch, setRewardSearch] = useState('');
-  const [rewardForm, setRewardForm] = useState<Record<string, string>>({});
-  const filteredRewards = rewardData.filter(r =>
-    !rewardSearch || r.from.toLowerCase().includes(rewardSearch.toLowerCase()) || r.to.toLowerCase().includes(rewardSearch.toLowerCase()) || r.reason.toLowerCase().includes(rewardSearch.toLowerCase())
-  );
+function ActivityTab({ activities, setActivities }: { activities: Activity[]; setActivities: React.Dispatch<React.SetStateAction<Activity[]>> }) {
+  const [search, setSearch] = useState('');
+  const [typeFilter, setTypeFilter] = useState('全部');
+  const [showModal, setShowModal] = useState(false);
+  const [editId, setEditId] = useState<number | null>(null);
+  const [form, setForm] = useState<Record<string, string>>({});
+
+  const filtered = activities
+    .filter(a => typeFilter === '全部' || a.type === typeFilter)
+    .filter(a => !search || a.title.toLowerCase().includes(search.toLowerCase()));
+
+  const openCreate = () => { setEditId(null); setForm({}); setShowModal(true); };
+  const openEdit = (a: Activity) => { setEditId(a.id); setForm({ title: a.title, type: a.type, date: a.date, participants: String(a.participants), status: a.status, description: a.description }); setShowModal(true); };
+
+  const handleConfirm = () => {
+    if (!form.title) return;
+    if (editId) {
+      setActivities(prev => prev.map(a => a.id === editId ? { ...a, title: form.title, type: form.type, date: form.date, participants: Number(form.participants) || 0, status: form.status, description: form.description || '' } : a));
+    } else {
+      const newId = Math.max(0, ...activities.map(a => a.id)) + 1;
+      setActivities(prev => [...prev, { id: newId, title: form.title, type: form.type || '团建', date: form.date || '', participants: Number(form.participants) || 0, status: form.status || '筹备中', description: form.description || '' }]);
+    }
+    setShowModal(false);
+  };
+
+  const deleteActivity = (id: number) => {
+    if (window.confirm('确定删除此活动？')) setActivities(prev => prev.filter(a => a.id !== id));
+  };
+
+  const activityFields: FormField[] = [
+    { key: 'title', label: '活动名称', type: 'text', placeholder: '输入活动名称', required: true },
+    { key: 'type', label: '活动类型', type: 'select', options: activityTypes },
+    { key: 'date', label: '活动日期', type: 'date' },
+    { key: 'participants', label: '参与人数', type: 'number', placeholder: '预计参与人数' },
+    { key: 'status', label: '状态', type: 'select', options: activityStatuses },
+    { key: 'description', label: '活动描述', type: 'textarea', placeholder: '活动详情...' },
+  ];
+
+  const statusColors: Record<string, string> = { '已完成': 'var(--success)', '进行中': 'var(--primary-color)', '筹备中': 'var(--warning)', '已取消': 'var(--text-muted)' };
+
   return (
-    <div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14, marginBottom: 16 }}>
-        {[
-          { label: '累计打赏金额', value: '¥1,268', color: '#3370ff' },
-          { label: '本月打赏', value: '¥268', color: '#00b42a' },
-          { label: '打赏次数', value: '45', color: '#ff7d00' },
-          { label: '参与人数', value: '38', color: '#722ed1' },
-        ].map(s => (
-          <div key={s.label} style={{ background: 'white', borderRadius: 8, padding: 16 }}>
-            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 6 }}>{s.label}</div>
-            <div style={{ fontSize: 24, fontWeight: 700, color: s.color }}>{s.value}</div>
-          </div>
+    <div style={{ padding: 16 }}>
+      <div style={{ display: 'flex', gap: 10, marginBottom: 14, flexWrap: 'wrap', alignItems: 'center' }}>
+        {['全部', ...activityTypes].map(t => (
+          <button key={t} onClick={() => setTypeFilter(t)} style={{
+            padding: '4px 14px', border: typeFilter === t ? 'none' : '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, cursor: 'pointer',
+            background: typeFilter === t ? 'var(--primary-color)' : 'white', color: typeFilter === t ? 'white' : 'var(--text-secondary)',
+          }}>{t}</button>
         ))}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, border: '1px solid var(--border-color)', borderRadius: 4, padding: '0 8px', marginLeft: 'auto' }}>
+          <SvgIcon name="search" size={14} /><input placeholder="搜索活动" value={search} onChange={e => setSearch(e.target.value)} style={{ border: 'none', outline: 'none', padding: '5px 4px', fontSize: 12, width: 140 }} />
+        </div>
+        <button onClick={openCreate} style={{ padding: '5px 14px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <SvgIcon name="add" size={14} color="white" />新建活动
+        </button>
       </div>
-
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 16, gap: 12 }}>
-        <input placeholder="搜索打赏记录" value={rewardSearch} onChange={e => setRewardSearch(e.target.value)} style={{
-          padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 200
-        }} />
-        <button onClick={() => setShowReward(true)} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 打赏同事</button>
-      </div>
-
-      <div style={{ background: 'white', borderRadius: 8 }}>
+      {filtered.length === 0 ? <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无文化活动</div> : (
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-          <thead>
-            <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
-              <th style={thStyle}>打赏人</th><th style={thStyle}>被打赏人</th><th style={thStyle}>金额</th><th style={thStyle}>原因</th><th style={thStyle}>时间</th>
-            </tr>
-          </thead>
+          <thead><tr style={{ borderBottom: '1px solid var(--border-color)', background: 'var(--bg-disabled, #fafafa)' }}>
+            <th style={th}>活动名称</th><th style={th}>类型</th><th style={th}>日期</th><th style={{ ...th, textAlign: 'right' }}>参与人数</th><th style={th}>状态</th><th style={{ ...th, textAlign: 'center' }}>操作</th>
+          </tr></thead>
           <tbody>
-            {filteredRewards.length === 0 ? (
-              <tr><td colSpan={5} style={{ padding: '40px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配记录</td></tr>
-            ) : (
-              filteredRewards.map(r => (
-                <tr key={r.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
-                  <td style={tdStyle}>{r.from}</td>
-                  <td style={{ ...tdStyle, fontWeight: 500 }}>{r.to}</td>
-                  <td style={{ ...tdStyle, color: '#ff7d00', fontWeight: 600 }}>¥{r.amount}</td>
-                  <td style={{ ...tdStyle, color: 'var(--text-secondary)', fontSize: 12 }}>{r.reason}</td>
-                  <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{r.time}</td>
-                </tr>
-              ))
-            )}
+            {filtered.map((a, i) => (
+              <tr key={a.id} style={{ borderBottom: i < filtered.length - 1 ? '1px solid var(--bg-hover, #f5f5f5)' : 'none' }}>
+                <td style={{ ...td, fontWeight: 500 }}>{a.title}</td>
+                <td style={td}><span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 11, background: 'var(--bg-hover, #f5f5f5)', color: 'var(--text-secondary)' }}>{a.type}</span></td>
+                <td style={{ ...td, color: 'var(--text-muted)' }}>{a.date}</td>
+                <td style={{ ...td, textAlign: 'right' }}>{a.participants}人</td>
+                <td style={td}><span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 11, background: `${statusColors[a.status] || 'var(--text-muted)'}15`, color: statusColors[a.status] || 'var(--text-muted)' }}>{a.status}</span></td>
+                <td style={{ ...td, textAlign: 'center' }}>
+                  <button onClick={() => openEdit(a)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 2 }}><SvgIcon name="edit" size={14} color="var(--primary-color)" /></button>
+                  <button onClick={() => deleteActivity(a.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 2, marginLeft: 4 }}><SvgIcon name="delete" size={14} color="var(--danger)" /></button>
+                </td>
+              </tr>
+            ))}
           </tbody>
         </table>
-        <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {filteredRewards.length} 条记录</div>
-      </div>
-
-      {showReward && (
-        <div onClick={() => setShowReward(false)} style={{
-          position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.45)', zIndex: 1000,
-          display: 'flex', alignItems: 'center', justifyContent: 'center'
-        }}>
-          <div onClick={e => e.stopPropagation()} style={{
-            background: 'white', borderRadius: 12, width: 440, padding: 28,
-            boxShadow: '0 8px 40px rgba(0,0,0,0.12)'
-          }}>
-            <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>打赏同事</h3>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {[
-                { label: '被打赏人', type: 'text', placeholder: '请选择同事' },
-                { label: '金额', type: 'text', placeholder: '输入打赏金额（元）' },
-                { label: '打赏原因', type: 'textarea', placeholder: '说说为什么打赏...' },
-              ].map(f => (
-                <div key={f.label} style={{ display: 'flex', alignItems: f.type === 'textarea' ? 'flex-start' : 'center', gap: 12 }}>
-                  <span style={{ width: 80, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0, paddingTop: f.type === 'textarea' ? 8 : 0 }}>{f.label}</span>
-                  {f.type === 'textarea' ? (
-                    <textarea rows={3} placeholder={f.placeholder} value={rewardForm[f.label] || ''} onChange={e => setRewardForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '8px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, resize: 'vertical' }} />
-                  ) : (
-                    <input type="text" placeholder={f.placeholder} value={rewardForm[f.label] || ''} onChange={e => setRewardForm(prev => ({ ...prev, [f.label]: e.target.value }))} style={{ flex: 1, padding: '7px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13 }} />
-                  )}
-                </div>
-              ))}
-            </div>
-            <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
-              <button onClick={() => { setRewardForm({}); setShowReward(false); }} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => { setRewardForm({}); setShowReward(false); }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认打赏</button>
-            </div>
-          </div>
-        </div>
       )}
+      <FormModal visible={showModal} title={editId ? '编辑活动' : '新建活动'} fields={activityFields} form={form} setForm={setForm} onConfirm={handleConfirm} confirmText={editId ? '保存' : '创建'} onClose={() => setShowModal(false)} />
     </div>
   );
 }
 
-const thStyle: React.CSSProperties = { padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 };
-const tdStyle: React.CSSProperties = { padding: '12px 16px', fontSize: 13 };
+function AwardTab({ awards, setAwards }: { awards: Award[]; setAwards: React.Dispatch<React.SetStateAction<Award[]>> }) {
+  const [search, setSearch] = useState('');
+  const [levelFilter, setLevelFilter] = useState('全部');
+  const [showModal, setShowModal] = useState(false);
+  const [editId, setEditId] = useState<number | null>(null);
+  const [form, setForm] = useState<Record<string, string>>({});
+
+  const filtered = awards
+    .filter(a => levelFilter === '全部' || a.level === levelFilter)
+    .filter(a => !search || a.employeeName.toLowerCase().includes(search.toLowerCase()) || a.awardType.toLowerCase().includes(search.toLowerCase()));
+
+  const openCreate = () => { setEditId(null); setForm({}); setShowModal(true); };
+  const openEdit = (a: Award) => { setEditId(a.id); setForm({ employeeName: a.employeeName, awardType: a.awardType, medalName: a.medalName, date: a.date, level: a.level }); setShowModal(true); };
+
+  const handleConfirm = () => {
+    if (!form.employeeName || !form.awardType) return;
+    if (editId) {
+      setAwards(prev => prev.map(a => a.id === editId ? { ...a, employeeName: form.employeeName, awardType: form.awardType, medalName: form.medalName || '', date: form.date, level: form.level || '铜' } : a));
+    } else {
+      const newId = Math.max(0, ...awards.map(a => a.id)) + 1;
+      setAwards(prev => [...prev, { id: newId, employeeName: form.employeeName, awardType: form.awardType, medalName: form.medalName || '', date: form.date || '', level: form.level || '铜' }]);
+    }
+    setShowModal(false);
+  };
+
+  const deleteAward = (id: number) => {
+    if (window.confirm('确定删除此获奖记录？')) setAwards(prev => prev.filter(a => a.id !== id));
+  };
+
+  const awardFields: FormField[] = [
+    { key: 'employeeName', label: '获奖人', type: 'text', placeholder: '员工姓名', required: true },
+    { key: 'awardType', label: '奖项类型', type: 'text', placeholder: '如：季度之星、创新先锋', required: true },
+    { key: 'medalName', label: '勋章名称', type: 'text', placeholder: '如：卓越贡献勋章' },
+    { key: 'level', label: '勋章等级', type: 'select', options: awardLevels },
+    { key: 'date', label: '获奖日期', type: 'date' },
+  ];
+
+  const levelColors: Record<string, string> = { '金': 'var(--warning)', '银': 'var(--text-muted)', '铜': '#c9cdd4' };
+
+  return (
+    <div style={{ padding: 16 }}>
+      <div style={{ display: 'flex', gap: 10, marginBottom: 14, flexWrap: 'wrap', alignItems: 'center' }}>
+        {['全部', ...awardLevels].map(l => (
+          <button key={l} onClick={() => setLevelFilter(l)} style={{
+            padding: '4px 14px', border: levelFilter === l ? 'none' : '1px solid var(--border-color)', borderRadius: 4, fontSize: 12, cursor: 'pointer',
+            background: levelFilter === l ? 'var(--primary-color)' : 'white', color: levelFilter === l ? 'white' : 'var(--text-secondary)',
+          }}>{l === '全部' ? l : `${l}勋章`}</button>
+        ))}
+        <div style={{ display: 'flex', alignItems: 'center', gap: 4, border: '1px solid var(--border-color)', borderRadius: 4, padding: '0 8px', marginLeft: 'auto' }}>
+          <SvgIcon name="search" size={14} /><input placeholder="搜索获奖人或奖项" value={search} onChange={e => setSearch(e.target.value)} style={{ border: 'none', outline: 'none', padding: '5px 4px', fontSize: 12, width: 160 }} />
+        </div>
+        <button onClick={openCreate} style={{ padding: '5px 14px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <SvgIcon name="add" size={14} color="white" />新增获奖
+        </button>
+      </div>
+      {filtered.length === 0 ? <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无荣誉奖项</div> : (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 12 }}>
+          {filtered.map(a => (
+            <div key={a.id} style={{ border: '1px solid var(--border-color)', borderRadius: 8, padding: 16, background: 'var(--bg-disabled, #fafafa)' }}>
+              <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+                <div style={{ width: 42, height: 42, borderRadius: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', background: a.level === '金' ? '#fff7e6' : a.level === '银' ? '#f2f3f5' : '#fdf6ec', fontSize: 20, flexShrink: 0 }}>
+                  <SvgIcon name="medal" size={22} color={levelColors[a.level] || 'var(--text-muted)'} />
+                </div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 2 }}>{a.employeeName}</div>
+                  <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: 4 }}>{a.awardType} - {a.medalName}</div>
+                  <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
+                    <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>{a.date}</span>
+                    <span style={{ padding: '1px 6px', borderRadius: 3, fontSize: 10, background: `${levelColors[a.level]}15`, color: levelColors[a.level] }}>{a.level}</span>
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 4, marginTop: 10, paddingTop: 10, borderTop: '1px solid var(--border-color)' }}>
+                <button onClick={() => openEdit(a)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, color: 'var(--primary-color)', display: 'flex', alignItems: 'center', gap: 2 }}><SvgIcon name="edit" size={12} color="var(--primary-color)" />编辑</button>
+                <button onClick={() => deleteAward(a.id)} style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 11, color: 'var(--danger)', display: 'flex', alignItems: 'center', gap: 2 }}><SvgIcon name="delete" size={12} color="var(--danger)" />删除</button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+      <FormModal visible={showModal} title={editId ? '编辑获奖' : '新增获奖'} fields={awardFields} form={form} setForm={setForm} onConfirm={handleConfirm} confirmText={editId ? '保存' : '创建'} onClose={() => setShowModal(false)} />
+    </div>
+  );
+}
+
+function ValueTab() {
+  const valueIcons: Record<string, string> = { '客户第一': 'star', '诚信正直': 'shield', '拥抱变化': 'lightning', '团队合作': 'team' };
+  const valueColors: Record<string, string> = { '客户第一': 'var(--warning)', '诚信正直': 'var(--primary-color)', '拥抱变化': 'var(--success)', '团队合作': '#722ed1' };
+
+  return (
+    <div style={{ padding: 16 }}>
+      <div style={{ marginBottom: 12, fontSize: 13, color: 'var(--text-secondary)' }}>
+        我们的核心价值观是公司文化的基石，指引每一位员工的行为与决策。
+      </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 14 }}>
+        {companyValues.map(v => {
+          const color = valueColors[v.title] || 'var(--primary-color)';
+          const icon = valueIcons[v.title] || 'star';
+          return (
+            <div key={v.id} style={{ border: '1px solid var(--border-color)', borderRadius: 10, padding: 22, background: 'white', display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+              <div style={{ width: 52, height: 52, borderRadius: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', background: `${color}12`, flexShrink: 0 }}>
+                <SvgIcon name={icon} size={26} color={color} />
+              </div>
+              <div>
+                <h4 style={{ margin: '0 0 8px 0', fontSize: 15, fontWeight: 600, color: 'var(--text-primary)' }}>{v.title}</h4>
+                <p style={{ margin: 0, fontSize: 13, color: 'var(--text-secondary)', lineHeight: 1.6 }}>{v.description}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

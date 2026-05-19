@@ -1,0 +1,1220 @@
+- generic [ref=e3]:
+  - button "展开菜单" [ref=e4] [cursor=pointer]:
+    - img [ref=e5]
+  - img [ref=e9] [cursor=pointer]
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - img [ref=e15]:
+          - generic [ref=e17]: i
+        - generic [ref=e18]: iTalent
+      - button "全部菜单" [ref=e19] [cursor=pointer]:
+        - text: 全部菜单
+        - img [ref=e20]
+    - navigation "主导航菜单" [ref=e22]:
+      - region "员工自助" [ref=e23]:
+        - generic [ref=e24] [cursor=pointer]:
+          - img [ref=e26]
+          - img [ref=e28]
+        - generic [ref=e30]:
+          - generic [ref=e33] [cursor=pointer]: 动态
+          - generic [ref=e36] [cursor=pointer]: 日程
+          - generic [ref=e39] [cursor=pointer]: 我的工资
+          - generic [ref=e41] [cursor=pointer]:
+            - generic [ref=e42]: 我的审批
+            - img [ref=e43]
+          - generic [ref=e47] [cursor=pointer]: 我的档案
+          - generic [ref=e49] [cursor=pointer]:
+            - generic [ref=e50]: 我的假勤
+            - generic [ref=e792]: "19"
+            - img [ref=e51]
+          - generic [ref=e54] [cursor=pointer]:
+            - generic [ref=e55]: 自助申请
+            - img [ref=e56]
+          - generic [ref=e59] [cursor=pointer]:
+            - generic [ref=e60]: 我的招聘
+            - img [ref=e61]
+          - generic [ref=e65] [cursor=pointer]: 我的签署
+          - generic [ref=e67] [cursor=pointer]:
+            - generic [ref=e68]: 常用功能
+            - img [ref=e69]
+          - generic [ref=e73] [cursor=pointer]: 我的融入计划
+          - generic [ref=e75] [cursor=pointer]:
+            - generic [ref=e76]: 报表
+            - img [ref=e77]
+      - region "组织员工" [ref=e79]:
+        - generic [ref=e80] [cursor=pointer]:
+          - img [ref=e82]
+          - img [ref=e84]
+        - generic [ref=e86]:
+          - generic [ref=e89] [cursor=pointer]: 人员信息
+          - generic [ref=e92] [cursor=pointer]: 录用入职
+          - generic [ref=e95] [cursor=pointer]: 任职管理
+          - generic [ref=e98] [cursor=pointer]: 合同协议
+          - generic [ref=e101] [cursor=pointer]: 人员子集
+          - generic [ref=e104] [cursor=pointer]: 组织管理
+          - generic [ref=e107] [cursor=pointer]: 组织架构图
+          - generic [ref=e110] [cursor=pointer]: 职务体系
+          - generic [ref=e113] [cursor=pointer]: 编制管理
+          - generic [ref=e116] [cursor=pointer]: 职责转交
+          - generic [ref=e119] [cursor=pointer]: 数据分析
+          - generic [ref=e122] [cursor=pointer]: 设置
+      - region "干部管理2.0" [ref=e123]:
+        - generic [ref=e124] [cursor=pointer]:
+          - img [ref=e126]
+          - img [ref=e128]
+        - generic [ref=e133] [cursor=pointer]: 干部档案
+      - region "薪酬社保" [ref=e134]:
+        - generic [ref=e135] [cursor=pointer]:
+          - img [ref=e137]
+          - img [ref=e139]
+        - generic [ref=e141]:
+          - generic [ref=e144] [cursor=pointer]: 薪资档案
+          - generic [ref=e147] [cursor=pointer]: 薪酬核算
+          - generic [ref=e150] [cursor=pointer]: 核算相关数据
+          - generic [ref=e153] [cursor=pointer]: 社保管理
+          - generic [ref=e156] [cursor=pointer]: 薪酬支付
+          - generic [ref=e159] [cursor=pointer]: 薪酬激励
+          - generic [ref=e162] [cursor=pointer]: 数据分析
+          - generic [ref=e165] [cursor=pointer]: 设置
+      - region "预算成本" [ref=e166]:
+        - generic [ref=e167] [cursor=pointer]:
+          - img [ref=e169]
+          - img [ref=e171]
+        - generic [ref=e173]:
+          - generic [ref=e176] [cursor=pointer]: 预算管理
+          - generic [ref=e179] [cursor=pointer]: 统计分析
+          - generic [ref=e182] [cursor=pointer]: 设置
+      - region "假勤管理" [ref=e183]:
+        - generic [ref=e184] [cursor=pointer]:
+          - img [ref=e186]
+          - img [ref=e188]
+        - generic [ref=e190]:
+          - generic [ref=e193] [cursor=pointer]: 考勤综合查询
+          - generic [ref=e196] [cursor=pointer]: 考勤档案
+          - generic [ref=e199] [cursor=pointer]: 员工
+          - generic [ref=e202] [cursor=pointer]: 排班管理
+          - generic [ref=e205] [cursor=pointer]: 考勤管理
+          - generic [ref=e208] [cursor=pointer]: 考勤申请
+          - generic [ref=e211] [cursor=pointer]: 假期管理
+          - generic [ref=e214] [cursor=pointer]: 数据分析
+          - generic [ref=e217] [cursor=pointer]: 打卡数据
+          - generic [ref=e220] [cursor=pointer]: 设置
+      - region "知识库" [ref=e221]:
+        - generic [ref=e222] [cursor=pointer]:
+          - img [ref=e224]
+          - img [ref=e226]
+        - generic [ref=e228]:
+          - generic [ref=e231] [cursor=pointer]: 知识库管理
+          - generic [ref=e234] [cursor=pointer]: 词库管理
+      - region "招聘管理系统" [ref=e235]:
+        - generic [ref=e236] [cursor=pointer]:
+          - img [ref=e238]
+          - img [ref=e240]
+        - generic [ref=e242]:
+          - generic [ref=e245] [cursor=pointer]: 首页
+          - generic [ref=e248] [cursor=pointer]: 仪表盘
+          - generic [ref=e251] [cursor=pointer]: 招聘需求
+          - generic [ref=e254] [cursor=pointer]: 职位
+          - generic [ref=e257] [cursor=pointer]: 项目
+          - generic [ref=e260] [cursor=pointer]: 应聘者
+          - generic [ref=e263] [cursor=pointer]: 面试
+          - generic [ref=e266] [cursor=pointer]: 预约面试
+          - generic [ref=e269] [cursor=pointer]: 猎头推荐
+          - generic [ref=e272] [cursor=pointer]: RPO推荐
+          - generic [ref=e275] [cursor=pointer]: 人才库
+          - generic [ref=e278] [cursor=pointer]: 数据分析
+          - generic [ref=e281] [cursor=pointer]: 报表
+          - generic [ref=e284] [cursor=pointer]: 设置
+          - generic [ref=e287] [cursor=pointer]: 导出PRO信息
+          - generic [ref=e290] [cursor=pointer]: 导出猎头推荐信息
+      - region "校招管理系统" [ref=e291]:
+        - generic [ref=e292] [cursor=pointer]:
+          - img [ref=e294]
+          - img [ref=e296]
+        - generic [ref=e298]:
+          - generic [ref=e301] [cursor=pointer]: 首页
+          - generic [ref=e304] [cursor=pointer]: 数据看板
+          - generic [ref=e307] [cursor=pointer]: 职位
+          - generic [ref=e310] [cursor=pointer]: 应聘者管理
+          - generic [ref=e313] [cursor=pointer]: 面试管理
+          - generic [ref=e316] [cursor=pointer]: 设置
+      - region "面试运营系统" [ref=e317]:
+        - generic [ref=e318] [cursor=pointer]:
+          - img [ref=e320]
+          - img [ref=e322]
+        - generic [ref=e324]:
+          - generic [ref=e327] [cursor=pointer]: 面试标准
+          - generic [ref=e330] [cursor=pointer]: 面试官赋能
+      - region "审批中心" [ref=e331]:
+        - generic [ref=e332] [cursor=pointer]:
+          - img [ref=e334]
+          - img [ref=e336]
+        - generic [ref=e341] [cursor=pointer]: 流程监控
+      - region "审批中心" [ref=e342]:
+        - generic [ref=e343] [cursor=pointer]:
+          - img [ref=e345]
+          - img [ref=e347]
+        - generic [ref=e349]:
+          - generic [ref=e352] [cursor=pointer]: 流程管理
+          - generic [ref=e355] [cursor=pointer]: 管理员委托
+      - region "文化激励" [ref=e356]:
+        - generic [ref=e357] [cursor=pointer]:
+          - img [ref=e359]
+          - img [ref=e361]
+        - generic [ref=e363]:
+          - generic [ref=e366] [cursor=pointer]: 祝福管理
+          - generic [ref=e369] [cursor=pointer]: 企业勋章管理
+          - generic [ref=e372] [cursor=pointer]: 企业标签管理
+          - generic [ref=e375] [cursor=pointer]: 打赏管理
+      - region "动态管理" [ref=e376]:
+        - generic [ref=e377] [cursor=pointer]:
+          - img [ref=e379]
+          - img [ref=e381]
+        - generic [ref=e383]:
+          - generic [ref=e386] [cursor=pointer]: 频道管理
+          - generic [ref=e389] [cursor=pointer]: 内容管理
+          - generic [ref=e392] [cursor=pointer]: 动态设置
+      - region "服务中心" [ref=e393]:
+        - generic [ref=e394] [cursor=pointer]:
+          - img [ref=e396]
+          - img [ref=e398]
+        - generic [ref=e400]:
+          - generic [ref=e403] [cursor=pointer]: 开具证明
+          - generic [ref=e406] [cursor=pointer]: 设置
+      - region "推荐运营中心" [ref=e407]:
+        - generic [ref=e408] [cursor=pointer]:
+          - img [ref=e410]
+          - img [ref=e412]
+        - generic [ref=e414]:
+          - generic [ref=e417] [cursor=pointer]: 工作台
+          - generic [ref=e420] [cursor=pointer]: 奖金管理
+          - generic [ref=e423] [cursor=pointer]: 积分管理
+          - generic [ref=e426] [cursor=pointer]: 推荐记录
+          - generic [ref=e429] [cursor=pointer]: 设置
+      - region "校园大使管理" [ref=e430]:
+        - generic [ref=e431] [cursor=pointer]:
+          - img [ref=e433]
+          - img [ref=e435]
+        - generic [ref=e437]:
+          - generic [ref=e440] [cursor=pointer]: 校园大使工作台
+          - generic [ref=e443] [cursor=pointer]: 人员管理
+          - generic [ref=e446] [cursor=pointer]: 推荐管理
+          - generic [ref=e449] [cursor=pointer]: 奖金管理
+          - generic [ref=e452] [cursor=pointer]: 积分管理
+          - generic [ref=e455] [cursor=pointer]: 奖励规则管理
+          - generic [ref=e458] [cursor=pointer]: 设置
+      - region "外部推荐管理" [ref=e459]:
+        - generic [ref=e460] [cursor=pointer]:
+          - img [ref=e462]
+          - img [ref=e464]
+        - generic [ref=e466]:
+          - generic [ref=e469] [cursor=pointer]: 人员管理
+          - generic [ref=e472] [cursor=pointer]: 推荐管理
+          - generic [ref=e475] [cursor=pointer]: 奖金管理
+          - generic [ref=e478] [cursor=pointer]: 积分管理
+          - generic [ref=e481] [cursor=pointer]: 奖励规则
+          - generic [ref=e484] [cursor=pointer]: 设置
+      - region "学习管理" [ref=e485]:
+        - generic [ref=e486] [cursor=pointer]:
+          - img [ref=e488]
+          - img [ref=e490]
+        - generic [ref=e492]:
+          - generic [ref=e495] [cursor=pointer]: 工作台
+          - generic [ref=e498] [cursor=pointer]: 资源管理
+          - generic [ref=e501] [cursor=pointer]: 培训计划
+          - generic [ref=e504] [cursor=pointer]: 培训实施
+          - generic [ref=e507] [cursor=pointer]: 考试管理
+          - generic [ref=e510] [cursor=pointer]: 师资管理
+          - generic [ref=e513] [cursor=pointer]: 数据报表
+          - generic [ref=e516] [cursor=pointer]: 数据看板
+          - generic [ref=e519] [cursor=pointer]: 运营中心
+          - generic [ref=e522] [cursor=pointer]: 设置
+      - region "AI陪练" [ref=e523]:
+        - generic [ref=e524] [cursor=pointer]:
+          - img [ref=e526]
+          - img [ref=e528]
+        - generic [ref=e533] [cursor=pointer]: 设置
+      - region "Mr. Sen管理" [ref=e534]:
+        - generic [ref=e535] [cursor=pointer]:
+          - img [ref=e537]
+          - img [ref=e539]
+        - generic [ref=e544] [cursor=pointer]: 设置
+      - region "员工调查" [ref=e545]:
+        - generic [ref=e546] [cursor=pointer]:
+          - img [ref=e548]
+          - img [ref=e550]
+        - generic [ref=e555] [cursor=pointer]: 设置
+      - region "北森问卷" [ref=e556]:
+        - generic [ref=e557] [cursor=pointer]:
+          - img [ref=e559]
+          - img [ref=e561]
+        - generic [ref=e566] [cursor=pointer]: 问卷管理
+      - region "问卷调查" [ref=e567]:
+        - generic [ref=e568] [cursor=pointer]:
+          - img [ref=e570]
+          - img [ref=e572]
+        - generic [ref=e574]:
+          - generic [ref=e577] [cursor=pointer]: 问卷
+          - generic [ref=e580] [cursor=pointer]: 问卷模板
+          - generic [ref=e583] [cursor=pointer]: 问卷分类
+      - region "Ocean" [ref=e584]:
+        - generic [ref=e585] [cursor=pointer]:
+          - img [ref=e587]
+          - img [ref=e589]
+        - generic [ref=e591]:
+          - generic [ref=e594] [cursor=pointer]: 我的主题
+          - generic [ref=e597] [cursor=pointer]: 系统主题
+          - generic [ref=e600] [cursor=pointer]: 我的设置
+      - region "开放应用连接" [ref=e601]:
+        - generic [ref=e602] [cursor=pointer]:
+          - img [ref=e604]
+          - img [ref=e606]
+        - generic [ref=e608]:
+          - generic [ref=e611] [cursor=pointer]: 人员关系映射表
+          - generic [ref=e614] [cursor=pointer]: 开放应用帐号
+          - generic [ref=e617] [cursor=pointer]: 操作日志
+      - region "开放应用链接" [ref=e618]:
+        - generic [ref=e619] [cursor=pointer]:
+          - img [ref=e621]
+          - img [ref=e623]
+        - generic [ref=e625]:
+          - generic [ref=e628] [cursor=pointer]: 接口域名映射
+          - generic [ref=e631] [cursor=pointer]: 接口管理
+      - region "北森iTalent" [ref=e632]:
+        - generic [ref=e633] [cursor=pointer]:
+          - img [ref=e635]
+          - img [ref=e637]
+        - generic [ref=e642] [cursor=pointer]: 应用设置
+      - region "操作日志" [ref=e643]:
+        - generic [ref=e644] [cursor=pointer]:
+          - img [ref=e646]
+          - img [ref=e648]
+        - generic [ref=e650]:
+          - generic [ref=e653] [cursor=pointer]: 数据变更日志
+          - generic [ref=e656] [cursor=pointer]: 签到日志
+      - region "数据归档" [ref=e657]:
+        - generic [ref=e658] [cursor=pointer]:
+          - img [ref=e660]
+          - img [ref=e662]
+        - generic [ref=e667] [cursor=pointer]: 归档查询
+      - region "企业设置" [ref=e668]:
+        - generic [ref=e669] [cursor=pointer]:
+          - img [ref=e671]
+          - img [ref=e673]
+        - generic [ref=e675]:
+          - generic [ref=e678] [cursor=pointer]: 管理后台首页
+          - generic [ref=e681] [cursor=pointer]: 用户管理
+          - generic [ref=e684] [cursor=pointer]: 权限管理
+          - generic [ref=e687] [cursor=pointer]: 组织架构
+          - generic [ref=e690] [cursor=pointer]: 数据导入
+          - generic [ref=e693] [cursor=pointer]: 企业安全
+          - generic [ref=e696] [cursor=pointer]: 日志审计
+          - generic [ref=e699] [cursor=pointer]: 许可管理
+          - generic [ref=e702] [cursor=pointer]: 流程矩阵（新）
+          - generic [ref=e705] [cursor=pointer]: 流程矩阵
+          - generic [ref=e708] [cursor=pointer]: 语言与时区
+          - generic [ref=e711] [cursor=pointer]: 设置
+  - generic [ref=e712]:
+    - generic [ref=e713]:
+      - generic [ref=e715]:
+        - generic [ref=e716]:
+          - img [ref=e717]:
+            - generic [ref=e719]: i
+          - text: iTalent
+        - button "全部菜单" [ref=e721] [cursor=pointer]:
+          - text: 全部菜单
+          - img [ref=e722]
+      - generic [ref=e724]:
+        - generic [ref=e725]:
+          - img [ref=e726]
+          - textbox "搜索菜单/同事" [ref=e728]
+          - generic [ref=e729] [cursor=pointer]: 搜索应聘者
+        - generic [ref=e730]:
+          - button "通知" [ref=e731] [cursor=pointer]:
+            - img [ref=e732]
+            - generic [ref=e793]: "2"
+          - img "消息" [ref=e734] [cursor=pointer]
+          - img "帮助" [ref=e736] [cursor=pointer]
+          - img "应用菜单" [ref=e738] [cursor=pointer]
+          - img "任务" [ref=e740] [cursor=pointer]
+        - generic [ref=e742] [cursor=pointer]:
+          - generic [ref=e743]: A
+          - generic [ref=e744]: admin
+          - img [ref=e745]
+    - generic [ref=e747]:
+      - tablist [ref=e748]:
+        - tab "导航台" [ref=e749] [cursor=pointer]
+        - tab "假期管理" [ref=e750] [cursor=pointer]
+      - generic [ref=e751]:
+        - generic [ref=e752]: 假勤管理
+        - generic [ref=e753]: /
+        - generic [ref=e754]: 假期管理
+      - generic [ref=e756]:
+        - generic [ref=e757]:
+          - generic [ref=e758]: 假期管理
+          - button "+ 新增请假" [ref=e759] [cursor=pointer]
+        - generic [ref=e760]:
+          - generic [ref=e761]: 状态：
+          - combobox [ref=e762] [cursor=pointer]:
+            - option "全部" [selected]
+            - option "待审批"
+            - option "已通过"
+            - option "已拒绝"
+          - generic [ref=e763]: 类型：
+          - combobox [ref=e764] [cursor=pointer]:
+            - option "全部" [selected]
+            - option "年假"
+            - option "事假"
+            - option "病假"
+            - option "婚假"
+            - option "产假"
+            - option "陪产假"
+            - option "丧假"
+            - option "调休"
+        - table [ref=e767]:
+          - rowgroup [ref=e768]:
+            - row "姓名 花名 类型 开始日期 结束日期 天数 原因 状态 操作" [ref=e769]:
+              - columnheader "姓名" [ref=e770]
+              - columnheader "花名" [ref=e771]
+              - columnheader "类型" [ref=e772]
+              - columnheader "开始日期" [ref=e773]
+              - columnheader "结束日期" [ref=e774]
+              - columnheader "天数" [ref=e775]
+              - columnheader "原因" [ref=e776]
+              - columnheader "状态" [ref=e777]
+              - columnheader "操作" [ref=e778]
+          - rowgroup [ref=e779]:
+            - row "王建国 - 年假 2026-05-15 2026-05-17 3 家庭旅行 approved 查看 编辑 删除" [ref=e794]:
+              - cell "王建国" [ref=e795] [cursor=pointer]
+              - cell "-" [ref=e796]
+              - cell "年假" [ref=e797]
+              - cell "2026-05-15" [ref=e798]
+              - cell "2026-05-17" [ref=e799]
+              - cell "3" [ref=e800]
+              - cell "家庭旅行" [ref=e801]
+              - cell "approved" [ref=e802]
+              - cell "查看 编辑 删除" [ref=e803]:
+                - button "查看" [ref=e804] [cursor=pointer]
+                - button "编辑" [ref=e805] [cursor=pointer]
+                - button "删除" [ref=e806] [cursor=pointer]
+            - row "张小红 - 事假 2026-05-12 2026-05-12 1 个人事务 已通过 查看 编辑 删除" [ref=e807]:
+              - cell "张小红" [ref=e808] [cursor=pointer]
+              - cell "-" [ref=e809]
+              - cell "事假" [ref=e810]
+              - cell "2026-05-12" [ref=e811]
+              - cell "2026-05-12" [ref=e812]
+              - cell "1" [ref=e813]
+              - cell "个人事务" [ref=e814]
+              - cell "已通过" [ref=e815]
+              - cell "查看 编辑 删除" [ref=e816]:
+                - button "查看" [ref=e817] [cursor=pointer]
+                - button "编辑" [ref=e818] [cursor=pointer]
+                - button "删除" [ref=e819] [cursor=pointer]
+            - row "陈伟 - 病假 2026-05-08 2026-05-09 2 感冒发烧 已通过 查看 编辑 删除" [ref=e820]:
+              - cell "陈伟" [ref=e821] [cursor=pointer]
+              - cell "-" [ref=e822]
+              - cell "病假" [ref=e823]
+              - cell "2026-05-08" [ref=e824]
+              - cell "2026-05-09" [ref=e825]
+              - cell "2" [ref=e826]
+              - cell "感冒发烧" [ref=e827]
+              - cell "已通过" [ref=e828]
+              - cell "查看 编辑 删除" [ref=e829]:
+                - button "查看" [ref=e830] [cursor=pointer]
+                - button "编辑" [ref=e831] [cursor=pointer]
+                - button "删除" [ref=e832] [cursor=pointer]
+            - row "刘芳 - 年假 2026-06-01 2026-06-05 5 出国旅游 待审批 查看 通过 拒绝 编辑 删除" [ref=e833]:
+              - cell "刘芳" [ref=e834] [cursor=pointer]
+              - cell "-" [ref=e835]
+              - cell "年假" [ref=e836]
+              - cell "2026-06-01" [ref=e837]
+              - cell "2026-06-05" [ref=e838]
+              - cell "5" [ref=e839]
+              - cell "出国旅游" [ref=e840]
+              - cell "待审批" [ref=e841]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e842]:
+                - button "查看" [ref=e843] [cursor=pointer]
+                - button "通过" [ref=e844] [cursor=pointer]
+                - button "拒绝" [ref=e845] [cursor=pointer]
+                - button "编辑" [ref=e846] [cursor=pointer]
+                - button "删除" [ref=e847] [cursor=pointer]
+            - row "孙丽 - 年假 2026-05-20 2026-05-20 1 加班调休 已通过 查看 编辑 删除" [ref=e848]:
+              - cell "孙丽" [ref=e849] [cursor=pointer]
+              - cell "-" [ref=e850]
+              - cell "年假" [ref=e851]
+              - cell "2026-05-20" [ref=e852]
+              - cell "2026-05-20" [ref=e853]
+              - cell "1" [ref=e854]
+              - cell "加班调休" [ref=e855]
+              - cell "已通过" [ref=e856]
+              - cell "查看 编辑 删除" [ref=e857]:
+                - button "查看" [ref=e858] [cursor=pointer]
+                - button "编辑" [ref=e859] [cursor=pointer]
+                - button "删除" [ref=e860] [cursor=pointer]
+            - row "郑浩 - 婚假 2026-06-15 2026-06-25 10 结婚 待审批 查看 通过 拒绝 编辑 删除" [ref=e861]:
+              - cell "郑浩" [ref=e862] [cursor=pointer]
+              - cell "-" [ref=e863]
+              - cell "婚假" [ref=e864]
+              - cell "2026-06-15" [ref=e865]
+              - cell "2026-06-25" [ref=e866]
+              - cell "10" [ref=e867]
+              - cell "结婚" [ref=e868]
+              - cell "待审批" [ref=e869]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e870]:
+                - button "查看" [ref=e871] [cursor=pointer]
+                - button "通过" [ref=e872] [cursor=pointer]
+                - button "拒绝" [ref=e873] [cursor=pointer]
+                - button "编辑" [ref=e874] [cursor=pointer]
+                - button "删除" [ref=e875] [cursor=pointer]
+            - row "李明 - 年假 2026-04-20 2026-04-22 3 回家探亲 已通过 查看 编辑 删除" [ref=e876]:
+              - cell "李明" [ref=e877] [cursor=pointer]
+              - cell "-" [ref=e878]
+              - cell "年假" [ref=e879]
+              - cell "2026-04-20" [ref=e880]
+              - cell "2026-04-22" [ref=e881]
+              - cell "3" [ref=e882]
+              - cell "回家探亲" [ref=e883]
+              - cell "已通过" [ref=e884]
+              - cell "查看 编辑 删除" [ref=e885]:
+                - button "查看" [ref=e886] [cursor=pointer]
+                - button "编辑" [ref=e887] [cursor=pointer]
+                - button "删除" [ref=e888] [cursor=pointer]
+            - row "赵强 - 事假 2026-05-10 2026-05-10 0.5 上午有事 已拒绝 查看 编辑 删除" [ref=e889]:
+              - cell "赵强" [ref=e890] [cursor=pointer]
+              - cell "-" [ref=e891]
+              - cell "事假" [ref=e892]
+              - cell "2026-05-10" [ref=e893]
+              - cell "2026-05-10" [ref=e894]
+              - cell "0.5" [ref=e895]
+              - cell "上午有事" [ref=e896]
+              - cell "已拒绝" [ref=e897]
+              - cell "查看 编辑 删除" [ref=e898]:
+                - button "查看" [ref=e899] [cursor=pointer]
+                - button "编辑" [ref=e900] [cursor=pointer]
+                - button "删除" [ref=e901] [cursor=pointer]
+            - row "周涛 - 病假 2026-05-01 2026-05-03 3 住院治疗 已通过 查看 编辑 删除" [ref=e902]:
+              - cell "周涛" [ref=e903] [cursor=pointer]
+              - cell "-" [ref=e904]
+              - cell "病假" [ref=e905]
+              - cell "2026-05-01" [ref=e906]
+              - cell "2026-05-03" [ref=e907]
+              - cell "3" [ref=e908]
+              - cell "住院治疗" [ref=e909]
+              - cell "已通过" [ref=e910]
+              - cell "查看 编辑 删除" [ref=e911]:
+                - button "查看" [ref=e912] [cursor=pointer]
+                - button "编辑" [ref=e913] [cursor=pointer]
+                - button "删除" [ref=e914] [cursor=pointer]
+            - row "吴婷 - 产假 2026-07-01 2026-07-15 15 产假休息 待审批 查看 通过 拒绝 编辑 删除" [ref=e915]:
+              - cell "吴婷" [ref=e916] [cursor=pointer]
+              - cell "-" [ref=e917]
+              - cell "产假" [ref=e918]
+              - cell "2026-07-01" [ref=e919]
+              - cell "2026-07-15" [ref=e920]
+              - cell "15" [ref=e921]
+              - cell "产假休息" [ref=e922]
+              - cell "待审批" [ref=e923]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e924]:
+                - button "查看" [ref=e925] [cursor=pointer]
+                - button "通过" [ref=e926] [cursor=pointer]
+                - button "拒绝" [ref=e927] [cursor=pointer]
+                - button "编辑" [ref=e928] [cursor=pointer]
+                - button "删除" [ref=e929] [cursor=pointer]
+            - row "马超 - 年假 2026-05-10 2026-05-12 3 回老家 已通过 查看 编辑 删除" [ref=e930]:
+              - cell "马超" [ref=e931] [cursor=pointer]
+              - cell "-" [ref=e932]
+              - cell "年假" [ref=e933]
+              - cell "2026-05-10" [ref=e934]
+              - cell "2026-05-12" [ref=e935]
+              - cell "3" [ref=e936]
+              - cell "回老家" [ref=e937]
+              - cell "已通过" [ref=e938]
+              - cell "查看 编辑 删除" [ref=e939]:
+                - button "查看" [ref=e940] [cursor=pointer]
+                - button "编辑" [ref=e941] [cursor=pointer]
+                - button "删除" [ref=e942] [cursor=pointer]
+            - row "蒋雪梅 - 病假 2026-05-05 2026-05-05 1 牙科就诊 已通过 查看 编辑 删除" [ref=e943]:
+              - cell "蒋雪梅" [ref=e944] [cursor=pointer]
+              - cell "-" [ref=e945]
+              - cell "病假" [ref=e946]
+              - cell "2026-05-05" [ref=e947]
+              - cell "2026-05-05" [ref=e948]
+              - cell "1" [ref=e949]
+              - cell "牙科就诊" [ref=e950]
+              - cell "已通过" [ref=e951]
+              - cell "查看 编辑 删除" [ref=e952]:
+                - button "查看" [ref=e953] [cursor=pointer]
+                - button "编辑" [ref=e954] [cursor=pointer]
+                - button "删除" [ref=e955] [cursor=pointer]
+            - row "徐鹏 - 事假 2026-05-08 2026-05-08 1 孩子家长会 已通过 查看 编辑 删除" [ref=e956]:
+              - cell "徐鹏" [ref=e957] [cursor=pointer]
+              - cell "-" [ref=e958]
+              - cell "事假" [ref=e959]
+              - cell "2026-05-08" [ref=e960]
+              - cell "2026-05-08" [ref=e961]
+              - cell "1" [ref=e962]
+              - cell "孩子家长会" [ref=e963]
+              - cell "已通过" [ref=e964]
+              - cell "查看 编辑 删除" [ref=e965]:
+                - button "查看" [ref=e966] [cursor=pointer]
+                - button "编辑" [ref=e967] [cursor=pointer]
+                - button "删除" [ref=e968] [cursor=pointer]
+            - row "罗伟 - 年假 2026-06-03 2026-06-07 5 云南旅游 待审批 查看 通过 拒绝 编辑 删除" [ref=e969]:
+              - cell "罗伟" [ref=e970] [cursor=pointer]
+              - cell "-" [ref=e971]
+              - cell "年假" [ref=e972]
+              - cell "2026-06-03" [ref=e973]
+              - cell "2026-06-07" [ref=e974]
+              - cell "5" [ref=e975]
+              - cell "云南旅游" [ref=e976]
+              - cell "待审批" [ref=e977]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e978]:
+                - button "查看" [ref=e979] [cursor=pointer]
+                - button "通过" [ref=e980] [cursor=pointer]
+                - button "拒绝" [ref=e981] [cursor=pointer]
+                - button "编辑" [ref=e982] [cursor=pointer]
+                - button "删除" [ref=e983] [cursor=pointer]
+            - row "杜欣 - 婚假 2026-08-01 2026-08-10 10 新婚蜜月 待审批 查看 通过 拒绝 编辑 删除" [ref=e984]:
+              - cell "杜欣" [ref=e985] [cursor=pointer]
+              - cell "-" [ref=e986]
+              - cell "婚假" [ref=e987]
+              - cell "2026-08-01" [ref=e988]
+              - cell "2026-08-10" [ref=e989]
+              - cell "10" [ref=e990]
+              - cell "新婚蜜月" [ref=e991]
+              - cell "待审批" [ref=e992]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e993]:
+                - button "查看" [ref=e994] [cursor=pointer]
+                - button "通过" [ref=e995] [cursor=pointer]
+                - button "拒绝" [ref=e996] [cursor=pointer]
+                - button "编辑" [ref=e997] [cursor=pointer]
+                - button "删除" [ref=e998] [cursor=pointer]
+            - row "林建 - 事假 2026-05-15 2026-05-15 0.5 下午搬家 已通过 查看 编辑 删除" [ref=e999]:
+              - cell "林建" [ref=e1000] [cursor=pointer]
+              - cell "-" [ref=e1001]
+              - cell "事假" [ref=e1002]
+              - cell "2026-05-15" [ref=e1003]
+              - cell "2026-05-15" [ref=e1004]
+              - cell "0.5" [ref=e1005]
+              - cell "下午搬家" [ref=e1006]
+              - cell "已通过" [ref=e1007]
+              - cell "查看 编辑 删除" [ref=e1008]:
+                - button "查看" [ref=e1009] [cursor=pointer]
+                - button "编辑" [ref=e1010] [cursor=pointer]
+                - button "删除" [ref=e1011] [cursor=pointer]
+            - row "贺春梅 - 病假 2026-04-20 2026-04-22 3 手术休养 已通过 查看 编辑 删除" [ref=e1012]:
+              - cell "贺春梅" [ref=e1013] [cursor=pointer]
+              - cell "-" [ref=e1014]
+              - cell "病假" [ref=e1015]
+              - cell "2026-04-20" [ref=e1016]
+              - cell "2026-04-22" [ref=e1017]
+              - cell "3" [ref=e1018]
+              - cell "手术休养" [ref=e1019]
+              - cell "已通过" [ref=e1020]
+              - cell "查看 编辑 删除" [ref=e1021]:
+                - button "查看" [ref=e1022] [cursor=pointer]
+                - button "编辑" [ref=e1023] [cursor=pointer]
+                - button "删除" [ref=e1024] [cursor=pointer]
+            - row "秦伟 - 年假 2026-06-10 2026-06-12 3 家庭出游 已通过 查看 编辑 删除" [ref=e1025]:
+              - cell "秦伟" [ref=e1026] [cursor=pointer]
+              - cell "-" [ref=e1027]
+              - cell "年假" [ref=e1028]
+              - cell "2026-06-10" [ref=e1029]
+              - cell "2026-06-12" [ref=e1030]
+              - cell "3" [ref=e1031]
+              - cell "家庭出游" [ref=e1032]
+              - cell "已通过" [ref=e1033]
+              - cell "查看 编辑 删除" [ref=e1034]:
+                - button "查看" [ref=e1035] [cursor=pointer]
+                - button "编辑" [ref=e1036] [cursor=pointer]
+                - button "删除" [ref=e1037] [cursor=pointer]
+            - row "尹飞 - 事假 2026-05-18 2026-05-18 0.5 办理手续 待审批 查看 通过 拒绝 编辑 删除" [ref=e1038]:
+              - cell "尹飞" [ref=e1039] [cursor=pointer]
+              - cell "-" [ref=e1040]
+              - cell "事假" [ref=e1041]
+              - cell "2026-05-18" [ref=e1042]
+              - cell "2026-05-18" [ref=e1043]
+              - cell "0.5" [ref=e1044]
+              - cell "办理手续" [ref=e1045]
+              - cell "待审批" [ref=e1046]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1047]:
+                - button "查看" [ref=e1048] [cursor=pointer]
+                - button "通过" [ref=e1049] [cursor=pointer]
+                - button "拒绝" [ref=e1050] [cursor=pointer]
+                - button "编辑" [ref=e1051] [cursor=pointer]
+                - button "删除" [ref=e1052] [cursor=pointer]
+            - row "戴峰 - 年假 2026-07-20 2026-07-24 5 自驾旅行 待审批 查看 通过 拒绝 编辑 删除" [ref=e1053]:
+              - cell "戴峰" [ref=e1054] [cursor=pointer]
+              - cell "-" [ref=e1055]
+              - cell "年假" [ref=e1056]
+              - cell "2026-07-20" [ref=e1057]
+              - cell "2026-07-24" [ref=e1058]
+              - cell "5" [ref=e1059]
+              - cell "自驾旅行" [ref=e1060]
+              - cell "待审批" [ref=e1061]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1062]:
+                - button "查看" [ref=e1063] [cursor=pointer]
+                - button "通过" [ref=e1064] [cursor=pointer]
+                - button "拒绝" [ref=e1065] [cursor=pointer]
+                - button "编辑" [ref=e1066] [cursor=pointer]
+                - button "删除" [ref=e1067] [cursor=pointer]
+            - row "叶辉 - 病假 2026-05-02 2026-05-03 2 流感 已通过 查看 编辑 删除" [ref=e1068]:
+              - cell "叶辉" [ref=e1069] [cursor=pointer]
+              - cell "-" [ref=e1070]
+              - cell "病假" [ref=e1071]
+              - cell "2026-05-02" [ref=e1072]
+              - cell "2026-05-03" [ref=e1073]
+              - cell "2" [ref=e1074]
+              - cell "流感" [ref=e1075]
+              - cell "已通过" [ref=e1076]
+              - cell "查看 编辑 删除" [ref=e1077]:
+                - button "查看" [ref=e1078] [cursor=pointer]
+                - button "编辑" [ref=e1079] [cursor=pointer]
+                - button "删除" [ref=e1080] [cursor=pointer]
+            - row "钱敏 - 年假 2026-04-15 2026-04-17 3 探亲 已通过 查看 编辑 删除" [ref=e1081]:
+              - cell "钱敏" [ref=e1082] [cursor=pointer]
+              - cell "-" [ref=e1083]
+              - cell "年假" [ref=e1084]
+              - cell "2026-04-15" [ref=e1085]
+              - cell "2026-04-17" [ref=e1086]
+              - cell "3" [ref=e1087]
+              - cell "探亲" [ref=e1088]
+              - cell "已通过" [ref=e1089]
+              - cell "查看 编辑 删除" [ref=e1090]:
+                - button "查看" [ref=e1091] [cursor=pointer]
+                - button "编辑" [ref=e1092] [cursor=pointer]
+                - button "删除" [ref=e1093] [cursor=pointer]
+            - row "卢志强 - 事假 2026-05-20 2026-05-20 1 私人事务 待审批 查看 通过 拒绝 编辑 删除" [ref=e1094]:
+              - cell "卢志强" [ref=e1095] [cursor=pointer]
+              - cell "-" [ref=e1096]
+              - cell "事假" [ref=e1097]
+              - cell "2026-05-20" [ref=e1098]
+              - cell "2026-05-20" [ref=e1099]
+              - cell "1" [ref=e1100]
+              - cell "私人事务" [ref=e1101]
+              - cell "待审批" [ref=e1102]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1103]:
+                - button "查看" [ref=e1104] [cursor=pointer]
+                - button "通过" [ref=e1105] [cursor=pointer]
+                - button "拒绝" [ref=e1106] [cursor=pointer]
+                - button "编辑" [ref=e1107] [cursor=pointer]
+                - button "删除" [ref=e1108] [cursor=pointer]
+            - row "付强 - 婚假 2026-09-01 2026-09-07 7 婚礼筹备 待审批 查看 通过 拒绝 编辑 删除" [ref=e1109]:
+              - cell "付强" [ref=e1110] [cursor=pointer]
+              - cell "-" [ref=e1111]
+              - cell "婚假" [ref=e1112]
+              - cell "2026-09-01" [ref=e1113]
+              - cell "2026-09-07" [ref=e1114]
+              - cell "7" [ref=e1115]
+              - cell "婚礼筹备" [ref=e1116]
+              - cell "待审批" [ref=e1117]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1118]:
+                - button "查看" [ref=e1119] [cursor=pointer]
+                - button "通过" [ref=e1120] [cursor=pointer]
+                - button "拒绝" [ref=e1121] [cursor=pointer]
+                - button "编辑" [ref=e1122] [cursor=pointer]
+                - button "删除" [ref=e1123] [cursor=pointer]
+            - row "江建华 - 病假 2026-05-12 2026-05-13 2 急性肠胃炎 已通过 查看 编辑 删除" [ref=e1124]:
+              - cell "江建华" [ref=e1125] [cursor=pointer]
+              - cell "-" [ref=e1126]
+              - cell "病假" [ref=e1127]
+              - cell "2026-05-12" [ref=e1128]
+              - cell "2026-05-13" [ref=e1129]
+              - cell "2" [ref=e1130]
+              - cell "急性肠胃炎" [ref=e1131]
+              - cell "已通过" [ref=e1132]
+              - cell "查看 编辑 删除" [ref=e1133]:
+                - button "查看" [ref=e1134] [cursor=pointer]
+                - button "编辑" [ref=e1135] [cursor=pointer]
+                - button "删除" [ref=e1136] [cursor=pointer]
+            - row "冯雪 - 年假 2026-05-05 2026-05-07 3 家庭旅游 已通过 查看 编辑 删除" [ref=e1137]:
+              - cell "冯雪" [ref=e1138] [cursor=pointer]
+              - cell "-" [ref=e1139]
+              - cell "年假" [ref=e1140]
+              - cell "2026-05-05" [ref=e1141]
+              - cell "2026-05-07" [ref=e1142]
+              - cell "3" [ref=e1143]
+              - cell "家庭旅游" [ref=e1144]
+              - cell "已通过" [ref=e1145]
+              - cell "查看 编辑 删除" [ref=e1146]:
+                - button "查看" [ref=e1147] [cursor=pointer]
+                - button "编辑" [ref=e1148] [cursor=pointer]
+                - button "删除" [ref=e1149] [cursor=pointer]
+            - row "魏娟 - 事假 2026-05-14 2026-05-14 1 办理户口 待审批 查看 通过 拒绝 编辑 删除" [ref=e1150]:
+              - cell "魏娟" [ref=e1151] [cursor=pointer]
+              - cell "-" [ref=e1152]
+              - cell "事假" [ref=e1153]
+              - cell "2026-05-14" [ref=e1154]
+              - cell "2026-05-14" [ref=e1155]
+              - cell "1" [ref=e1156]
+              - cell "办理户口" [ref=e1157]
+              - cell "待审批" [ref=e1158]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1159]:
+                - button "查看" [ref=e1160] [cursor=pointer]
+                - button "通过" [ref=e1161] [cursor=pointer]
+                - button "拒绝" [ref=e1162] [cursor=pointer]
+                - button "编辑" [ref=e1163] [cursor=pointer]
+                - button "删除" [ref=e1164] [cursor=pointer]
+            - row "秦伟 - 病假 2026-05-08 2026-05-08 0.5 下午体检 已通过 查看 编辑 删除" [ref=e1165]:
+              - cell "秦伟" [ref=e1166] [cursor=pointer]
+              - cell "-" [ref=e1167]
+              - cell "病假" [ref=e1168]
+              - cell "2026-05-08" [ref=e1169]
+              - cell "2026-05-08" [ref=e1170]
+              - cell "0.5" [ref=e1171]
+              - cell "下午体检" [ref=e1172]
+              - cell "已通过" [ref=e1173]
+              - cell "查看 编辑 删除" [ref=e1174]:
+                - button "查看" [ref=e1175] [cursor=pointer]
+                - button "编辑" [ref=e1176] [cursor=pointer]
+                - button "删除" [ref=e1177] [cursor=pointer]
+            - row "叶辉 - 年假 2026-06-15 2026-06-19 5 出国旅行 待审批 查看 通过 拒绝 编辑 删除" [ref=e1178]:
+              - cell "叶辉" [ref=e1179] [cursor=pointer]
+              - cell "-" [ref=e1180]
+              - cell "年假" [ref=e1181]
+              - cell "2026-06-15" [ref=e1182]
+              - cell "2026-06-19" [ref=e1183]
+              - cell "5" [ref=e1184]
+              - cell "出国旅行" [ref=e1185]
+              - cell "待审批" [ref=e1186]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1187]:
+                - button "查看" [ref=e1188] [cursor=pointer]
+                - button "通过" [ref=e1189] [cursor=pointer]
+                - button "拒绝" [ref=e1190] [cursor=pointer]
+                - button "编辑" [ref=e1191] [cursor=pointer]
+                - button "删除" [ref=e1192] [cursor=pointer]
+            - row "卢志强 - 年假 2026-07-01 2026-07-03 3 回家 待审批 查看 通过 拒绝 编辑 删除" [ref=e1193]:
+              - cell "卢志强" [ref=e1194] [cursor=pointer]
+              - cell "-" [ref=e1195]
+              - cell "年假" [ref=e1196]
+              - cell "2026-07-01" [ref=e1197]
+              - cell "2026-07-03" [ref=e1198]
+              - cell "3" [ref=e1199]
+              - cell "回家" [ref=e1200]
+              - cell "待审批" [ref=e1201]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1202]:
+                - button "查看" [ref=e1203] [cursor=pointer]
+                - button "通过" [ref=e1204] [cursor=pointer]
+                - button "拒绝" [ref=e1205] [cursor=pointer]
+                - button "编辑" [ref=e1206] [cursor=pointer]
+                - button "删除" [ref=e1207] [cursor=pointer]
+            - row "倪宇 - 病假 2026-05-03 2026-05-03 1 感冒 已通过 查看 编辑 删除" [ref=e1208]:
+              - cell "倪宇" [ref=e1209] [cursor=pointer]
+              - cell "-" [ref=e1210]
+              - cell "病假" [ref=e1211]
+              - cell "2026-05-03" [ref=e1212]
+              - cell "2026-05-03" [ref=e1213]
+              - cell "1" [ref=e1214]
+              - cell "感冒" [ref=e1215]
+              - cell "已通过" [ref=e1216]
+              - cell "查看 编辑 删除" [ref=e1217]:
+                - button "查看" [ref=e1218] [cursor=pointer]
+                - button "编辑" [ref=e1219] [cursor=pointer]
+                - button "删除" [ref=e1220] [cursor=pointer]
+            - row "姜涛 - 事假 2026-05-10 2026-05-10 0.5 上午有事 已拒绝 查看 编辑 删除" [ref=e1221]:
+              - cell "姜涛" [ref=e1222] [cursor=pointer]
+              - cell "-" [ref=e1223]
+              - cell "事假" [ref=e1224]
+              - cell "2026-05-10" [ref=e1225]
+              - cell "2026-05-10" [ref=e1226]
+              - cell "0.5" [ref=e1227]
+              - cell "上午有事" [ref=e1228]
+              - cell "已拒绝" [ref=e1229]
+              - cell "查看 编辑 删除" [ref=e1230]:
+                - button "查看" [ref=e1231] [cursor=pointer]
+                - button "编辑" [ref=e1232] [cursor=pointer]
+                - button "删除" [ref=e1233] [cursor=pointer]
+            - row "陆建 - 年假 2026-04-10 2026-04-12 3 清明回家 已通过 查看 编辑 删除" [ref=e1234]:
+              - cell "陆建" [ref=e1235] [cursor=pointer]
+              - cell "-" [ref=e1236]
+              - cell "年假" [ref=e1237]
+              - cell "2026-04-10" [ref=e1238]
+              - cell "2026-04-12" [ref=e1239]
+              - cell "3" [ref=e1240]
+              - cell "清明回家" [ref=e1241]
+              - cell "已通过" [ref=e1242]
+              - cell "查看 编辑 删除" [ref=e1243]:
+                - button "查看" [ref=e1244] [cursor=pointer]
+                - button "编辑" [ref=e1245] [cursor=pointer]
+                - button "删除" [ref=e1246] [cursor=pointer]
+            - row "史学 - 婚假 2026-08-15 2026-08-22 8 婚假 待审批 查看 通过 拒绝 编辑 删除" [ref=e1247]:
+              - cell "史学" [ref=e1248] [cursor=pointer]
+              - cell "-" [ref=e1249]
+              - cell "婚假" [ref=e1250]
+              - cell "2026-08-15" [ref=e1251]
+              - cell "2026-08-22" [ref=e1252]
+              - cell "8" [ref=e1253]
+              - cell "婚假" [ref=e1254]
+              - cell "待审批" [ref=e1255]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1256]:
+                - button "查看" [ref=e1257] [cursor=pointer]
+                - button "通过" [ref=e1258] [cursor=pointer]
+                - button "拒绝" [ref=e1259] [cursor=pointer]
+                - button "编辑" [ref=e1260] [cursor=pointer]
+                - button "删除" [ref=e1261] [cursor=pointer]
+            - row "何勇 - 陪产假 2026-06-10 2026-06-24 15 妻子分娩陪护 已通过 查看 编辑 删除" [ref=e1262]:
+              - cell "何勇" [ref=e1263] [cursor=pointer]
+              - cell "-" [ref=e1264]
+              - cell "陪产假" [ref=e1265]
+              - cell "2026-06-10" [ref=e1266]
+              - cell "2026-06-24" [ref=e1267]
+              - cell "15" [ref=e1268]
+              - cell "妻子分娩陪护" [ref=e1269]
+              - cell "已通过" [ref=e1270]
+              - cell "查看 编辑 删除" [ref=e1271]:
+                - button "查看" [ref=e1272] [cursor=pointer]
+                - button "编辑" [ref=e1273] [cursor=pointer]
+                - button "删除" [ref=e1274] [cursor=pointer]
+            - row "韩冰 - 丧假 2026-04-05 2026-04-07 3 祖父去世 已通过 查看 编辑 删除" [ref=e1275]:
+              - cell "韩冰" [ref=e1276] [cursor=pointer]
+              - cell "-" [ref=e1277]
+              - cell "丧假" [ref=e1278]
+              - cell "2026-04-05" [ref=e1279]
+              - cell "2026-04-07" [ref=e1280]
+              - cell "3" [ref=e1281]
+              - cell "祖父去世" [ref=e1282]
+              - cell "已通过" [ref=e1283]
+              - cell "查看 编辑 删除" [ref=e1284]:
+                - button "查看" [ref=e1285] [cursor=pointer]
+                - button "编辑" [ref=e1286] [cursor=pointer]
+                - button "删除" [ref=e1287] [cursor=pointer]
+            - row "楚天雄 - 调休 2026-05-22 2026-05-22 1 周末加班调休 已通过 查看 编辑 删除" [ref=e1288]:
+              - cell "楚天雄" [ref=e1289] [cursor=pointer]
+              - cell "-" [ref=e1290]
+              - cell "调休" [ref=e1291]
+              - cell "2026-05-22" [ref=e1292]
+              - cell "2026-05-22" [ref=e1293]
+              - cell "1" [ref=e1294]
+              - cell "周末加班调休" [ref=e1295]
+              - cell "已通过" [ref=e1296]
+              - cell "查看 编辑 删除" [ref=e1297]:
+                - button "查看" [ref=e1298] [cursor=pointer]
+                - button "编辑" [ref=e1299] [cursor=pointer]
+                - button "删除" [ref=e1300] [cursor=pointer]
+            - row "谭秀梅 - 陪产假 2026-09-01 2026-09-07 7 陪产 已通过 查看 编辑 删除" [ref=e1301]:
+              - cell "谭秀梅" [ref=e1302] [cursor=pointer]
+              - cell "-" [ref=e1303]
+              - cell "陪产假" [ref=e1304]
+              - cell "2026-09-01" [ref=e1305]
+              - cell "2026-09-07" [ref=e1306]
+              - cell "7" [ref=e1307]
+              - cell "陪产" [ref=e1308]
+              - cell "已通过" [ref=e1309]
+              - cell "查看 编辑 删除" [ref=e1310]:
+                - button "查看" [ref=e1311] [cursor=pointer]
+                - button "编辑" [ref=e1312] [cursor=pointer]
+                - button "删除" [ref=e1313] [cursor=pointer]
+            - row "廖娟 - 调休 2026-05-25 2026-05-25 0.5 加班调休半天 待审批 查看 通过 拒绝 编辑 删除" [ref=e1314]:
+              - cell "廖娟" [ref=e1315] [cursor=pointer]
+              - cell "-" [ref=e1316]
+              - cell "调休" [ref=e1317]
+              - cell "2026-05-25" [ref=e1318]
+              - cell "2026-05-25" [ref=e1319]
+              - cell "0.5" [ref=e1320]
+              - cell "加班调休半天" [ref=e1321]
+              - cell "待审批" [ref=e1322]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1323]:
+                - button "查看" [ref=e1324] [cursor=pointer]
+                - button "通过" [ref=e1325] [cursor=pointer]
+                - button "拒绝" [ref=e1326] [cursor=pointer]
+                - button "编辑" [ref=e1327] [cursor=pointer]
+                - button "删除" [ref=e1328] [cursor=pointer]
+            - row "邱霞 - 丧假 2026-05-05 2026-05-07 3 祖母去世 已通过 查看 编辑 删除" [ref=e1329]:
+              - cell "邱霞" [ref=e1330] [cursor=pointer]
+              - cell "-" [ref=e1331]
+              - cell "丧假" [ref=e1332]
+              - cell "2026-05-05" [ref=e1333]
+              - cell "2026-05-07" [ref=e1334]
+              - cell "3" [ref=e1335]
+              - cell "祖母去世" [ref=e1336]
+              - cell "已通过" [ref=e1337]
+              - cell "查看 编辑 删除" [ref=e1338]:
+                - button "查看" [ref=e1339] [cursor=pointer]
+                - button "编辑" [ref=e1340] [cursor=pointer]
+                - button "删除" [ref=e1341] [cursor=pointer]
+            - row "熊玲 - 陪产假 2026-07-15 2026-07-29 15 陪护 待审批 查看 通过 拒绝 编辑 删除" [ref=e1342]:
+              - cell "熊玲" [ref=e1343] [cursor=pointer]
+              - cell "-" [ref=e1344]
+              - cell "陪产假" [ref=e1345]
+              - cell "2026-07-15" [ref=e1346]
+              - cell "2026-07-29" [ref=e1347]
+              - cell "15" [ref=e1348]
+              - cell "陪护" [ref=e1349]
+              - cell "待审批" [ref=e1350]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1351]:
+                - button "查看" [ref=e1352] [cursor=pointer]
+                - button "通过" [ref=e1353] [cursor=pointer]
+                - button "拒绝" [ref=e1354] [cursor=pointer]
+                - button "编辑" [ref=e1355] [cursor=pointer]
+                - button "删除" [ref=e1356] [cursor=pointer]
+            - row "欧阳婷 - 调休 2026-05-18 2026-05-19 2 项目上线调休 已通过 查看 编辑 删除" [ref=e1357]:
+              - cell "欧阳婷" [ref=e1358] [cursor=pointer]
+              - cell "-" [ref=e1359]
+              - cell "调休" [ref=e1360]
+              - cell "2026-05-18" [ref=e1361]
+              - cell "2026-05-19" [ref=e1362]
+              - cell "2" [ref=e1363]
+              - cell "项目上线调休" [ref=e1364]
+              - cell "已通过" [ref=e1365]
+              - cell "查看 编辑 删除" [ref=e1366]:
+                - button "查看" [ref=e1367] [cursor=pointer]
+                - button "编辑" [ref=e1368] [cursor=pointer]
+                - button "删除" [ref=e1369] [cursor=pointer]
+            - row "邵静 - 丧假 2026-06-01 2026-06-02 2 外祖母 已通过 查看 编辑 删除" [ref=e1370]:
+              - cell "邵静" [ref=e1371] [cursor=pointer]
+              - cell "-" [ref=e1372]
+              - cell "丧假" [ref=e1373]
+              - cell "2026-06-01" [ref=e1374]
+              - cell "2026-06-02" [ref=e1375]
+              - cell "2" [ref=e1376]
+              - cell "外祖母" [ref=e1377]
+              - cell "已通过" [ref=e1378]
+              - cell "查看 编辑 删除" [ref=e1379]:
+                - button "查看" [ref=e1380] [cursor=pointer]
+                - button "编辑" [ref=e1381] [cursor=pointer]
+                - button "删除" [ref=e1382] [cursor=pointer]
+            - row "管丽 - 调休 2026-05-28 2026-05-28 1 周末值班调休 待审批 查看 通过 拒绝 编辑 删除" [ref=e1383]:
+              - cell "管丽" [ref=e1384] [cursor=pointer]
+              - cell "-" [ref=e1385]
+              - cell "调休" [ref=e1386]
+              - cell "2026-05-28" [ref=e1387]
+              - cell "2026-05-28" [ref=e1388]
+              - cell "1" [ref=e1389]
+              - cell "周末值班调休" [ref=e1390]
+              - cell "待审批" [ref=e1391]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1392]:
+                - button "查看" [ref=e1393] [cursor=pointer]
+                - button "通过" [ref=e1394] [cursor=pointer]
+                - button "拒绝" [ref=e1395] [cursor=pointer]
+                - button "编辑" [ref=e1396] [cursor=pointer]
+                - button "删除" [ref=e1397] [cursor=pointer]
+            - row "龙玲 - 事假 2026-05-22 2026-05-22 1 房屋过户 已通过 查看 编辑 删除" [ref=e1398]:
+              - cell "龙玲" [ref=e1399] [cursor=pointer]
+              - cell "-" [ref=e1400]
+              - cell "事假" [ref=e1401]
+              - cell "2026-05-22" [ref=e1402]
+              - cell "2026-05-22" [ref=e1403]
+              - cell "1" [ref=e1404]
+              - cell "房屋过户" [ref=e1405]
+              - cell "已通过" [ref=e1406]
+              - cell "查看 编辑 删除" [ref=e1407]:
+                - button "查看" [ref=e1408] [cursor=pointer]
+                - button "编辑" [ref=e1409] [cursor=pointer]
+                - button "删除" [ref=e1410] [cursor=pointer]
+            - row "崔刚 - 病假 2026-05-15 2026-05-16 2 腰椎治疗 已通过 查看 编辑 删除" [ref=e1411]:
+              - cell "崔刚" [ref=e1412] [cursor=pointer]
+              - cell "-" [ref=e1413]
+              - cell "病假" [ref=e1414]
+              - cell "2026-05-15" [ref=e1415]
+              - cell "2026-05-16" [ref=e1416]
+              - cell "2" [ref=e1417]
+              - cell "腰椎治疗" [ref=e1418]
+              - cell "已通过" [ref=e1419]
+              - cell "查看 编辑 删除" [ref=e1420]:
+                - button "查看" [ref=e1421] [cursor=pointer]
+                - button "编辑" [ref=e1422] [cursor=pointer]
+                - button "删除" [ref=e1423] [cursor=pointer]
+            - row "余飞 - 年假 2026-06-20 2026-06-24 5 新疆旅游 待审批 查看 通过 拒绝 编辑 删除" [ref=e1424]:
+              - cell "余飞" [ref=e1425] [cursor=pointer]
+              - cell "-" [ref=e1426]
+              - cell "年假" [ref=e1427]
+              - cell "2026-06-20" [ref=e1428]
+              - cell "2026-06-24" [ref=e1429]
+              - cell "5" [ref=e1430]
+              - cell "新疆旅游" [ref=e1431]
+              - cell "待审批" [ref=e1432]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1433]:
+                - button "查看" [ref=e1434] [cursor=pointer]
+                - button "通过" [ref=e1435] [cursor=pointer]
+                - button "拒绝" [ref=e1436] [cursor=pointer]
+                - button "编辑" [ref=e1437] [cursor=pointer]
+                - button "删除" [ref=e1438] [cursor=pointer]
+            - row "金秀英 - 事假 2026-06-05 2026-06-05 1 法院出庭 待审批 查看 通过 拒绝 编辑 删除" [ref=e1439]:
+              - cell "金秀英" [ref=e1440] [cursor=pointer]
+              - cell "-" [ref=e1441]
+              - cell "事假" [ref=e1442]
+              - cell "2026-06-05" [ref=e1443]
+              - cell "2026-06-05" [ref=e1444]
+              - cell "1" [ref=e1445]
+              - cell "法院出庭" [ref=e1446]
+              - cell "待审批" [ref=e1447]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1448]:
+                - button "查看" [ref=e1449] [cursor=pointer]
+                - button "通过" [ref=e1450] [cursor=pointer]
+                - button "拒绝" [ref=e1451] [cursor=pointer]
+                - button "编辑" [ref=e1452] [cursor=pointer]
+                - button "删除" [ref=e1453] [cursor=pointer]
+            - row "庞丽 - 病假 2026-04-25 2026-04-26 2 食物中毒 已通过 查看 编辑 删除" [ref=e1454]:
+              - cell "庞丽" [ref=e1455] [cursor=pointer]
+              - cell "-" [ref=e1456]
+              - cell "病假" [ref=e1457]
+              - cell "2026-04-25" [ref=e1458]
+              - cell "2026-04-26" [ref=e1459]
+              - cell "2" [ref=e1460]
+              - cell "食物中毒" [ref=e1461]
+              - cell "已通过" [ref=e1462]
+              - cell "查看 编辑 删除" [ref=e1463]:
+                - button "查看" [ref=e1464] [cursor=pointer]
+                - button "编辑" [ref=e1465] [cursor=pointer]
+                - button "删除" [ref=e1466] [cursor=pointer]
+            - row "邓超 - 年假 2026-06-08 2026-06-10 3 带父母体检 待审批 查看 通过 拒绝 编辑 删除" [ref=e1467]:
+              - cell "邓超" [ref=e1468] [cursor=pointer]
+              - cell "-" [ref=e1469]
+              - cell "年假" [ref=e1470]
+              - cell "2026-06-08" [ref=e1471]
+              - cell "2026-06-10" [ref=e1472]
+              - cell "3" [ref=e1473]
+              - cell "带父母体检" [ref=e1474]
+              - cell "待审批" [ref=e1475]
+              - cell "查看 通过 拒绝 编辑 删除" [ref=e1476]:
+                - button "查看" [ref=e1477] [cursor=pointer]
+                - button "通过" [ref=e1478] [cursor=pointer]
+                - button "拒绝" [ref=e1479] [cursor=pointer]
+                - button "编辑" [ref=e1480] [cursor=pointer]
+                - button "删除" [ref=e1481] [cursor=pointer]
+            - row "王建国 - 年假 2026-05-12 2026-05-12 1 sample reason 1 pending 查看 编辑 删除" [ref=e1482]:
+              - cell "王建国" [ref=e1483] [cursor=pointer]
+              - cell "-" [ref=e1484]
+              - cell "年假" [ref=e1485]
+              - cell "2026-05-12" [ref=e1486]
+              - cell "2026-05-12" [ref=e1487]
+              - cell "1" [ref=e1488]
+              - cell "sample reason 1" [ref=e1489]
+              - cell "pending" [ref=e1490]
+              - cell "查看 编辑 删除" [ref=e1491]:
+                - button "查看" [ref=e1492] [cursor=pointer]
+                - button "编辑" [ref=e1493] [cursor=pointer]
+                - button "删除" [ref=e1494] [cursor=pointer]
+            - row "王建国 - 事假 2026-05-13 2026-05-13 2 sample reason 2 pending 查看 编辑 删除" [ref=e1495]:
+              - cell "王建国" [ref=e1496] [cursor=pointer]
+              - cell "-" [ref=e1497]
+              - cell "事假" [ref=e1498]
+              - cell "2026-05-13" [ref=e1499]
+              - cell "2026-05-13" [ref=e1500]
+              - cell "2" [ref=e1501]
+              - cell "sample reason 2" [ref=e1502]
+              - cell "pending" [ref=e1503]
+              - cell "查看 编辑 删除" [ref=e1504]:
+                - button "查看" [ref=e1505] [cursor=pointer]
+                - button "编辑" [ref=e1506] [cursor=pointer]
+                - button "删除" [ref=e1507] [cursor=pointer]
+            - row "王建国 - 病假 2026-05-14 2026-05-14 3 sample reason 3 pending 查看 编辑 删除" [ref=e1508]:
+              - cell "王建国" [ref=e1509] [cursor=pointer]
+              - cell "-" [ref=e1510]
+              - cell "病假" [ref=e1511]
+              - cell "2026-05-14" [ref=e1512]
+              - cell "2026-05-14" [ref=e1513]
+              - cell "3" [ref=e1514]
+              - cell "sample reason 3" [ref=e1515]
+              - cell "pending" [ref=e1516]
+              - cell "查看 编辑 删除" [ref=e1517]:
+                - button "查看" [ref=e1518] [cursor=pointer]
+                - button "编辑" [ref=e1519] [cursor=pointer]
+                - button "删除" [ref=e1520] [cursor=pointer]
+            - row "王建国 - 婚假 2026-05-15 2026-05-15 4 sample reason 4 pending 查看 编辑 删除" [ref=e1521]:
+              - cell "王建国" [ref=e1522] [cursor=pointer]
+              - cell "-" [ref=e1523]
+              - cell "婚假" [ref=e1524]
+              - cell "2026-05-15" [ref=e1525]
+              - cell "2026-05-15" [ref=e1526]
+              - cell "4" [ref=e1527]
+              - cell "sample reason 4" [ref=e1528]
+              - cell "pending" [ref=e1529]
+              - cell "查看 编辑 删除" [ref=e1530]:
+                - button "查看" [ref=e1531] [cursor=pointer]
+                - button "编辑" [ref=e1532] [cursor=pointer]
+                - button "删除" [ref=e1533] [cursor=pointer]
+            - row "王建国 - 产假 2026-05-16 2026-05-16 5 sample reason 5 pending 查看 编辑 删除" [ref=e1534]:
+              - cell "王建国" [ref=e1535] [cursor=pointer]
+              - cell "-" [ref=e1536]
+              - cell "产假" [ref=e1537]
+              - cell "2026-05-16" [ref=e1538]
+              - cell "2026-05-16" [ref=e1539]
+              - cell "5" [ref=e1540]
+              - cell "sample reason 5" [ref=e1541]
+              - cell "pending" [ref=e1542]
+              - cell "查看 编辑 删除" [ref=e1543]:
+                - button "查看" [ref=e1544] [cursor=pointer]
+                - button "编辑" [ref=e1545] [cursor=pointer]
+                - button "删除" [ref=e1546] [cursor=pointer]
+            - row "王建国 - 陪产假 2026-05-17 2026-05-17 6 sample reason 6 pending 查看 编辑 删除" [ref=e1547]:
+              - cell "王建国" [ref=e1548] [cursor=pointer]
+              - cell "-" [ref=e1549]
+              - cell "陪产假" [ref=e1550]
+              - cell "2026-05-17" [ref=e1551]
+              - cell "2026-05-17" [ref=e1552]
+              - cell "6" [ref=e1553]
+              - cell "sample reason 6" [ref=e1554]
+              - cell "pending" [ref=e1555]
+              - cell "查看 编辑 删除" [ref=e1556]:
+                - button "查看" [ref=e1557] [cursor=pointer]
+                - button "编辑" [ref=e1558] [cursor=pointer]
+                - button "删除" [ref=e1559] [cursor=pointer]
+            - row "王建国 - 丧假 2026-05-18 2026-05-18 7 sample reason 7 pending 查看 编辑 删除" [ref=e1560]:
+              - cell "王建国" [ref=e1561] [cursor=pointer]
+              - cell "-" [ref=e1562]
+              - cell "丧假" [ref=e1563]
+              - cell "2026-05-18" [ref=e1564]
+              - cell "2026-05-18" [ref=e1565]
+              - cell "7" [ref=e1566]
+              - cell "sample reason 7" [ref=e1567]
+              - cell "pending" [ref=e1568]
+              - cell "查看 编辑 删除" [ref=e1569]:
+                - button "查看" [ref=e1570] [cursor=pointer]
+                - button "编辑" [ref=e1571] [cursor=pointer]
+                - button "删除" [ref=e1572] [cursor=pointer]
+            - row "王建国 - 调休 2026-05-19 2026-05-19 8 sample reason 8 pending 查看 编辑 删除" [ref=e1573]:
+              - cell "王建国" [ref=e1574] [cursor=pointer]
+              - cell "-" [ref=e1575]
+              - cell "调休" [ref=e1576]
+              - cell "2026-05-19" [ref=e1577]
+              - cell "2026-05-19" [ref=e1578]
+              - cell "8" [ref=e1579]
+              - cell "sample reason 8" [ref=e1580]
+              - cell "pending" [ref=e1581]
+              - cell "查看 编辑 删除" [ref=e1582]:
+                - button "查看" [ref=e1583] [cursor=pointer]
+                - button "编辑" [ref=e1584] [cursor=pointer]
+                - button "删除" [ref=e1585] [cursor=pointer]
+            - row "王建国 - 工伤假 2026-05-20 2026-05-20 9 sample reason 9 pending 查看 编辑 删除" [ref=e1586]:
+              - cell "王建国" [ref=e1587] [cursor=pointer]
+              - cell "-" [ref=e1588]
+              - cell "工伤假" [ref=e1589]
+              - cell "2026-05-20" [ref=e1590]
+              - cell "2026-05-20" [ref=e1591]
+              - cell "9" [ref=e1592]
+              - cell "sample reason 9" [ref=e1593]
+              - cell "pending" [ref=e1594]
+              - cell "查看 编辑 删除" [ref=e1595]:
+                - button "查看" [ref=e1596] [cursor=pointer]
+                - button "编辑" [ref=e1597] [cursor=pointer]
+                - button "删除" [ref=e1598] [cursor=pointer]
+            - row "王建国 - 其他 2026-05-21 2026-05-21 10 sample reason 10 pending 查看 编辑 删除" [ref=e1599]:
+              - cell "王建国" [ref=e1600] [cursor=pointer]
+              - cell "-" [ref=e1601]
+              - cell "其他" [ref=e1602]
+              - cell "2026-05-21" [ref=e1603]
+              - cell "2026-05-21" [ref=e1604]
+              - cell "10" [ref=e1605]
+              - cell "sample reason 10" [ref=e1606]
+              - cell "pending" [ref=e1607]
+              - cell "查看 编辑 删除" [ref=e1608]:
+                - button "查看" [ref=e1609] [cursor=pointer]
+                - button "编辑" [ref=e1610] [cursor=pointer]
+                - button "删除" [ref=e1611] [cursor=pointer]
+        - generic [ref=e782]:
+          - generic [ref=e783]: 共60条
+          - generic [ref=e784]:
+            - combobox [ref=e785] [cursor=pointer]:
+              - option "20条/页" [selected]
+              - option "50条/页"
+              - option "100条/页"
+            - generic [ref=e786]:
+              - button "<" [disabled] [ref=e787] [cursor=pointer]
+              - button "1" [ref=e788] [cursor=pointer]
+              - button "2" [ref=e1612] [cursor=pointer]
+              - button "3" [ref=e1613] [cursor=pointer]
+              - button ">" [ref=e789] [cursor=pointer]
+      - generic "帮助" [ref=e790] [cursor=pointer]:
+        - generic [ref=e791]: 帮助

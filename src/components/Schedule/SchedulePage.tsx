@@ -1,24 +1,86 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import './Schedule.css';
+import { scheduleEventApi, type ScheduleEvent } from '../../api/client';
 
-const events = [
-  { id: 1, title: 'Q2产品规划评审会', time: '09:00 - 11:00', color: '#3370ff', bg: '#f0f4ff' },
-  { id: 2, title: '技术部周会', time: '14:00 - 15:00', color: '#00b42a', bg: '#f0fff4' },
-  { id: 3, title: '与张总1on1沟通', time: '16:00 - 16:30', color: '#ff7d00', bg: '#fff7e6' },
-  { id: 4, title: '前端代码审查', time: '17:00 - 18:00', color: '#722ed1', bg: '#f0f0ff' },
+const eventColors = [
+  { color: '#3370ff', bg: '#f0f4ff' },
+  { color: '#00b42a', bg: '#f0fff4' },
+  { color: '#ff7d00', bg: '#fff7e6' },
+  { color: '#722ed1', bg: '#f0f0ff' },
 ];
 
 export default function SchedulePage() {
   const weekDays = ['一', '二', '三', '四', '五', '六', '日'];
   const [showNewEvent, setShowNewEvent] = useState(false);
   const [viewMode, setViewMode] = useState<'month' | 'week' | 'day'>('month');
-  const [selectedEvent, setSelectedEvent] = useState<typeof events[0] | null>(null);
+  const [events, setEvents] = useState<ScheduleEvent[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<ScheduleEvent | null>(null);
   const [monthOffset, setMonthOffset] = useState(0);
   const [eventForm, setEventForm] = useState<Record<string, string>>({});
   const [calChecked, setCalChecked] = useState(true);
+  const [loading, setLoading] = useState(true);
+
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => { if (error) { const t = setTimeout(() => setError(null), 5000); return () => clearTimeout(t); } }, [error]);
+  useEffect(() => {
+    loadEvents();
+  }, []);
+
+  const loadEvents = () => {
+    setLoading(true);
+    scheduleEventApi.list()
+      .then(res => { setEvents(res.data || []); setLoading(false); })
+      .catch(() => { setError('日程加载失败'); setLoading(false); });
+  };
+
+  const eventsWithStyle = events.map((e, i) => ({
+    ...e,
+    ...eventColors[i % eventColors.length],
+  }));
+
   const displayMonth = (() => {
-    const d = new Date(2026, 4 + monthOffset, 1);
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth() + monthOffset, 1);
     return `${d.getFullYear()}年${d.getMonth() + 1}月`;
+  })();
+
+  // Mini calendar computation
+  const miniCal = (() => {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + monthOffset;
+    const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const daysInPrevMonth = new Date(year, month, 0).getDate();
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+    const startOffset = firstDay === 0 ? 6 : firstDay - 1; // Mon=0
+    const cells: { day: number; isToday: boolean; isOther: boolean; date: string }[] = [];
+    for (let i = 0; i < 35; i++) {
+      let day: number, isOther: boolean;
+      if (i < startOffset) { day = daysInPrevMonth - startOffset + i + 1; isOther = true; }
+      else if (i >= startOffset + daysInMonth) { day = i - startOffset - daysInMonth + 1; isOther = true; }
+      else { day = i - startOffset + 1; isOther = false; }
+      const m = isOther ? (i < startOffset ? month : month + 2) : month + 1;
+      const dateStr = `${year}-${m}-${day}`;
+      cells.push({ day, isToday: dateStr === todayStr, isOther, date: dateStr });
+    }
+    return cells;
+  })();
+
+  // Week view computation
+  const weekDays_data = (() => {
+    const today = new Date();
+    const dayOfWeek = today.getDay();
+    const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+    const monday = new Date(today);
+    monday.setDate(today.getDate() + mondayOffset);
+    return weekDays.map((name, i) => {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      const isToday = d.toDateString() === today.toDateString();
+      return { name, num: d.getDate(), isToday };
+    });
   })();
 
   return (
@@ -45,9 +107,9 @@ export default function SchedulePage() {
             <div className="mini-cal-header">{displayMonth}</div>
             <div className="mini-cal-grid">
               {weekDays.map(d => <span key={d} className="mini-weekday">{d}</span>)}
-              {Array.from({ length: 35 }, (_, i) => (
-                <span key={i} className={`mini-day ${i + 1 === 8 ? 'today' : ''} ${i < 4 || i > 33 ? 'other' : ''}`}>
-                  {i < 4 ? 28 + i - 3 : i > 33 ? i - 33 : i - 3}
+              {miniCal.map((cell, i) => (
+                <span key={i} className={`mini-day ${cell.isToday ? 'today' : ''} ${cell.isOther ? 'other' : ''}`}>
+                  {cell.day}
                 </span>
               ))}
             </div>
@@ -65,13 +127,18 @@ export default function SchedulePage() {
         </div>
 
         <div className="schedule-main">
-          {viewMode === 'month' ? (
+          {loading ? (
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '60px 0', gap: 8 }}>
+              <div style={{ width: 20, height: 20, border: '2px solid var(--border-color)', borderTopColor: 'var(--primary-color)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+              <span style={{ fontSize: 13, color: 'var(--text-muted)' }}>加载日程...</span>
+            </div>
+          ) : viewMode === 'month' ? (
             <>
               <div className="week-header">
-                {weekDays.map((d, i) => (
-                  <div key={d} className={`week-day ${i + 1 === 5 ? 'active' : ''}`}>
-                    <span className="day-name">{d}</span>
-                    <span className="day-num">{8}</span>
+                {weekDays_data.map((wd) => (
+                  <div key={wd.name} className={`week-day ${wd.isToday ? 'active' : ''}`}>
+                    <span className="day-name">{wd.name}</span>
+                    <span className="day-num">{wd.num}</span>
                   </div>
                 ))}
               </div>
@@ -83,14 +150,14 @@ export default function SchedulePage() {
                 </div>
                 <div className="event-grid">
                   <div style={{ padding: '12px 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
-                    {events.map(e => (
+                    {eventsWithStyle.map(e => (
                       <div key={e.id} onClick={() => setSelectedEvent(e)} style={{
                         padding: '10px 14px', borderRadius: 6, fontSize: 13,
                         background: e.bg, borderLeft: '3px solid ' + e.color,
                         cursor: 'pointer'
                       }}>
                         <div style={{ fontWeight: 500, marginBottom: 2, color: 'var(--text-primary)' }}>{e.title}</div>
-                        <div style={{ fontSize: 12, color: e.color }}>{e.time}</div>
+                        <div style={{ fontSize: 12, color: e.color }}>{e.date}</div>
                       </div>
                     ))}
                   </div>
@@ -100,19 +167,17 @@ export default function SchedulePage() {
           ) : viewMode === 'week' ? (
             <div style={{ padding: '20px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 8 }}>
-                {weekDays.map((d, i) => {
-                  const dayNum = 4 + i;
-                  const isToday = dayNum === 8;
+                {weekDays_data.map((wd) => {
                   return (
-                    <div key={d} style={{
-                      background: isToday ? '#f0f4ff' : 'white',
+                    <div key={wd.name} style={{
+                      background: wd.isToday ? '#f0f4ff' : 'white',
                       borderRadius: 8, padding: '12px 8px', textAlign: 'center',
-                      border: isToday ? '1px solid #3370ff' : '1px solid var(--border-color)',
+                      border: wd.isToday ? '1px solid var(--primary-color)' : '1px solid var(--border-color)',
                       minHeight: 100
                     }}>
-                      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{d}</div>
-                      <div style={{ fontSize: 18, fontWeight: isToday ? 700 : 400, color: isToday ? '#3370ff' : 'var(--text-primary)' }}>{dayNum}</div>
-                      {isToday && events.slice(0, 2).map(e => (
+                      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 4 }}>{wd.name}</div>
+                      <div style={{ fontSize: 18, fontWeight: wd.isToday ? 700 : 400, color: wd.isToday ? 'var(--primary-color)' : 'var(--text-primary)' }}>{wd.num}</div>
+                      {wd.isToday && eventsWithStyle.slice(0, 2).map(e => (
                         <div key={e.id} style={{ marginTop: 6, fontSize: 10, padding: '2px 4px', borderRadius: 3, background: e.bg, color: e.color, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{e.title}</div>
                       ))}
                     </div>
@@ -121,14 +186,14 @@ export default function SchedulePage() {
               </div>
               <div>
                 <h4 style={{ fontSize: 14, fontWeight: 500, marginBottom: 10 }}>本周日程</h4>
-                {events.map(e => (
+                {eventsWithStyle.map(e => (
                   <div key={e.id} onClick={() => setSelectedEvent(e)} style={{
                     padding: '10px 14px', borderRadius: 6, fontSize: 13,
                     background: e.bg, borderLeft: '3px solid ' + e.color,
                     cursor: 'pointer', marginBottom: 8
                   }}>
                     <div style={{ fontWeight: 500, marginBottom: 2 }}>{e.title}</div>
-                    <div style={{ fontSize: 12, color: e.color }}>{e.time}</div>
+                    <div style={{ fontSize: 12, color: e.color }}>{e.date}</div>
                   </div>
                 ))}
               </div>
@@ -136,10 +201,10 @@ export default function SchedulePage() {
           ) : (
             <div style={{ padding: 20 }}>
               <div style={{ textAlign: 'center', padding: '12px 0', background: '#f0f4ff', borderRadius: 8, marginBottom: 16 }}>
-                <div style={{ fontSize: 14, fontWeight: 600, color: '#3370ff' }}>2026年5月8日 星期四</div>
+                <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--primary-color)' }}>{new Date().toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' })}</div>
               </div>
               <div style={{ borderLeft: '2px solid var(--border-color)', paddingLeft: 20 }}>
-                {events.map(e => (
+                {eventsWithStyle.map(e => (
                   <div key={e.id} style={{
                     padding: '12px 16px', borderRadius: 8, marginBottom: 10,
                     background: e.bg, borderLeft: '3px solid ' + e.color,
@@ -147,7 +212,7 @@ export default function SchedulePage() {
                   }}>
                     <div style={{ position: 'absolute', left: -29, top: 14, width: 10, height: 10, borderRadius: '50%', background: e.color }} />
                     <div style={{ fontWeight: 500, fontSize: 14, marginBottom: 2 }}>{e.title}</div>
-                    <div style={{ fontSize: 12, color: e.color }}>{e.time}</div>
+                    <div style={{ fontSize: 12, color: e.color }}>{e.date}</div>
                   </div>
                 ))}
                 {events.length === 0 && <div style={{ color: 'var(--text-muted)', fontSize: 13, padding: 20 }}>暂无日程</div>}
@@ -196,7 +261,18 @@ export default function SchedulePage() {
                 padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6,
                 background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
               }}>取消</button>
-              <button onClick={() => { setEventForm({}); setShowNewEvent(false); }} style={{
+              <button onClick={async () => {
+                if (!eventForm['标题'] || !eventForm['日期']) return;
+                try {
+                  await scheduleEventApi.create({
+                    title: eventForm['标题'],
+                    date: eventForm['日期'],
+                    type: eventForm['时间'] || '日程',
+                    description: [eventForm['地点'], eventForm['描述']].filter(Boolean).join(' | ') || '',
+                  });
+                } catch { setError('创建日程失败'); }
+                setEventForm({}); setShowNewEvent(false); loadEvents();
+              }} style={{
                 padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
                 border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
               }}>保存</button>
@@ -223,23 +299,32 @@ export default function SchedulePage() {
             </div>
             <div style={{ background: '#fafbfc', borderRadius: 8, padding: 16, marginBottom: 16 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13 }}>
-                <span style={{ color: 'var(--text-muted)' }}>时间</span>
-                <span style={{ color: selectedEvent.color, fontWeight: 500 }}>{selectedEvent.time}</span>
+                <span style={{ color: 'var(--text-muted)' }}>日期</span>
+                <span style={{ color: selectedEvent.color, fontWeight: 500 }}>{selectedEvent.date}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}>
-                <span style={{ color: 'var(--text-muted)' }}>地点</span>
-                <span>会议室A</span>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 8, fontSize: 13 }}>
+                <span style={{ color: 'var(--text-muted)' }}>类型</span>
+                <span>{selectedEvent.type || '-'}</span>
               </div>
+              {selectedEvent.description && (
+                <div style={{ fontSize: 13, color: 'var(--text-muted)', marginTop: 8, padding: '10px 12px', background: 'var(--bg-hover)', borderRadius: 6 }}>
+                  {selectedEvent.description}
+                </div>
+              )}
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
+              <button onClick={async () => {
+                if (!window.confirm('确定删除该日程？')) return;
+                try { await scheduleEventApi.delete(selectedEvent.id); } catch { setError('删除日程失败'); }
+                setSelectedEvent(null); loadEvents();
+              }} style={{
+                padding: '8px 20px', border: '1px solid var(--danger)', borderRadius: 6,
+                background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--danger)'
+              }}>删除</button>
               <button onClick={() => setSelectedEvent(null)} style={{
                 padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6,
                 background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
               }}>关闭</button>
-              <button onClick={() => setSelectedEvent(null)} style={{
-                padding: '8px 20px', background: 'var(--primary-color)', color: 'white',
-                border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer'
-              }}>编辑日程</button>
             </div>
           </div>
         </div>

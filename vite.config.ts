@@ -7,5 +7,12 @@ export default defineConfig({
   server: {
     port: 80,
     host: true,
+    allowedHosts: ['caowenkai.xyz', '.caowenkai.xyz'],
+    proxy: {
+      '/api': {
+        target: 'http://localhost:8080',
+        changeOrigin: true,
+      },
+    },
   },
 })

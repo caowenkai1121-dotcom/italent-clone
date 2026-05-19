@@ -22,4 +22,49 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-autoresearch-results.tsv
+
+# Build outputs
+backend/target/
+*.class
+*.jar
+*.war
+
+# Database files
+*.mv.db
+*.db
+*.db-shm
+*.db-wal
+italent.db*
+
+# OMC / autopilot state
+.omc/
+
+# Screenshots and capture files
+local-screenshots/
+target-screenshots/
+*.png
+*.jpg
+capture-*.mjs
+compare-iteration.mjs
+run-iteration.sh
+
+# Temp files
+clone-*.txt
+target-*.txt
+data/
+
+# Maven
+.mvn/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.classpath
+.project
+.settings/
+*.iml
+.apt_generated/
+.factorypath

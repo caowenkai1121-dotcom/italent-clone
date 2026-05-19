@@ -1,0 +1,609 @@
+- generic [ref=e3]:
+  - button "展开菜单" [ref=e4] [cursor=pointer]:
+    - img [ref=e5]
+  - img [ref=e9] [cursor=pointer]
+  - generic [ref=e12]:
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - img [ref=e15]:
+          - generic [ref=e17]: i
+        - generic [ref=e18]: iTalent
+      - button "全部菜单" [ref=e19] [cursor=pointer]:
+        - text: 全部菜单
+        - img [ref=e20]
+    - navigation "主导航菜单" [ref=e22]:
+      - region "员工自助" [ref=e23]:
+        - generic [ref=e24] [cursor=pointer]:
+          - img [ref=e26]
+          - img [ref=e28]
+        - generic [ref=e30]:
+          - generic [ref=e33] [cursor=pointer]: 动态
+          - generic [ref=e36] [cursor=pointer]: 日程
+          - generic [ref=e39] [cursor=pointer]: 我的工资
+          - generic [ref=e41] [cursor=pointer]:
+            - generic [ref=e42]: 我的审批
+            - img [ref=e43]
+          - generic [ref=e47] [cursor=pointer]: 我的档案
+          - generic [ref=e49] [cursor=pointer]:
+            - generic [ref=e50]: 我的假勤
+            - generic [ref=e799]: "19"
+            - img [ref=e51]
+          - generic [ref=e54] [cursor=pointer]:
+            - generic [ref=e55]: 自助申请
+            - img [ref=e56]
+          - generic [ref=e59] [cursor=pointer]:
+            - generic [ref=e60]: 我的招聘
+            - img [ref=e61]
+          - generic [ref=e65] [cursor=pointer]: 我的签署
+          - generic [ref=e67] [cursor=pointer]:
+            - generic [ref=e68]: 常用功能
+            - img [ref=e69]
+          - generic [ref=e73] [cursor=pointer]: 我的融入计划
+          - generic [ref=e75] [cursor=pointer]:
+            - generic [ref=e76]: 报表
+            - img [ref=e77]
+      - region "组织员工" [ref=e79]:
+        - generic [ref=e80] [cursor=pointer]:
+          - img [ref=e82]
+          - img [ref=e84]
+        - generic [ref=e86]:
+          - generic [ref=e89] [cursor=pointer]: 人员信息
+          - generic [ref=e92] [cursor=pointer]: 录用入职
+          - generic [ref=e95] [cursor=pointer]: 任职管理
+          - generic [ref=e98] [cursor=pointer]: 合同协议
+          - generic [ref=e101] [cursor=pointer]: 人员子集
+          - generic [ref=e104] [cursor=pointer]: 组织管理
+          - generic [ref=e107] [cursor=pointer]: 组织架构图
+          - generic [ref=e110] [cursor=pointer]: 职务体系
+          - generic [ref=e113] [cursor=pointer]: 编制管理
+          - generic [ref=e116] [cursor=pointer]: 职责转交
+          - generic [ref=e119] [cursor=pointer]: 数据分析
+          - generic [ref=e122] [cursor=pointer]: 设置
+      - region "干部管理2.0" [ref=e123]:
+        - generic [ref=e124] [cursor=pointer]:
+          - img [ref=e126]
+          - img [ref=e128]
+        - generic [ref=e133] [cursor=pointer]: 干部档案
+      - region "薪酬社保" [ref=e134]:
+        - generic [ref=e135] [cursor=pointer]:
+          - img [ref=e137]
+          - img [ref=e139]
+        - generic [ref=e141]:
+          - generic [ref=e144] [cursor=pointer]: 薪资档案
+          - generic [ref=e147] [cursor=pointer]: 薪酬核算
+          - generic [ref=e150] [cursor=pointer]: 核算相关数据
+          - generic [ref=e153] [cursor=pointer]: 社保管理
+          - generic [ref=e156] [cursor=pointer]: 薪酬支付
+          - generic [ref=e159] [cursor=pointer]: 薪酬激励
+          - generic [ref=e162] [cursor=pointer]: 数据分析
+          - generic [ref=e165] [cursor=pointer]: 设置
+      - region "预算成本" [ref=e166]:
+        - generic [ref=e167] [cursor=pointer]:
+          - img [ref=e169]
+          - img [ref=e171]
+        - generic [ref=e173]:
+          - generic [ref=e176] [cursor=pointer]: 预算管理
+          - generic [ref=e179] [cursor=pointer]: 统计分析
+          - generic [ref=e182] [cursor=pointer]: 设置
+      - region "假勤管理" [ref=e183]:
+        - generic [ref=e184] [cursor=pointer]:
+          - img [ref=e186]
+          - img [ref=e188]
+        - generic [ref=e190]:
+          - generic [ref=e193] [cursor=pointer]: 考勤综合查询
+          - generic [ref=e196] [cursor=pointer]: 考勤档案
+          - generic [ref=e199] [cursor=pointer]: 员工
+          - generic [ref=e202] [cursor=pointer]: 排班管理
+          - generic [ref=e205] [cursor=pointer]: 考勤管理
+          - generic [ref=e208] [cursor=pointer]: 考勤申请
+          - generic [ref=e211] [cursor=pointer]: 假期管理
+          - generic [ref=e214] [cursor=pointer]: 数据分析
+          - generic [ref=e217] [cursor=pointer]: 打卡数据
+          - generic [ref=e220] [cursor=pointer]: 设置
+      - region "知识库" [ref=e221]:
+        - generic [ref=e222] [cursor=pointer]:
+          - img [ref=e224]
+          - img [ref=e226]
+        - generic [ref=e228]:
+          - generic [ref=e231] [cursor=pointer]: 知识库管理
+          - generic [ref=e234] [cursor=pointer]: 词库管理
+      - region "招聘管理系统" [ref=e235]:
+        - generic [ref=e236] [cursor=pointer]:
+          - img [ref=e238]
+          - img [ref=e240]
+        - generic [ref=e242]:
+          - generic [ref=e245] [cursor=pointer]: 首页
+          - generic [ref=e248] [cursor=pointer]: 仪表盘
+          - generic [ref=e251] [cursor=pointer]: 招聘需求
+          - generic [ref=e254] [cursor=pointer]: 职位
+          - generic [ref=e257] [cursor=pointer]: 项目
+          - generic [ref=e260] [cursor=pointer]: 应聘者
+          - generic [ref=e263] [cursor=pointer]: 面试
+          - generic [ref=e266] [cursor=pointer]: 预约面试
+          - generic [ref=e269] [cursor=pointer]: 猎头推荐
+          - generic [ref=e272] [cursor=pointer]: RPO推荐
+          - generic [ref=e275] [cursor=pointer]: 人才库
+          - generic [ref=e278] [cursor=pointer]: 数据分析
+          - generic [ref=e281] [cursor=pointer]: 报表
+          - generic [ref=e284] [cursor=pointer]: 设置
+          - generic [ref=e287] [cursor=pointer]: 导出PRO信息
+          - generic [ref=e290] [cursor=pointer]: 导出猎头推荐信息
+      - region "校招管理系统" [ref=e291]:
+        - generic [ref=e292] [cursor=pointer]:
+          - img [ref=e294]
+          - img [ref=e296]
+        - generic [ref=e298]:
+          - generic [ref=e301] [cursor=pointer]: 首页
+          - generic [ref=e304] [cursor=pointer]: 数据看板
+          - generic [ref=e307] [cursor=pointer]: 职位
+          - generic [ref=e310] [cursor=pointer]: 应聘者管理
+          - generic [ref=e313] [cursor=pointer]: 面试管理
+          - generic [ref=e316] [cursor=pointer]: 设置
+      - region "面试运营系统" [ref=e317]:
+        - generic [ref=e318] [cursor=pointer]:
+          - img [ref=e320]
+          - img [ref=e322]
+        - generic [ref=e324]:
+          - generic [ref=e327] [cursor=pointer]: 面试标准
+          - generic [ref=e330] [cursor=pointer]: 面试官赋能
+      - region "审批中心" [ref=e331]:
+        - generic [ref=e332] [cursor=pointer]:
+          - img [ref=e334]
+          - img [ref=e336]
+        - generic [ref=e341] [cursor=pointer]: 流程监控
+      - region "审批中心" [ref=e342]:
+        - generic [ref=e343] [cursor=pointer]:
+          - img [ref=e345]
+          - img [ref=e347]
+        - generic [ref=e349]:
+          - generic [ref=e352] [cursor=pointer]: 流程管理
+          - generic [ref=e355] [cursor=pointer]: 管理员委托
+      - region "文化激励" [ref=e356]:
+        - generic [ref=e357] [cursor=pointer]:
+          - img [ref=e359]
+          - img [ref=e361]
+        - generic [ref=e363]:
+          - generic [ref=e366] [cursor=pointer]: 祝福管理
+          - generic [ref=e369] [cursor=pointer]: 企业勋章管理
+          - generic [ref=e372] [cursor=pointer]: 企业标签管理
+          - generic [ref=e375] [cursor=pointer]: 打赏管理
+      - region "动态管理" [ref=e376]:
+        - generic [ref=e377] [cursor=pointer]:
+          - img [ref=e379]
+          - img [ref=e381]
+        - generic [ref=e383]:
+          - generic [ref=e386] [cursor=pointer]: 频道管理
+          - generic [ref=e389] [cursor=pointer]: 内容管理
+          - generic [ref=e392] [cursor=pointer]: 动态设置
+      - region "服务中心" [ref=e393]:
+        - generic [ref=e394] [cursor=pointer]:
+          - img [ref=e396]
+          - img [ref=e398]
+        - generic [ref=e400]:
+          - generic [ref=e403] [cursor=pointer]: 开具证明
+          - generic [ref=e406] [cursor=pointer]: 设置
+      - region "推荐运营中心" [ref=e407]:
+        - generic [ref=e408] [cursor=pointer]:
+          - img [ref=e410]
+          - img [ref=e412]
+        - generic [ref=e414]:
+          - generic [ref=e417] [cursor=pointer]: 工作台
+          - generic [ref=e420] [cursor=pointer]: 奖金管理
+          - generic [ref=e423] [cursor=pointer]: 积分管理
+          - generic [ref=e426] [cursor=pointer]: 推荐记录
+          - generic [ref=e429] [cursor=pointer]: 设置
+      - region "校园大使管理" [ref=e430]:
+        - generic [ref=e431] [cursor=pointer]:
+          - img [ref=e433]
+          - img [ref=e435]
+        - generic [ref=e437]:
+          - generic [ref=e440] [cursor=pointer]: 校园大使工作台
+          - generic [ref=e443] [cursor=pointer]: 人员管理
+          - generic [ref=e446] [cursor=pointer]: 推荐管理
+          - generic [ref=e449] [cursor=pointer]: 奖金管理
+          - generic [ref=e452] [cursor=pointer]: 积分管理
+          - generic [ref=e455] [cursor=pointer]: 奖励规则管理
+          - generic [ref=e458] [cursor=pointer]: 设置
+      - region "外部推荐管理" [ref=e459]:
+        - generic [ref=e460] [cursor=pointer]:
+          - img [ref=e462]
+          - img [ref=e464]
+        - generic [ref=e466]:
+          - generic [ref=e469] [cursor=pointer]: 人员管理
+          - generic [ref=e472] [cursor=pointer]: 推荐管理
+          - generic [ref=e475] [cursor=pointer]: 奖金管理
+          - generic [ref=e478] [cursor=pointer]: 积分管理
+          - generic [ref=e481] [cursor=pointer]: 奖励规则
+          - generic [ref=e484] [cursor=pointer]: 设置
+      - region "学习管理" [ref=e485]:
+        - generic [ref=e486] [cursor=pointer]:
+          - img [ref=e488]
+          - img [ref=e490]
+        - generic [ref=e492]:
+          - generic [ref=e495] [cursor=pointer]: 工作台
+          - generic [ref=e498] [cursor=pointer]: 资源管理
+          - generic [ref=e501] [cursor=pointer]: 培训计划
+          - generic [ref=e504] [cursor=pointer]: 培训实施
+          - generic [ref=e507] [cursor=pointer]: 考试管理
+          - generic [ref=e510] [cursor=pointer]: 师资管理
+          - generic [ref=e513] [cursor=pointer]: 数据报表
+          - generic [ref=e516] [cursor=pointer]: 数据看板
+          - generic [ref=e519] [cursor=pointer]: 运营中心
+          - generic [ref=e522] [cursor=pointer]: 设置
+      - region "AI陪练" [ref=e523]:
+        - generic [ref=e524] [cursor=pointer]:
+          - img [ref=e526]
+          - img [ref=e528]
+        - generic [ref=e533] [cursor=pointer]: 设置
+      - region "Mr. Sen管理" [ref=e534]:
+        - generic [ref=e535] [cursor=pointer]:
+          - img [ref=e537]
+          - img [ref=e539]
+        - generic [ref=e544] [cursor=pointer]: 设置
+      - region "员工调查" [ref=e545]:
+        - generic [ref=e546] [cursor=pointer]:
+          - img [ref=e548]
+          - img [ref=e550]
+        - generic [ref=e555] [cursor=pointer]: 设置
+      - region "北森问卷" [ref=e556]:
+        - generic [ref=e557] [cursor=pointer]:
+          - img [ref=e559]
+          - img [ref=e561]
+        - generic [ref=e566] [cursor=pointer]: 问卷管理
+      - region "问卷调查" [ref=e567]:
+        - generic [ref=e568] [cursor=pointer]:
+          - img [ref=e570]
+          - img [ref=e572]
+        - generic [ref=e574]:
+          - generic [ref=e577] [cursor=pointer]: 问卷
+          - generic [ref=e580] [cursor=pointer]: 问卷模板
+          - generic [ref=e583] [cursor=pointer]: 问卷分类
+      - region "Ocean" [ref=e584]:
+        - generic [ref=e585] [cursor=pointer]:
+          - img [ref=e587]
+          - img [ref=e589]
+        - generic [ref=e591]:
+          - generic [ref=e594] [cursor=pointer]: 我的主题
+          - generic [ref=e597] [cursor=pointer]: 系统主题
+          - generic [ref=e600] [cursor=pointer]: 我的设置
+      - region "开放应用连接" [ref=e601]:
+        - generic [ref=e602] [cursor=pointer]:
+          - img [ref=e604]
+          - img [ref=e606]
+        - generic [ref=e608]:
+          - generic [ref=e611] [cursor=pointer]: 人员关系映射表
+          - generic [ref=e614] [cursor=pointer]: 开放应用帐号
+          - generic [ref=e617] [cursor=pointer]: 操作日志
+      - region "开放应用链接" [ref=e618]:
+        - generic [ref=e619] [cursor=pointer]:
+          - img [ref=e621]
+          - img [ref=e623]
+        - generic [ref=e625]:
+          - generic [ref=e628] [cursor=pointer]: 接口域名映射
+          - generic [ref=e631] [cursor=pointer]: 接口管理
+      - region "北森iTalent" [ref=e632]:
+        - generic [ref=e633] [cursor=pointer]:
+          - img [ref=e635]
+          - img [ref=e637]
+        - generic [ref=e642] [cursor=pointer]: 应用设置
+      - region "操作日志" [ref=e643]:
+        - generic [ref=e644] [cursor=pointer]:
+          - img [ref=e646]
+          - img [ref=e648]
+        - generic [ref=e650]:
+          - generic [ref=e653] [cursor=pointer]: 数据变更日志
+          - generic [ref=e656] [cursor=pointer]: 签到日志
+      - region "数据归档" [ref=e657]:
+        - generic [ref=e658] [cursor=pointer]:
+          - img [ref=e660]
+          - img [ref=e662]
+        - generic [ref=e667] [cursor=pointer]: 归档查询
+      - region "企业设置" [ref=e668]:
+        - generic [ref=e669] [cursor=pointer]:
+          - img [ref=e671]
+          - img [ref=e673]
+        - generic [ref=e675]:
+          - generic [ref=e678] [cursor=pointer]: 管理后台首页
+          - generic [ref=e681] [cursor=pointer]: 用户管理
+          - generic [ref=e684] [cursor=pointer]: 权限管理
+          - generic [ref=e687] [cursor=pointer]: 组织架构
+          - generic [ref=e690] [cursor=pointer]: 数据导入
+          - generic [ref=e693] [cursor=pointer]: 企业安全
+          - generic [ref=e696] [cursor=pointer]: 日志审计
+          - generic [ref=e699] [cursor=pointer]: 许可管理
+          - generic [ref=e702] [cursor=pointer]: 流程矩阵（新）
+          - generic [ref=e705] [cursor=pointer]: 流程矩阵
+          - generic [ref=e708] [cursor=pointer]: 语言与时区
+          - generic [ref=e711] [cursor=pointer]: 设置
+  - generic [ref=e712]:
+    - generic [ref=e713]:
+      - generic [ref=e715]:
+        - generic [ref=e716]:
+          - img [ref=e717]:
+            - generic [ref=e719]: i
+          - text: iTalent
+        - button "全部菜单" [ref=e721] [cursor=pointer]:
+          - text: 全部菜单
+          - img [ref=e722]
+      - generic [ref=e724]:
+        - generic [ref=e725]:
+          - img [ref=e726]
+          - textbox "搜索菜单/同事" [ref=e728]
+          - generic [ref=e729] [cursor=pointer]: 搜索应聘者
+        - generic [ref=e730]:
+          - button "通知" [ref=e731] [cursor=pointer]:
+            - img [ref=e732]
+            - generic [ref=e800]: "2"
+          - img "消息" [ref=e734] [cursor=pointer]
+          - img "帮助" [ref=e736] [cursor=pointer]
+          - img "应用菜单" [ref=e738] [cursor=pointer]
+          - img "任务" [ref=e740] [cursor=pointer]
+        - generic [ref=e742] [cursor=pointer]:
+          - generic [ref=e743]: A
+          - generic [ref=e744]: admin
+          - img [ref=e745]
+    - generic [ref=e747]:
+      - tablist [ref=e748]:
+        - tab "导航台" [selected] [ref=e749] [cursor=pointer]
+        - tab "首页" [ref=e750] [cursor=pointer]
+      - generic [ref=e752]:
+        - generic [ref=e753]:
+          - generic [ref=e754]:
+            - generic [ref=e755]: 我的应用
+            - generic [ref=e756] [cursor=pointer]:
+              - img [ref=e757]
+              - text: 设置
+          - generic [ref=e759]:
+            - generic [ref=e801] [cursor=pointer]:
+              - img [ref=e803]
+              - generic [ref=e805]: 组织员工
+            - generic [ref=e806] [cursor=pointer]:
+              - img [ref=e808]
+              - generic [ref=e810]: 干部管理2.0
+            - generic [ref=e811] [cursor=pointer]:
+              - img [ref=e813]:
+                - generic [ref=e816]: ¥
+              - generic [ref=e817]: 薪酬社保
+            - generic [ref=e818] [cursor=pointer]:
+              - img [ref=e820]
+              - generic [ref=e822]: 预算成本
+            - generic [ref=e823] [cursor=pointer]:
+              - img [ref=e825]
+              - generic [ref=e827]: 假勤管理
+            - generic [ref=e828] [cursor=pointer]:
+              - img [ref=e830]
+              - generic [ref=e832]: 知识库
+            - generic [ref=e833] [cursor=pointer]:
+              - img [ref=e835]
+              - generic [ref=e837]: 招聘管理系统
+            - generic [ref=e838] [cursor=pointer]:
+              - img [ref=e840]
+              - generic [ref=e842]: 校招管理系统
+            - generic [ref=e843] [cursor=pointer]:
+              - img [ref=e845]
+              - generic [ref=e847]: 面试运营系统
+            - generic [ref=e848] [cursor=pointer]:
+              - img [ref=e850]
+              - generic [ref=e852]: 审批中心
+            - generic [ref=e853] [cursor=pointer]:
+              - img [ref=e855]
+              - generic [ref=e858]: 流程管理
+            - generic [ref=e859] [cursor=pointer]:
+              - img [ref=e861]
+              - generic [ref=e863]: 文化激励
+            - generic [ref=e760] [cursor=pointer]:
+              - img [ref=e762]
+              - generic [ref=e766]: 更多
+        - generic [ref=e767]:
+          - generic [ref=e768]:
+            - generic [ref=e769]: 员工自助
+            - generic [ref=e770] [cursor=pointer]:
+              - img [ref=e771]
+              - text: 设置
+          - generic [ref=e864]:
+            - generic [ref=e865] [cursor=pointer]:
+              - img [ref=e867]
+              - generic [ref=e870]: 动态
+            - generic [ref=e871] [cursor=pointer]:
+              - img [ref=e873]
+              - generic [ref=e876]: 日程
+            - generic [ref=e877] [cursor=pointer]:
+              - img [ref=e879]:
+                - generic [ref=e881]: ¥
+              - generic [ref=e882]: 我的工资
+            - generic [ref=e883] [cursor=pointer]:
+              - img [ref=e885]
+              - generic [ref=e888]: 我的审批
+            - generic [ref=e889] [cursor=pointer]:
+              - img [ref=e891]
+              - generic [ref=e893]: 我的档案
+            - generic [ref=e894] [cursor=pointer]:
+              - img [ref=e896]
+              - generic [ref=e899]: 我的假勤
+            - generic [ref=e900] [cursor=pointer]:
+              - img [ref=e902]
+              - generic [ref=e905]: 自助申请
+            - generic [ref=e906] [cursor=pointer]:
+              - img [ref=e908]
+              - generic [ref=e911]: 我的招聘
+            - generic [ref=e912] [cursor=pointer]:
+              - img [ref=e914]
+              - generic [ref=e916]: 我的签署
+            - generic [ref=e917] [cursor=pointer]:
+              - img [ref=e919]
+              - generic [ref=e921]: 常用功能
+            - generic [ref=e922] [cursor=pointer]:
+              - img [ref=e924]
+              - generic [ref=e928]: 我的融入计划
+            - generic [ref=e929] [cursor=pointer]:
+              - img [ref=e931]
+              - generic [ref=e934]: 报表
+        - generic [ref=e773]:
+          - generic [ref=e774]:
+            - button "待处理" [ref=e775] [cursor=pointer]
+            - button "已处理" [ref=e776] [cursor=pointer]
+            - button "已申请" [ref=e777] [cursor=pointer]
+          - generic [ref=e778]:
+            - img [ref=e779]
+            - textbox "搜索内容/发起人" [ref=e781]
+            - img [ref=e782] [cursor=pointer]
+            - img [ref=e784] [cursor=pointer]
+            - button "待办中心" [ref=e786] [cursor=pointer]:
+              - text: 待办中心
+              - img [ref=e787]
+          - generic [ref=e789]:
+            - generic [ref=e935] [cursor=pointer]:
+              - generic [ref=e936]: 刘
+              - generic [ref=e937]:
+                - generic [ref=e938]: 刘芳 的年假申请
+                - generic [ref=e939]: 请假审批 · 刘芳
+              - generic [ref=e940]:
+                - generic [ref=e941]: 2026-05-12
+                - generic [ref=e942]: 12:08
+            - generic [ref=e943] [cursor=pointer]:
+              - generic [ref=e944]: 郑
+              - generic [ref=e945]:
+                - generic [ref=e946]: 郑浩 的婚假申请
+                - generic [ref=e947]: 请假审批 · 郑浩
+              - generic [ref=e948]:
+                - generic [ref=e949]: 2026-05-12
+                - generic [ref=e950]: 12:08
+            - generic [ref=e951] [cursor=pointer]:
+              - generic [ref=e952]: 吴
+              - generic [ref=e953]:
+                - generic [ref=e954]: 吴婷 的产假申请
+                - generic [ref=e955]: 请假审批 · 吴婷
+              - generic [ref=e956]:
+                - generic [ref=e957]: 2026-05-12
+                - generic [ref=e958]: 12:08
+            - generic [ref=e959] [cursor=pointer]:
+              - generic [ref=e960]: 罗
+              - generic [ref=e961]:
+                - generic [ref=e962]: 罗伟 的年假申请
+                - generic [ref=e963]: 请假审批 · 罗伟
+              - generic [ref=e964]:
+                - generic [ref=e965]: 2026-05-12
+                - generic [ref=e966]: 12:08
+            - generic [ref=e967] [cursor=pointer]:
+              - generic [ref=e968]: 杜
+              - generic [ref=e969]:
+                - generic [ref=e970]: 杜欣 的婚假申请
+                - generic [ref=e971]: 请假审批 · 杜欣
+              - generic [ref=e972]:
+                - generic [ref=e973]: 2026-05-12
+                - generic [ref=e974]: 12:08
+            - generic [ref=e975] [cursor=pointer]:
+              - generic [ref=e976]: 尹
+              - generic [ref=e977]:
+                - generic [ref=e978]: 尹飞 的事假申请
+                - generic [ref=e979]: 请假审批 · 尹飞
+              - generic [ref=e980]:
+                - generic [ref=e981]: 2026-05-12
+                - generic [ref=e982]: 12:08
+            - generic [ref=e983] [cursor=pointer]:
+              - generic [ref=e984]: 戴
+              - generic [ref=e985]:
+                - generic [ref=e986]: 戴峰 的年假申请
+                - generic [ref=e987]: 请假审批 · 戴峰
+              - generic [ref=e988]:
+                - generic [ref=e989]: 2026-05-12
+                - generic [ref=e990]: 12:08
+            - generic [ref=e991] [cursor=pointer]:
+              - generic [ref=e992]: 卢
+              - generic [ref=e993]:
+                - generic [ref=e994]: 卢志强 的事假申请
+                - generic [ref=e995]: 请假审批 · 卢志强
+              - generic [ref=e996]:
+                - generic [ref=e997]: 2026-05-12
+                - generic [ref=e998]: 12:08
+            - generic [ref=e999] [cursor=pointer]:
+              - generic [ref=e1000]: 付
+              - generic [ref=e1001]:
+                - generic [ref=e1002]: 付强 的婚假申请
+                - generic [ref=e1003]: 请假审批 · 付强
+              - generic [ref=e1004]:
+                - generic [ref=e1005]: 2026-05-12
+                - generic [ref=e1006]: 12:08
+            - generic [ref=e1007] [cursor=pointer]:
+              - generic [ref=e1008]: 魏
+              - generic [ref=e1009]:
+                - generic [ref=e1010]: 魏娟 的事假申请
+                - generic [ref=e1011]: 请假审批 · 魏娟
+              - generic [ref=e1012]:
+                - generic [ref=e1013]: 2026-05-12
+                - generic [ref=e1014]: 12:08
+            - generic [ref=e1015] [cursor=pointer]:
+              - generic [ref=e1016]: 叶
+              - generic [ref=e1017]:
+                - generic [ref=e1018]: 叶辉 的年假申请
+                - generic [ref=e1019]: 请假审批 · 叶辉
+              - generic [ref=e1020]:
+                - generic [ref=e1021]: 2026-05-12
+                - generic [ref=e1022]: 12:08
+            - generic [ref=e1023] [cursor=pointer]:
+              - generic [ref=e1024]: 卢
+              - generic [ref=e1025]:
+                - generic [ref=e1026]: 卢志强 的年假申请
+                - generic [ref=e1027]: 请假审批 · 卢志强
+              - generic [ref=e1028]:
+                - generic [ref=e1029]: 2026-05-12
+                - generic [ref=e1030]: 12:08
+            - generic [ref=e1031] [cursor=pointer]:
+              - generic [ref=e1032]: 史
+              - generic [ref=e1033]:
+                - generic [ref=e1034]: 史学 的婚假申请
+                - generic [ref=e1035]: 请假审批 · 史学
+              - generic [ref=e1036]:
+                - generic [ref=e1037]: 2026-05-12
+                - generic [ref=e1038]: 12:08
+            - generic [ref=e1039] [cursor=pointer]:
+              - generic [ref=e1040]: 廖
+              - generic [ref=e1041]:
+                - generic [ref=e1042]: 廖娟 的调休申请
+                - generic [ref=e1043]: 请假审批 · 廖娟
+              - generic [ref=e1044]:
+                - generic [ref=e1045]: 2026-05-12
+                - generic [ref=e1046]: 12:08
+            - generic [ref=e1047] [cursor=pointer]:
+              - generic [ref=e1048]: 熊
+              - generic [ref=e1049]:
+                - generic [ref=e1050]: 熊玲 的陪产假申请
+                - generic [ref=e1051]: 请假审批 · 熊玲
+              - generic [ref=e1052]:
+                - generic [ref=e1053]: 2026-05-12
+                - generic [ref=e1054]: 12:08
+            - generic [ref=e1055] [cursor=pointer]:
+              - generic [ref=e1056]: 管
+              - generic [ref=e1057]:
+                - generic [ref=e1058]: 管丽 的调休申请
+                - generic [ref=e1059]: 请假审批 · 管丽
+              - generic [ref=e1060]:
+                - generic [ref=e1061]: 2026-05-12
+                - generic [ref=e1062]: 12:08
+            - generic [ref=e1063] [cursor=pointer]:
+              - generic [ref=e1064]: 余
+              - generic [ref=e1065]:
+                - generic [ref=e1066]: 余飞 的年假申请
+                - generic [ref=e1067]: 请假审批 · 余飞
+              - generic [ref=e1068]:
+                - generic [ref=e1069]: 2026-05-12
+                - generic [ref=e1070]: 12:08
+            - generic [ref=e1071] [cursor=pointer]:
+              - generic [ref=e1072]: 金
+              - generic [ref=e1073]:
+                - generic [ref=e1074]: 金秀英 的事假申请
+                - generic [ref=e1075]: 请假审批 · 金秀英
+              - generic [ref=e1076]:
+                - generic [ref=e1077]: 2026-05-12
+                - generic [ref=e1078]: 12:08
+            - generic [ref=e1079] [cursor=pointer]:
+              - generic [ref=e1080]: 邓
+              - generic [ref=e1081]:
+                - generic [ref=e1082]: 邓超 的年假申请
+                - generic [ref=e1083]: 请假审批 · 邓超
+              - generic [ref=e1084]:
+                - generic [ref=e1085]: 2026-05-12
+                - generic [ref=e1086]: 12:08
+            - generic [ref=e1087]: 共 19 条记录
+      - generic "帮助" [ref=e797] [cursor=pointer]:
+        - generic [ref=e798]: 帮助

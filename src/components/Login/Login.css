@@ -243,7 +243,8 @@
 }
 
 .get-code-btn {
-  padding: 5px 14px;
+  height: 32px;
+  padding: 0 14px;
   background: #3370ff;
   color: white;
   border: none;
@@ -252,10 +253,19 @@
   white-space: nowrap;
   cursor: pointer;
   min-width: 80px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .get-code-btn:hover {
   background: #2b5fd9;
+}
+
+.get-code-btn:disabled {
+  background: #c9cdd4;
+  color: #86909c;
+  cursor: not-allowed;
 }
 
 .phone-switch-row {
@@ -442,4 +452,112 @@
 
 .login-ft a:hover {
   color: #3370ff;
+}
+
+/* Language dropdown */
+.lang-choose {
+  position: relative;
+}
+
+.lang-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: white;
+  border: 1px solid #e5e6eb;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  min-width: 140px;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.lang-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: #1d2129;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.lang-dropdown-item:hover {
+  background: #f5f7fa;
+}
+
+.lang-dropdown-item-active {
+  color: #3370ff;
+  font-weight: 500;
+}
+
+/* QR Code image */
+.qr-code-img {
+  width: 160px;
+  height: 160px;
+  display: block;
+  border-radius: 8px;
+}
+
+.qr-placeholder {
+  display: inline-block;
+}
+
+/* SSO / Enterprise input */
+.sso-input-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.sso-input {
+  flex: 1;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e5e6eb;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #1d2129;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sso-input:focus {
+  border-color: #3370ff;
+}
+
+.sso-input::placeholder {
+  color: #c9cdd4;
+}
+
+.sso-action-btn {
+  height: 36px;
+  padding: 0 16px;
+  background: #3370ff;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+}
+
+.sso-action-btn:hover {
+  background: #2b5fd9;
+}
+
+.sso-action-btn:disabled {
+  background: #a0c4ff;
+  cursor: not-allowed;
+}
+
+.sso-btn-active {
+  font-weight: 600;
+  text-decoration: underline;
 }

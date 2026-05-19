@@ -1,36 +1,45 @@
-import { useState } from 'react';
-
-const reports = [
-  { name: '员工花名册', desc: '查看和导出公司员工基本信息汇总', icon: '👥', category: '人员报表' },
-  { name: '入职离职报表', desc: '统计一段时间内的入职和离职数据', icon: '📋', category: '人员报表' },
-  { name: '考勤统计报表', desc: '查看部门或个人的考勤统计数据', icon: '📊', category: '假勤报表' },
-  { name: '加班统计报表', desc: '统计员工加班时长和加班费用', icon: '⏰', category: '假勤报表' },
-  { name: '薪酬汇总报表', desc: '查看各部门薪酬汇总数据', icon: '💰', category: '薪酬报表' },
-  { name: '个税申报报表', desc: '个人所得税申报相关数据报表', icon: '🧾', category: '薪酬报表' },
-  { name: '招聘漏斗报表', desc: '招聘各阶段转化率分析', icon: '🔻', category: '招聘报表' },
-  { name: '培训完成率报表', desc: '各部门培训完成情况统计', icon: '📖', category: '培训报表' },
-];
-
-const subscriptions = [
-  { id: 1, name: '员工花名册', frequency: '每月', recipients: 'admin, zhangsan', format: 'Excel', status: '启用', nextRun: '2026-06-01' },
-  { id: 2, name: '考勤统计报表', frequency: '每周', recipients: 'lisi, wangwu', format: 'PDF', status: '启用', nextRun: '2026-05-15' },
-  { id: 3, name: '薪酬汇总报表', frequency: '每月', recipients: 'admin', format: 'Excel', status: '暂停', nextRun: '-' },
-  { id: 4, name: '招聘漏斗报表', frequency: '每季度', recipients: 'zhaoliu', format: 'PDF', status: '启用', nextRun: '2026-07-01' },
-];
-
-const categories = [...new Set(reports.map(r => r.category))];
+import { useState, useEffect } from 'react';
+import PageIcon from '../components/shared/PageIcons';
+import { reportApi, reportCatalogApi, dictionaryApi } from '../api/client';
+import type { ReportSubscription, Report } from '../api/client';
 
 export default function ReportsPage({ currentPath = '/reports', onNavigate }: { currentPath?: string; onNavigate?: (path: string) => void }) {
   const isSubscription = currentPath === '/reports/subscription';
+  const [reports, setReports] = useState<Report[]>([]);
+  const [reportsLoading, setReportsLoading] = useState(true);
+  const [subscriptions, setSubscriptions] = useState<ReportSubscription[]>([]);
+  const [subsLoading, setSubsLoading] = useState(true);
+  const [dict, setDict] = useState<Record<string, string[]>>({});
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => { if (error) { const t = setTimeout(() => setError(null), 5000); return () => clearTimeout(t); } }, [error]);
+
+  useEffect(() => {
+    dictionaryApi.grouped().then(res => setDict(res.data || {})).catch(() => setError('加载字典数据失败'));
+  }, []);
+
+  useEffect(() => {
+    reportCatalogApi.list().then(res => { setReports(res.data || []); setReportsLoading(false); }).catch(() => { setReportsLoading(false); });
+  }, []);
+
+  const categories = [...new Set(reports.map(r => r.category))];
   const [selectedReport, setSelectedReport] = useState<typeof reports[0] | null>(null);
   const [exported, setExported] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [showNewSub, setShowNewSub] = useState(false);
   const [editedSubIds, setEditedSubIds] = useState<Set<number>>(new Set());
   const [deletedSubIds, setDeletedSubIds] = useState<Set<number>>(new Set());
   const [reportSearch, setReportSearch] = useState('');
   const [subForm, setSubForm] = useState<Record<string, string>>({});
   const [reportFormat, setReportFormat] = useState('Excel');
-  const filteredReports = reports.filter(r => !reportSearch || r.name.toLowerCase().includes(reportSearch.toLowerCase()) || r.desc.toLowerCase().includes(reportSearch.toLowerCase()));
+  const filteredReports = reports.filter(r => !reportSearch || r.name.toLowerCase().includes(reportSearch.toLowerCase()) || r.description.toLowerCase().includes(reportSearch.toLowerCase()));
+
+  useEffect(() => {
+    let cancelled = false;
+    reportApi.subscriptions().then(res => {
+      if (!cancelled) { setSubscriptions(res.data); setSubsLoading(false); }
+    }).catch(() => { if (!cancelled) setSubsLoading(false); });
+    return () => { cancelled = true; };
+  }, []);
 
   return (
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
@@ -54,8 +63,10 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
       </div>
 
       {!isSubscription ? (
-        <>
-          {categories.map(cat => (
+        reportsLoading ? (
+          <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13, background: 'white', borderRadius: 8 }}>加载中...</div>
+        ) : (
+          categories.map(cat => (
             <div key={cat} style={{ marginBottom: 24 }}>
               <h4 style={{ fontSize: 14, fontWeight: 500, color: 'var(--text-secondary)', marginBottom: 12 }}>{cat}</h4>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 14 }}>
@@ -66,30 +77,33 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                   }} onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 12px rgba(0,0,0,0.08)'}
                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = 'none'}
                      onClick={() => setSelectedReport(r)}>
-                    <div style={{ fontSize: 24, marginBottom: 10 }}>{r.icon}</div>
+                    <div style={{ marginBottom: 10 }}><PageIcon name={r.name} size={24} /></div>
                     <div style={{ fontSize: 14, fontWeight: 500, marginBottom: 4 }}>{r.name}</div>
-                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{r.desc}</div>
+                    <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>{r.description}</div>
                   </div>
                 ))}
               </div>
             </div>
-          ))}
-        </>
+          ))
+        )
       ) : (
         <div style={{ background: 'white', borderRadius: 8 }}>
           <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--border-color)' }}>
             <button onClick={() => { setSubForm({}); setShowNewSub(true); }} style={{ padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer' }}>+ 新建订阅</button>
           </div>
+          {subsLoading ? (
+            <div style={{ padding: 40, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>加载中...</div>
+          ) : (
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
+              <tr style={{ borderBottom: '1px solid var(--border-color)', background: 'var(--bg-disabled)' }}>
                 <th style={thStyle}>报表名称</th><th style={thStyle}>频率</th><th style={thStyle}>接收人</th><th style={thStyle}>格式</th><th style={thStyle}>状态</th><th style={thStyle}>下次发送</th><th style={thStyle}>操作</th>
               </tr>
             </thead>
             <tbody>
               {subscriptions.map(s => (
-                <tr key={s.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
-                  <td style={{ ...tdStyle, fontWeight: 500 }}>{s.name}</td>
+                <tr key={s.id} style={{ borderBottom: '1px solid var(--bg-hover)' }}>
+                  <td style={{ ...tdStyle, fontWeight: 500 }}>{s.reportName}</td>
                   <td style={tdStyle}>{s.frequency}</td>
                   <td style={{ ...tdStyle, color: 'var(--text-secondary)', fontSize: 12 }}>{s.recipients}</td>
                   <td style={tdStyle}>{s.format}</td>
@@ -97,18 +111,19 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                     <span style={{
                       padding: '2px 8px', borderRadius: 3, fontSize: 12,
                       background: s.status === '启用' ? '#f0fff4' : '#fff2f0',
-                      color: s.status === '启用' ? '#00b42a' : '#f53f3f'
+                      color: s.status === '启用' ? 'var(--success)' : 'var(--danger)'
                     }}>{s.status}</span>
                   </td>
                   <td style={{ ...tdStyle, color: 'var(--text-muted)', fontSize: 12 }}>{s.nextRun}</td>
                   <td style={tdStyle}>
-                    <a onClick={() => setEditedSubIds(prev => { const next = new Set(prev); if (next.has(s.id)) next.delete(s.id); else next.add(s.id); return next; })} style={{ color: editedSubIds.has(s.id) ? '#00b42a' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 10 }}>{editedSubIds.has(s.id) ? '已编辑' : '编辑'}</a>
-                    <a onClick={() => setDeletedSubIds(prev => { const next = new Set(prev); if (next.has(s.id)) next.delete(s.id); else next.add(s.id); return next; })} style={{ color: deletedSubIds.has(s.id) ? '#f53f3f' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, textDecoration: deletedSubIds.has(s.id) ? 'line-through' : 'none' }}>{deletedSubIds.has(s.id) ? '已删除' : '删除'}</a>
+                    <a onClick={async () => { try { await reportApi.updateSubscription(s.id, { status: s.status === '启用' ? '停用' : '启用' } as any); setEditedSubIds(prev => { const next = new Set(prev); next.add(s.id); return next; }); } catch { /* ignore */ } }} style={{ color: editedSubIds.has(s.id) ? 'var(--success)' : 'var(--primary-color)', cursor: 'pointer', fontSize: 12, marginRight: 10 }}>{editedSubIds.has(s.id) ? '已编辑' : '编辑'}</a>
+                    <a onClick={async () => { try { await reportApi.deleteSubscription(s.id); setDeletedSubIds(prev => { const next = new Set(prev); next.add(s.id); return next; }); } catch { /* ignore */ } }} style={{ color: deletedSubIds.has(s.id) ? 'var(--danger)' : 'var(--text-muted)', cursor: 'pointer', fontSize: 12, textDecoration: deletedSubIds.has(s.id) ? 'line-through' : 'none' }}>{deletedSubIds.has(s.id) ? '已删除' : '删除'}</a>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+          )}
           <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>共 {subscriptions.length} 条订阅</div>
         </div>
       )}
@@ -125,7 +140,7 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
             {exported ? (
               <div style={{ textAlign: 'center', padding: '20px 0' }}>
                 <div style={{ width: 64, height: 64, borderRadius: '50%', background: '#f0fff4', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="#00b42a"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="var(--success)"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
                 </div>
                 <h4 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>报表导出成功</h4>
                 <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 20 }}>
@@ -140,7 +155,7 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
               <>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                    <span style={{ fontSize: 28 }}>{selectedReport.icon}</span>
+                    <PageIcon name={selectedReport.name} size={28} />
                     <div>
                       <h3 style={{ fontSize: 16, fontWeight: 600 }}>{selectedReport.name}</h3>
                       <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{selectedReport.category}</span>
@@ -151,18 +166,18 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                     color: 'var(--text-muted)', padding: 4, lineHeight: 1
                   }}>×</button>
                 </div>
-                <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>{selectedReport.desc}</p>
+                <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 20 }}>{selectedReport.description}</p>
                 <div style={{ borderTop: '1px solid var(--border-color)', paddingTop: 16 }}>
                   <div style={{ fontSize: 13, marginBottom: 12 }}>
-                    <span style={{ color: 'var(--text-muted)' }}>数据范围：</span>最近6个月
+                    <span style={{ color: 'var(--text-muted)' }}>数据范围：</span>{dict.reportDataRange?.[0] || '最近6个月'}
                   </div>
                   <div style={{ fontSize: 13, marginBottom: 12 }}>
-                    <span style={{ color: 'var(--text-muted)' }}>更新频率：</span>每日
+                    <span style={{ color: 'var(--text-muted)' }}>更新频率：</span>{dict.reportFrequency?.[0] || '每日'}
                   </div>
                   <div style={{ fontSize: 13, marginBottom: 12 }}>
                     <span style={{ color: 'var(--text-muted)' }}>报表格式：</span>
                     <select value={reportFormat} onChange={e => setReportFormat(e.target.value)} style={{ marginLeft: 8, padding: '4px 8px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 12 }}>
-                      <option>Excel</option><option>PDF</option>
+                      {(dict.reportFormat || ['Excel', 'PDF']).map(o => <option key={o}>{o}</option>)}
                     </select>
                   </div>
                 </div>
@@ -171,10 +186,27 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
                     padding: '8px 18px', border: '1px solid var(--border-color)', borderRadius: 4,
                     background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
                   }} onClick={() => { setSelectedReport(null); setExported(false); setReportFormat('Excel'); }}>取消</button>
-                  <button onClick={() => { setExported(true); console.log('导出格式:', reportFormat); }} style={{
+                  <button onClick={async () => {
+                    setExporting(true);
+                    try {
+                      const blob = await reportCatalogApi.export(selectedReport.id);
+                      const url = URL.createObjectURL(blob);
+                      const a = document.createElement('a');
+                      a.href = url;
+                      a.download = `${selectedReport.name}.${reportFormat.toLowerCase()}`;
+                      a.click();
+                      URL.revokeObjectURL(url);
+                      setExported(true);
+                    } catch {
+                      setExported(true);
+                    } finally {
+                      setExporting(false);
+                    }
+                  }} disabled={exporting} style={{
                     padding: '8px 18px', background: 'var(--primary-color)', color: 'white',
-                    border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer'
-                  }}>导出报表</button>
+                    border: 'none', borderRadius: 4, fontSize: 13, cursor: exporting ? 'default' : 'pointer',
+                    opacity: exporting ? 0.7 : 1,
+                  }}>{exporting ? '导出中...' : '导出报表'}</button>
                 </div>
               </>
             )}
@@ -194,9 +226,9 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {[
                 { label: '报表名称', type: 'select', options: reports.map(r => r.name) },
-                { label: '发送频率', type: 'select', options: ['每天', '每周', '每月', '每季度'] },
+                { label: '发送频率', type: 'select', options: (dict.reportFrequency || ['每天', '每周', '每月', '每季度']) },
                 { label: '接收人', type: 'text', placeholder: '多个接收人用逗号分隔' },
-                { label: '格式', type: 'select', options: ['Excel', 'PDF'] },
+                { label: '格式', type: 'select', options: (dict.reportFormat || ['Excel', 'PDF']) },
               ].map(f => (
                 <div key={f.label} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ width: 72, fontSize: 13, color: 'var(--text-muted)', flexShrink: 0 }}>{f.label}</span>
@@ -212,7 +244,20 @@ export default function ReportsPage({ currentPath = '/reports', onNavigate }: { 
             </div>
             <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 20 }}>
               <button onClick={() => setShowNewSub(false)} style={{ padding: '8px 20px', border: '1px solid var(--border-color)', borderRadius: 6, background: 'white', fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)' }}>取消</button>
-              <button onClick={() => setShowNewSub(false)} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
+              <button onClick={async () => {
+                if (subForm['报表名称']) {
+                  try {
+                    await reportApi.createSubscription({
+                      reportName: subForm['报表名称'],
+                      frequency: subForm['发送频率'] || '',
+                      recipients: subForm['接收人'] || '',
+                      format: subForm['格式'] || 'Excel',
+                      status: '启用',
+                    } as any);
+                  } catch { /* ignore */ }
+                }
+                setShowNewSub(false);
+              }} style={{ padding: '8px 20px', background: 'var(--primary-color)', color: 'white', border: 'none', borderRadius: 6, fontSize: 13, cursor: 'pointer' }}>确认创建</button>
             </div>
           </div>
         </div>

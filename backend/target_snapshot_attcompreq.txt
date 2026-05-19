@@ -1,0 +1,54 @@
+- generic [ref=e6]:
+  - generic [ref=e8]:
+    - generic [ref=e10]:
+      - img [ref=e12]
+      - generic [ref=e14] [cursor=pointer]:
+        - img [ref=e15]
+        - generic [ref=e18]: 简体中文
+        - img [ref=e19]
+    - generic [ref=e21]:
+      - img [ref=e23]:
+        - generic [ref=e26]: iTalent
+      - generic [ref=e27]:
+        - generic [ref=e29]:
+          - button "账号登录" [ref=e30] [cursor=pointer]
+          - button "手机号登录" [ref=e31] [cursor=pointer]
+          - button "扫码登录" [ref=e32] [cursor=pointer]
+        - generic [ref=e35]:
+          - generic [ref=e37]:
+            - img [ref=e38]
+            - textbox "邮箱/手机号/用户名" [ref=e40]: 12345678_433025@qq.com
+          - generic [ref=e43]:
+            - img [ref=e44]
+            - textbox "密码" [ref=e48]: abc123456
+            - generic [ref=e49] [cursor=pointer]: 显示
+          - generic [ref=e51]:
+            - generic [ref=e52] [cursor=pointer]:
+              - checkbox "记住我"
+              - generic [ref=e54]: 记住我
+            - generic [ref=e55]:
+              - link "忘记密码" [ref=e56] [cursor=pointer]:
+                - /url: "#"
+              - link "常见问题" [ref=e57] [cursor=pointer]:
+                - /url: "#"
+        - button "登录" [disabled] [ref=e59]
+        - generic [ref=e60]:
+          - generic [ref=e61] [cursor=pointer]:
+            - checkbox
+          - generic [ref=e63]:
+            - text: 同意
+            - link "《隐私政策》" [ref=e64] [cursor=pointer]:
+              - /url: "#"
+            - link "《用户服务协议》" [ref=e65] [cursor=pointer]:
+              - /url: "#"
+        - generic [ref=e66]:
+          - generic [ref=e69]: 更多方式
+          - generic [ref=e71]:
+            - generic [ref=e72] [cursor=pointer]: SSO登录
+            - generic [ref=e73] [cursor=pointer]: 企业编码登录
+  - generic [ref=e74]:
+    - text: ©2002-2026 北京北森云计算股份有限公司版权所有
+    - link "京ICP备05051632号-27" [ref=e75] [cursor=pointer]:
+      - /url: http://beian.miit.gov.cn
+    - link "京公网安备11010802032029号" [ref=e76] [cursor=pointer]:
+      - /url: http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010802032029

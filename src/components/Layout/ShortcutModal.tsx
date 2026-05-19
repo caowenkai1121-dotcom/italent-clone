@@ -1,30 +1,32 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { quickAppApi, type QuickApp } from '../../api/client';
 
 interface ShortcutModalProps {
   visible: boolean;
   onClose: () => void;
 }
 
-const available = [
-  '动态', '日程', '我的工资', '我的审批', '我的档案',
-  '我的假勤', '自助申请', '我的招聘', '我的签署',
-  '我的融入计划', '我要调动', '我要休假', '我要出差', '我要公出',
-  '报表', '祝福管理', '企业勋章管理', '打赏管理',
-];
-
-const defaultSelected = ['日程', '我要休假', '我要公出', '我的工资', '我要出差', '我要调动'];
-
 function loadSelected(): string[] {
   try {
     const saved = localStorage.getItem('shortcuts');
-    return saved ? JSON.parse(saved) : defaultSelected;
+    return saved ? JSON.parse(saved) : [];
   } catch {
-    return defaultSelected;
+    return [];
   }
 }
 
 export default function ShortcutModal({ visible, onClose }: ShortcutModalProps) {
+  const [available, setAvailable] = useState<string[]>([]);
   const [selected, setSelected] = useState<string[]>(loadSelected);
+
+  useEffect(() => {
+    quickAppApi.list({ category: 'shortcut' })
+      .then(res => {
+        const names: string[] = (res.data || []).map((app: QuickApp) => app.name);
+        setAvailable(names);
+      })
+      .catch(() => setAvailable([]));
+  }, []);
 
   const toggle = (name: string) => {
     setSelected(prev => prev.includes(name) ? prev.filter(s => s !== name) : [...prev, name]);
@@ -49,35 +51,35 @@ export default function ShortcutModal({ visible, onClose }: ShortcutModalProps) 
         {/* Header */}
         <div style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          padding: '16px 20px', borderBottom: '1px solid #e5e6eb'
+          padding: '16px 20px', borderBottom: '1px solid var(--border-color)'
         }}>
           <h3 style={{ fontSize: 16, fontWeight: 600 }}>设置快捷操作</h3>
           <button onClick={onClose} style={{
-            background: 'none', border: 'none', fontSize: 20, color: '#86909c',
+            background: 'none', border: 'none', fontSize: 20, color: 'var(--text-muted)',
             cursor: 'pointer', padding: '0 4px', lineHeight: 1
           }}>×</button>
         </div>
 
         {/* Body - Transfer style */}
         <div style={{ flex: 1, overflow: 'auto', padding: 20 }}>
-          <p style={{ fontSize: 13, color: '#86909c', marginBottom: 16 }}>
+          <p style={{ fontSize: 13, color: 'var(--text-muted)', marginBottom: 16 }}>
             从可选功能中选择您常用的操作，已选中的将显示在顶部快捷入口
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
             {/* Available */}
             <div style={{
-              border: '1px solid #e5e6eb', borderRadius: 6, overflow: 'hidden'
+              border: '1px solid var(--border-color)', borderRadius: 6, overflow: 'hidden'
             }}>
               <div style={{
                 padding: '8px 14px', background: '#fafbfc', fontSize: 13,
-                fontWeight: 500, borderBottom: '1px solid #e5e6eb'
+                fontWeight: 500, borderBottom: '1px solid var(--border-color)'
               }}>可选功能</div>
               <div style={{ padding: 8, maxHeight: 280, overflow: 'auto' }}>
                 {available.filter(a => !selected.includes(a)).map(item => (
                   <div key={item} onClick={() => toggle(item)} style={{
                     padding: '8px 12px', fontSize: 13, cursor: 'pointer',
-                    borderRadius: 4, color: '#1d2129',
+                    borderRadius: 4, color: 'var(--text-primary)',
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center'
                   }}
                   onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = '#f0f4ff'}
@@ -99,23 +101,23 @@ export default function ShortcutModal({ visible, onClose }: ShortcutModalProps) 
 
             {/* Selected */}
             <div style={{
-              border: '1px solid #3370ff', borderRadius: 6, overflow: 'hidden'
+              border: '1px solid var(--primary-color)', borderRadius: 6, overflow: 'hidden'
             }}>
               <div style={{
                 padding: '8px 14px', background: '#f0f4ff', fontSize: 13,
-                fontWeight: 500, borderBottom: '1px solid #e5e6eb',
-                color: '#3370ff'
+                fontWeight: 500, borderBottom: '1px solid var(--border-color)',
+                color: 'var(--primary-color)'
               }}>已选功能 ({selected.length})</div>
               <div style={{ padding: 8, maxHeight: 280, overflow: 'auto' }}>
                 {selected.map(item => (
                   <div key={item} onClick={() => toggle(item)} style={{
                     padding: '8px 12px', fontSize: 13, cursor: 'pointer',
-                    borderRadius: 4, color: '#3370ff',
+                    borderRadius: 4, color: 'var(--primary-color)',
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                     background: '#fafbff'
                   }}>
                     {item}
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#3370ff">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--primary-color)">
                       <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
                     </svg>
                   </div>
@@ -133,14 +135,14 @@ export default function ShortcutModal({ visible, onClose }: ShortcutModalProps) 
         {/* Footer */}
         <div style={{
           display: 'flex', justifyContent: 'flex-end', gap: 10,
-          padding: '14px 20px', borderTop: '1px solid #e5e6eb'
+          padding: '14px 20px', borderTop: '1px solid var(--border-color)'
         }}>
           <button onClick={onClose} style={{
-            padding: '7px 20px', background: 'white', border: '1px solid #e5e6eb',
-            borderRadius: 4, fontSize: 13, cursor: 'pointer', color: '#4e5969'
+            padding: '7px 20px', background: 'white', border: '1px solid var(--border-color)',
+            borderRadius: 4, fontSize: 13, cursor: 'pointer', color: 'var(--text-secondary)'
           }}>取消</button>
           <button onClick={handleSave} style={{
-            padding: '7px 20px', background: '#3370ff', color: 'white',
+            padding: '7px 20px', background: 'var(--primary-color)', color: 'white',
             border: 'none', borderRadius: 4, fontSize: 13, cursor: 'pointer'
           }}>确定</button>
         </div>

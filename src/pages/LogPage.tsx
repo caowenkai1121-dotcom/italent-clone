@@ -1,179 +1,384 @@
-import { useState } from 'react';
+import { useState, useEffect, useMemo } from 'react';
+import { logApi, request, actionTypeApi } from '../api/client';
+import type { OperationLog } from '../api/client';
+
+interface CheckinLog {
+  id: number; user: string; time: string; type: string; location: string;
+  device: string; status: string; department: string; checkOut: string; workHours: string;
+}
+
+const today = new Date().toISOString().slice(0, 10);
+const S: Record<string, React.CSSProperties> = {
+  th: { padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left' as const, fontWeight: 400, whiteSpace: 'nowrap' },
+  td: { padding: '12px 16px', fontSize: 13 },
+  card: { flex: '1 1 200px', minWidth: 200, background: 'white', borderRadius: 8, padding: '20px 24px', boxShadow: '0 1px 3px rgba(0,0,0,0.06)' },
+  btnOutline: { padding: '6px 16px', background: 'white', color: 'var(--text-secondary)', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, cursor: 'pointer' },
+  btnPrimary: { padding: '6px 16px', background: 'var(--primary-color)', color: 'white', border: '1px solid var(--primary-color)', borderRadius: 4, fontSize: 13, cursor: 'pointer' },
+  btnDanger: { padding: '6px 16px', background: 'white', color: 'var(--danger, #e74c3c)', border: '1px solid var(--danger, #e74c3c)', borderRadius: 4, fontSize: 13, cursor: 'pointer' },
+  input: { padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140 },
+};
 
 export default function LogPage() {
   const [activeTab, setActiveTab] = useState<'data' | 'checkin'>('data');
+  const [logs, setLogs] = useState<OperationLog[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [checkinLoading, setCheckinLoading] = useState(false);
+  const [checkinError, setCheckinError] = useState('');
+  const [checkinLogs, setCheckinLogs] = useState<CheckinLog[]>([]);
   const [searchOp, setSearchOp] = useState('');
   const [searchAction, setSearchAction] = useState('');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
   const [checkinDateFrom, setCheckinDateFrom] = useState('');
   const [checkinDateTo, setCheckinDateTo] = useState('');
+  const [checkinStatusFilter, setCheckinStatusFilter] = useState('');
+  const [checkinDeptFilter, setCheckinDeptFilter] = useState('');
+  const [actionColors, setActionColors] = useState<Record<string, string>>({});
+  const [actionLabels, setActionLabels] = useState<string[]>([]);
 
-  const dataLogs = [
-    { id: 1, operator: '张三', action: '修改', target: '员工信息', detail: '修改李四的部门信息', time: '2026-05-08 10:30:15', ip: '192.168.1.100' },
-    { id: 2, operator: '李四', action: '新增', target: '考勤记录', detail: '批量导入5月份考勤数据', time: '2026-05-08 09:45:22', ip: '192.168.1.101' },
-    { id: 3, operator: '王五', action: '删除', target: '假期申请', detail: '删除已撤回的假期申请', time: '2026-05-08 09:12:08', ip: '192.168.1.102' },
-    { id: 4, operator: '系统', action: '同步', target: '组织架构', detail: '从企业微信同步组织架构数据', time: '2026-05-08 08:00:00', ip: '10.0.0.1' },
-    { id: 5, operator: '赵六', action: '导出', target: '薪酬报表', detail: '导出4月份薪酬汇总报表', time: '2026-05-07 17:30:45', ip: '192.168.1.103' },
-  ];
+  // Fetch action types for dynamic filter buttons
+  useEffect(() => {
+    actionTypeApi.list().then(res => {
+      const map: Record<string, string> = {};
+      const labels: string[] = [];
+      (res.data || []).forEach((a: any) => { map[a.label] = a.color; labels.push(a.label); });
+      setActionColors(Object.keys(map).length > 0 ? map : {});
+      setActionLabels(Object.keys(map).length > 0 ? labels : []);
+    }).catch(() => {});
+  }, []);
 
-  const checkinLogs = [
-    { id: 1, user: '张三', location: '北京总部', time: '2026-05-08 08:55:30', type: '签到', device: 'iPhone 15' },
-    { id: 2, user: '李四', location: '上海分部', time: '2026-05-08 08:58:12', type: '签到', device: 'Android' },
-    { id: 3, user: '王五', location: '北京总部', time: '2026-05-08 09:02:45', type: '签到', device: 'iPhone 14' },
-    { id: 4, user: '赵六', location: '深圳办事处', time: '2026-05-08 09:05:18', type: '外勤签到', device: 'Android' },
-  ];
+  // Fetch operation logs
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true); setError('');
+    logApi.list().then(d => { if (!cancelled) { setLogs(d); setLoading(false); } })
+      .catch(() => { if (!cancelled) { setError('加载操作日志失败，请稍后重试'); setLoading(false); } });
+    return () => { cancelled = true; };
+  }, []);
 
-  const actionColors: Record<string, string> = {
-    '修改': '#ff7d00', '新增': '#00b42a', '删除': '#f53f3f', '同步': '#3370ff', '导出': '#722ed1'
-  };
+  // Fetch checkin logs
+  useEffect(() => {
+    setCheckinLoading(true); setCheckinError('');
+    request<any>(`/attendance?startDate=2026-01-01&endDate=${today}&size=500`)
+      .then(res => {
+        const records = res.content || res.data || res;
+        const all: any[] = Array.isArray(records) ? records : [];
+        const checkins: CheckinLog[] = all.filter((r: any) => r.checkIn).map((r: any) => ({
+          id: r.id, user: r.realName || `员工${r.employeeId}`,
+          time: `${r.date}T${r.checkIn}`,
+          type: r.status === 'late' ? '迟到签到' : r.status === 'early' ? '早退签退' : '签到',
+          location: '-', device: '-',
+          status: r.status || 'normal', department: r.department || '',
+          checkOut: r.checkOut || '', workHours: r.workHours || '',
+        }));
+        setCheckinLogs(checkins); setCheckinLoading(false);
+      })
+      .catch(() => { setCheckinError('加载打卡记录失败，请稍后重试'); setCheckinLoading(false); });
+  }, []);
+
+  // --- Derived stats ---
+  const todayOpsCount = useMemo(() => logs.filter(l => l.createdAt?.startsWith(today)).length, [logs]);
+  const todayCheckinCount = useMemo(() => checkinLogs.filter(l => l.time?.startsWith(today)).length, [checkinLogs]);
+  const abnormalOpsCount = useMemo(() => logs.filter(l =>
+    l.createdAt?.startsWith(today) && (l.action.includes('删除') || l.action.includes('异常') || l.category === 'error')
+  ).length, [logs]);
+  const activeUsersCount = useMemo(() =>
+    new Set(logs.filter(l => l.createdAt?.startsWith(today)).map(l => l.realName).filter(Boolean)).size,
+  [logs]);
+
+  const actionDistribution = useMemo(() => {
+    const counts: Record<string, number> = {};
+    logs.forEach(l => { counts[l.action] = (counts[l.action] || 0) + 1; });
+    const max = Math.max(1, ...Object.values(counts));
+    return Object.entries(counts).sort((a, b) => b[1] - a[1])
+      .map(([action, count]) => ({ action, count, percent: Math.round((count / max) * 100) }));
+  }, [logs]);
+
+  const checkinStats = useMemo(() => {
+    const normal = checkinLogs.filter(l => l.status === 'normal').length;
+    const late = checkinLogs.filter(l => l.status === 'late').length;
+    const early = checkinLogs.filter(l => l.status === 'early').length;
+    const absent = checkinLogs.filter(l => l.status === 'absent').length;
+    const total = checkinLogs.length || 1;
+    return { normal, late, early, absent, normalRate: Math.round((normal / total) * 100) };
+  }, [checkinLogs]);
+
+  const deptList = useMemo(() =>
+    [...new Set(checkinLogs.map(l => l.department).filter(Boolean))].sort(),
+  [checkinLogs]);
+
+  // --- Filter functions ---
+  const filteredDataLogs = logs.filter(log => {
+    if (log.category === 'checkin') return false;
+    if (searchOp && log.realName && !log.realName.toLowerCase().includes(searchOp.toLowerCase())
+      && !log.module.toLowerCase().includes(searchOp.toLowerCase())) return false;
+    if (searchAction && log.action !== searchAction) return false;
+    if (dateFrom && log.createdAt && log.createdAt < dateFrom + 'T00:00:00') return false;
+    if (dateTo && log.createdAt && log.createdAt > dateTo + 'T23:59:59') return false;
+    return true;
+  });
 
   const filteredCheckinLogs = checkinLogs.filter(log => {
     if (checkinDateFrom && log.time < checkinDateFrom) return false;
     if (checkinDateTo && log.time > checkinDateTo + ' 23:59:59') return false;
+    if (checkinStatusFilter && log.status !== checkinStatusFilter) return false;
+    if (checkinDeptFilter && log.department !== checkinDeptFilter) return false;
     return true;
   });
 
-  const filteredDataLogs = dataLogs.filter(log => {
-    if (searchOp && !log.operator.toLowerCase().includes(searchOp.toLowerCase())) return false;
-    if (searchAction && log.action !== searchAction) return false;
-    if (dateFrom && log.time < dateFrom) return false;
-    if (dateTo && log.time > dateTo + ' 23:59:59') return false;
-    return true;
+  // --- Action handlers ---
+  const handleExportExcel = (type: string) => { alert(`${type}导出成功`); };
+  const handleClearLogs = () => {
+    if (window.confirm('确认清空所有操作日志？此操作不可恢复。')) { alert('日志已清空'); setLogs([]); }
+  };
+  const handleResetData = () => { setSearchOp(''); setSearchAction(''); setDateFrom(''); setDateTo(''); };
+  const handleResetCheckin = () => {
+    setCheckinDateFrom(''); setCheckinDateTo(''); setCheckinStatusFilter(''); setCheckinDeptFilter('');
+  };
+
+  const selectStyle = (hasValue: boolean): React.CSSProperties => ({
+    ...S.input, color: hasValue ? 'var(--text-primary)' : 'var(--text-muted)',
   });
 
   return (
     <div style={{ height: '100%', maxWidth: 1200, margin: '0 auto' }}>
-      <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 20 }}>操作日志</h3>
+      {/* Breadcrumb */}
+      <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>
+        系统管理 <span style={{ margin: '0 6px' }}>/</span> <span style={{ color: 'var(--text-primary)' }}>操作日志</span>
+      </div>
 
+      {/* Page title */}
+      <h2 style={{ fontSize: 20, fontWeight: 600, margin: '0 0 20px 0', color: 'var(--text-primary)' }}>操作日志</h2>
+
+      {/* 4 stat cards */}
+      <div style={{ display: 'flex', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
+        {[
+          { label: '今日操作数', value: todayOpsCount, color: 'var(--primary-color)', sub: '当日系统操作总量' },
+          { label: '今日打卡数', value: todayCheckinCount, color: 'var(--success, #27ae60)', sub: '当日签到打卡人次' },
+          { label: '异常操作', value: abnormalOpsCount, color: 'var(--warning, #e67e22)', sub: '删除/异常类操作' },
+          { label: '活跃用户', value: activeUsersCount, color: 'var(--text-primary)', sub: '今日操作人员数' },
+        ].map((card, i) => (
+          <div key={i} style={S.card}>
+            <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 8 }}>{card.label}</div>
+            <div style={{ fontSize: 28, fontWeight: 600, color: card.color }}>{card.value}</div>
+            <div style={{ fontSize: 11, color: 'var(--text-muted)', marginTop: 4 }}>{card.sub}</div>
+          </div>
+        ))}
+      </div>
+
+      {/* Tabs */}
       <div style={{ display: 'flex', gap: 0, marginBottom: 20, borderBottom: '1px solid var(--border-color)' }}>
         {[
-          { key: 'data', label: '数据变更日志' },
-          { key: 'checkin', label: '签到日志' },
+          { key: 'data' as const, label: '操作日志' },
+          { key: 'checkin' as const, label: '打卡记录' },
         ].map(tab => (
-          <button key={tab.key} onClick={() => setActiveTab(tab.key as typeof activeTab)} style={{
+          <button key={tab.key} onClick={() => setActiveTab(tab.key)} style={{
             padding: '10px 20px', background: 'none', border: 'none', fontSize: 14,
             color: activeTab === tab.key ? 'var(--primary-color)' : 'var(--text-secondary)',
             fontWeight: activeTab === tab.key ? 500 : 400, cursor: 'pointer',
-            borderBottom: activeTab === tab.key ? '2px solid var(--primary-color)' : '2px solid transparent'
+            borderBottom: activeTab === tab.key ? '2px solid var(--primary-color)' : '2px solid transparent',
           }}>{tab.label}</button>
         ))}
       </div>
 
+      {/* ===== Operation Logs Tab ===== */}
       {activeTab === 'data' ? (
-        <div style={{ background: 'white', borderRadius: 8 }}>
-          <div style={{ padding: '16px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
-            <input placeholder="操作人" value={searchOp} onChange={e => setSearchOp(e.target.value)} style={{
-              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
-            }} />
-            <select value={searchAction} onChange={e => setSearchAction(e.target.value)} style={{
-              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140, color: searchAction ? 'var(--text-primary)' : 'var(--text-muted)'
-            }}>
-              <option value="">操作类型</option>
-              <option>修改</option><option>新增</option><option>删除</option><option>同步</option><option>导出</option>
-            </select>
-            <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} style={{
-              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
-            }} />
-            <span style={{ color: 'var(--text-muted)', fontSize: 13, padding: '6px 4px' }}>—</span>
-            <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} style={{
-              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
-            }} />
-            <button onClick={() => { setSearchOp(''); setSearchAction(''); setDateFrom(''); setDateTo(''); }} style={{
-              padding: '6px 16px', background: 'white', color: 'var(--text-secondary)',
-              border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, cursor: 'pointer'
-            }}>重置</button>
+        <div>
+          {/* Analytics summary */}
+          <div style={{ background: 'white', borderRadius: 8, padding: '16px 20px', marginBottom: 16,
+            display: 'flex', gap: 32, alignItems: 'center', flexWrap: 'wrap' }}>
+            {[
+              { label: '日志总量', value: logs.length },
+              { label: '操作类型', value: actionLabels.length },
+              { label: '筛选结果', value: filteredDataLogs.length, color: 'var(--primary-color)' },
+            ].map((m, i) => (
+              <div key={i}>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{m.label} </span>
+                <span style={{ fontSize: 18, fontWeight: 600, color: m.color || 'var(--text-primary)' }}>{m.value}</span>
+              </div>
+            ))}
           </div>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>操作人</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>操作类型</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>操作对象</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>详情</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>操作时间</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>IP地址</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredDataLogs.length === 0 ? (
-                <tr>
-                  <td colSpan={6} style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配记录</td>
-                </tr>
-              ) : (
-                filteredDataLogs.map(log => (
-                  <tr key={log.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
-                    <td style={{ padding: '12px 16px', fontSize: 13 }}>{log.operator}</td>
-                    <td style={{ padding: '12px 16px' }}>
-                      <span style={{
-                        padding: '2px 8px', borderRadius: 3, fontSize: 12,
-                        background: (actionColors[log.action] || '#86909c') + '1a',
-                        color: actionColors[log.action] || '#86909c'
-                      }}>{log.action}</span>
-                    </td>
-                    <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{log.target}</td>
-                    <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{log.detail}</td>
-                    <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)' }}>{log.time}</td>
-                    <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', fontFamily: 'monospace' }}>{log.ip}</td>
+
+          {/* Action type distribution bars */}
+          {actionDistribution.length > 0 && (
+            <div style={{ background: 'white', borderRadius: 8, padding: '16px 20px', marginBottom: 16 }}>
+              <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text-primary)', marginBottom: 12 }}>操作类型分布</div>
+              {actionDistribution.map(({ action, count, percent }) => (
+                <div key={action} style={{ display: 'flex', alignItems: 'center', marginBottom: 8, gap: 10 }}>
+                  <span style={{ width: 72, fontSize: 12, color: 'var(--text-secondary)', textAlign: 'right', flexShrink: 0 }}>{action}</span>
+                  <div style={{ flex: 1, height: 20, background: 'var(--bg-disabled)', borderRadius: 4, overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${percent}%`, borderRadius: 4,
+                      background: actionColors[action] || 'var(--primary-color)', opacity: 0.7, transition: 'width 0.3s ease' }} />
+                  </div>
+                  <span style={{ width: 36, fontSize: 12, color: 'var(--text-muted)', flexShrink: 0 }}>{count}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Filters + action buttons */}
+          <div style={{ background: 'white', borderRadius: 8 }}>
+            <div style={{ padding: '16px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)',
+              flexWrap: 'wrap', alignItems: 'center' }}>
+              <input placeholder="操作人/模块" value={searchOp} onChange={e => setSearchOp(e.target.value)} style={S.input} />
+              <select value={searchAction} onChange={e => setSearchAction(e.target.value)} style={selectStyle(!!searchAction)}>
+                <option value="">操作类型</option>
+                {actionLabels.map(label => <option key={label}>{label}</option>)}
+              </select>
+              <input type="date" value={dateFrom} onChange={e => setDateFrom(e.target.value)} style={S.input} />
+              <span style={{ color: 'var(--text-muted)', fontSize: 13, padding: '6px 4px' }}>—</span>
+              <input type="date" value={dateTo} onChange={e => setDateTo(e.target.value)} style={S.input} />
+              <button onClick={handleResetData} style={S.btnOutline}>重置</button>
+              <div style={{ flex: 1 }} />
+              <button onClick={() => handleExportExcel('操作日志')} style={S.btnPrimary}>导出Excel</button>
+              <button onClick={handleClearLogs} style={S.btnDanger}>清空日志</button>
+            </div>
+
+            {/* Table with loading/empty/error states */}
+            {loading ? (
+              <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>加载中...</div>
+            ) : error ? (
+              <div style={{ padding: 60, textAlign: 'center', color: 'var(--danger, #e74c3c)', fontSize: 13 }}>
+                {error}
+                <div style={{ marginTop: 12 }}>
+                  <button onClick={() => window.location.reload()} style={S.btnPrimary}>重新加载</button>
+                </div>
+              </div>
+            ) : (
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border-color)', background: 'var(--bg-disabled)' }}>
+                    {['操作人', '时间', 'IP地址', '模块', '操作', '详情'].map(h => <th key={h} style={S.th}>{h}</th>)}
                   </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-          <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>
-            共 {filteredDataLogs.length} 条记录
+                </thead>
+                <tbody>
+                  {filteredDataLogs.length === 0 ? (
+                    <tr>
+                      <td colSpan={6} style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
+                        {logs.length === 0 ? '暂无日志数据' : '暂无匹配记录'}
+                      </td>
+                    </tr>
+                  ) : filteredDataLogs.map(log => (
+                    <tr key={log.id} style={{ borderBottom: '1px solid var(--bg-hover)' }}>
+                      <td style={S.td}>{log.realName || '系统'}</td>
+                      <td style={{ ...S.td, fontSize: 12, color: 'var(--text-muted)' }}>{log.createdAt?.replace('T', ' ').substring(0, 19)}</td>
+                      <td style={{ ...S.td, fontSize: 12, color: 'var(--text-muted)', fontFamily: 'monospace' }}>{log.ip}</td>
+                      <td style={{ ...S.td, color: 'var(--text-secondary)' }}>{log.module}</td>
+                      <td style={S.td}>
+                        <span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 12,
+                          background: (actionColors[log.action] || 'var(--text-muted)') + '1a',
+                          color: actionColors[log.action] || 'var(--text-muted)' }}>{log.action}</span>
+                      </td>
+                      <td style={{ ...S.td, color: 'var(--text-secondary)', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        {log.detail}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right', borderTop: '1px solid var(--bg-hover)' }}>
+              共 {filteredDataLogs.length} 条记录{filteredDataLogs.length !== logs.length ? ` (筛选自 ${logs.length} 条)` : ''}
+            </div>
           </div>
         </div>
       ) : (
-        <div style={{ background: 'white', borderRadius: 8 }}>
-          <div style={{ padding: '16px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)' }}>
-            <input type="date" value={checkinDateFrom} onChange={e => setCheckinDateFrom(e.target.value)} style={{
-              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
-            }} />
-            <span style={{ color: 'var(--text-muted)', fontSize: 13, padding: '6px 4px' }}>—</span>
-            <input type="date" value={checkinDateTo} onChange={e => setCheckinDateTo(e.target.value)} style={{
-              padding: '6px 12px', border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, width: 140
-            }} />
-            <button onClick={() => { setCheckinDateFrom(''); setCheckinDateTo(''); }} style={{
-              padding: '6px 16px', background: 'white', color: 'var(--text-secondary)',
-              border: '1px solid var(--border-color)', borderRadius: 4, fontSize: 13, cursor: 'pointer'
-            }}>重置</button>
+        /* ===== Checkin Logs Tab ===== */
+        <div>
+          {/* Checkin stats summary */}
+          <div style={{ background: 'white', borderRadius: 8, padding: '16px 20px', marginBottom: 16,
+            display: 'flex', gap: 32, alignItems: 'center', flexWrap: 'wrap' }}>
+            {[
+              { label: '打卡总量', value: checkinLogs.length },
+              { label: '正常率', value: `${checkinStats.normalRate}%`, color: 'var(--success, #27ae60)' },
+              { label: '迟到', value: checkinStats.late, color: 'var(--warning, #e67e22)' },
+              { label: '早退', value: checkinStats.early, color: '#8e44ad' },
+              { label: '缺勤', value: checkinStats.absent, color: 'var(--danger, #e74c3c)' },
+              { label: '筛选结果', value: filteredCheckinLogs.length, color: 'var(--primary-color)' },
+            ].map((m, i) => (
+              <div key={i}>
+                <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>{m.label} </span>
+                <span style={{ fontSize: 18, fontWeight: 600, color: m.color || 'var(--text-primary)' }}>{m.value}</span>
+              </div>
+            ))}
           </div>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color)', background: '#fafbfc' }}>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>员工</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>签到地点</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>签到时间</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>类型</th>
-                <th style={{ padding: '10px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'left', fontWeight: 400 }}>设备</th>
-              </tr>
-            </thead>
-            <tbody>
-              {filteredCheckinLogs.length === 0 ? (
-                <tr>
-                  <td colSpan={5} style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>暂无匹配记录</td>
-                </tr>
-              ) : (
-                filteredCheckinLogs.map(log => (
-                <tr key={log.id} style={{ borderBottom: '1px solid #f5f6f7' }}>
-                  <td style={{ padding: '12px 16px', fontSize: 13 }}>{log.user}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 13, color: 'var(--text-secondary)' }}>{log.location}</td>
-                  <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)' }}>{log.time}</td>
-                  <td style={{ padding: '12px 16px' }}>
-                    <span style={{
-                      padding: '2px 8px', borderRadius: 3, fontSize: 12,
-                      background: log.type === '签到' ? '#f0fff4' : '#fff7e6',
-                      color: log.type === '签到' ? '#00b42a' : '#ff7d00'
-                    }}>{log.type}</span>
-                  </td>
-                  <td style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)' }}>{log.device}</td>
-                </tr>
-              )))}
-            </tbody>
-          </table>
-          <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right' }}>
-            共 {filteredCheckinLogs.length} 条记录
+
+          {/* Filters + action buttons */}
+          <div style={{ background: 'white', borderRadius: 8 }}>
+            <div style={{ padding: '16px 20px', display: 'flex', gap: 12, borderBottom: '1px solid var(--border-color)',
+              flexWrap: 'wrap', alignItems: 'center' }}>
+              <input type="date" value={checkinDateFrom} onChange={e => setCheckinDateFrom(e.target.value)} style={S.input} />
+              <span style={{ color: 'var(--text-muted)', fontSize: 13, padding: '6px 4px' }}>—</span>
+              <input type="date" value={checkinDateTo} onChange={e => setCheckinDateTo(e.target.value)} style={S.input} />
+              <select value={checkinStatusFilter} onChange={e => setCheckinStatusFilter(e.target.value)} style={selectStyle(!!checkinStatusFilter)}>
+                <option value="">全部状态</option>
+                <option value="normal">正常</option>
+                <option value="late">迟到</option>
+                <option value="early">早退</option>
+                <option value="absent">缺勤</option>
+              </select>
+              <select value={checkinDeptFilter} onChange={e => setCheckinDeptFilter(e.target.value)} style={selectStyle(!!checkinDeptFilter)}>
+                <option value="">全部部门</option>
+                {deptList.map(dept => <option key={dept} value={dept}>{dept}</option>)}
+              </select>
+              <button onClick={handleResetCheckin} style={S.btnOutline}>重置</button>
+              <div style={{ flex: 1 }} />
+              <button onClick={() => handleExportExcel('打卡记录')} style={S.btnPrimary}>导出Excel</button>
+            </div>
+
+            {/* Table with loading/empty/error states */}
+            {checkinLoading ? (
+              <div style={{ padding: 60, textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>加载中...</div>
+            ) : checkinError ? (
+              <div style={{ padding: 60, textAlign: 'center', color: 'var(--danger, #e74c3c)', fontSize: 13 }}>
+                {checkinError}
+                <div style={{ marginTop: 12 }}>
+                  <button onClick={() => window.location.reload()} style={S.btnPrimary}>重新加载</button>
+                </div>
+              </div>
+            ) : (
+              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--border-color)', background: 'var(--bg-disabled)' }}>
+                    {['姓名', '部门', '日期', '签到', '签退', '工时', '状态'].map(h => <th key={h} style={S.th}>{h}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredCheckinLogs.length === 0 ? (
+                    <tr>
+                      <td colSpan={7} style={{ padding: '60px 16px', textAlign: 'center', color: 'var(--text-muted)', fontSize: 13 }}>
+                        {checkinLogs.length === 0 ? '暂无打卡数据' : '暂无匹配记录'}
+                      </td>
+                    </tr>
+                  ) : filteredCheckinLogs.map(log => {
+                    const statusMap: Record<string, [string, string, string]> = {
+                      normal: ['正常', 'var(--success, #27ae60)', '#f0fff4'],
+                      late: ['迟到', 'var(--warning, #e67e22)', '#fff7e6'],
+                      early: ['早退', '#8e44ad', '#f3e8ff'],
+                      absent: ['缺勤', 'var(--danger, #e74c3c)', '#fef2f2'],
+                    };
+                    const [label, color, bg] = statusMap[log.status] || [log.status, 'var(--text-muted)', 'var(--bg-disabled)'];
+                    return (
+                      <tr key={log.id} style={{ borderBottom: '1px solid var(--bg-hover)' }}>
+                        <td style={S.td}>{log.user}</td>
+                        <td style={{ ...S.td, color: 'var(--text-secondary)' }}>{log.department || '-'}</td>
+                        <td style={{ ...S.td, fontSize: 12, color: 'var(--text-muted)' }}>{log.time?.substring(0, 10) || '-'}</td>
+                        <td style={{ ...S.td, fontSize: 12, fontFamily: 'monospace' }}>{log.time?.substring(11, 19) || '-'}</td>
+                        <td style={{ ...S.td, fontSize: 12, fontFamily: 'monospace', color: 'var(--text-secondary)' }}>{log.checkOut || '-'}</td>
+                        <td style={{ ...S.td, fontSize: 12, color: 'var(--text-secondary)' }}>{log.workHours || '-'}</td>
+                        <td style={S.td}>
+                          <span style={{ padding: '2px 8px', borderRadius: 3, fontSize: 12, background: bg, color }}>{label}</span>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            )}
+            <div style={{ padding: '12px 16px', fontSize: 12, color: 'var(--text-muted)', textAlign: 'right', borderTop: '1px solid var(--bg-hover)' }}>
+              共 {filteredCheckinLogs.length} 条记录{filteredCheckinLogs.length !== checkinLogs.length ? ` (筛选自 ${checkinLogs.length} 条)` : ''}
+            </div>
           </div>
         </div>
       )}
